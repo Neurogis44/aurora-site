@@ -102,6 +102,25 @@ PAGES = [
         ),
     },
     {
+        "source": "backup/index.html",
+        "chemin": "/backup/",
+        "titre": ("Aurora Backup — sauvegarde gratuite pour Windows, sans prise de tête",
+                  "Aurora Backup — Free Backup for Windows, No Hassle"),
+        "description": (
+            "Aurora Backup copie tes fichiers sur un autre disque, toute seule, une fois par jour. Rien n'est jamais "
+            "écrasé ni effacé. Gratuite, sans compte.",
+            "Aurora Backup copies your files to another drive, on its own, once a day. Nothing is ever overwritten or "
+            "deleted. Free, no account.",
+        ),
+        "partage": ("Aurora Backup — tes fichiers, à l'abri", "Aurora Backup — your files, safe"),
+        "partage_description": (
+            "Une sauvegarde qui se fait oublier : tes fichiers copiés sur un autre disque, toute seule, une fois par jour, "
+            "et rien n'est jamais effacé. Gratuite, sans compte, sans publicité.",
+            "A backup you can forget about: your files copied to another drive, on its own, once a day, and nothing is "
+            "ever deleted. Free, no account, no ads.",
+        ),
+    },
+    {
         "source": "presse/index.html",
         "chemin": "/presse/",
         "titre": ("Trousse de presse — Aurora, moniteur de PC gratuit", "Press kit — Aurora, the free PC monitor"),
@@ -272,6 +291,37 @@ def fiche_du_logiciel(page_fr: str, page: dict, langue: str) -> list[dict]:
     ]
 
 
+def fiche_d_aurora_backup(page_fr: str, page: dict, langue: str) -> list[dict]:
+    """La fiche d'Aurora Backup pour sa page (/backup/), lue dans la page : sa version, son installeur (publié dans le
+    dépôt des installeurs d'Aurora, sous « backup-v… »), sa taille."""
+    version = re.search(r"Version <b>([0-9.]+)</b>", page_fr)
+    installeur = re.search(r'href="(https://github\.com/Neurogis44/aurora-mises-a-jour/releases/download/backup-v[^"]*\.exe)"', page_fr)
+    taille = re.search(r"([0-9]+),([0-9]+)&nbsp;Mo", page_fr)
+    if not (version and installeur and taille):
+        raise ValueError("page d'Aurora Backup : version, installeur ou taille introuvable")
+    i = 0 if langue == "fr" else 1
+    return [
+        {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "name": "Aurora Backup",
+            "description": page["description"][i],
+            "url": adresse(page["chemin"], langue),
+            "inLanguage": langue,
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Windows 10, Windows 11",
+            "softwareVersion": version.group(1),
+            "fileSize": f"{taille.group(1)}.{taille.group(2)} MB",
+            "downloadUrl": installeur.group(1),
+            "isAccessibleForFree": True,
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"},
+            "author": {"@type": "Person", "name": "Denis"},
+            "image": f"{SITE}/img/backup/partage.jpg",
+            "screenshot": f"{SITE}/img/backup/accueil-{langue}.webp",
+        },
+    ]
+
+
 def fiche_de_la_faq(page_fr: str, langue: str) -> list[dict]:
     """Les questions de la FAQ et leurs réponses, dans cette langue (chaque <details> : sa question, puis sa réponse)."""
     autre = "en" if langue == "fr" else "fr"
@@ -307,6 +357,8 @@ def bloc_de_referencement(page: dict, page_fr: str, langue: str, fin: str) -> st
         fiches = fiche_du_logiciel(page_fr, page, langue)
     elif chemin == "/faq/":
         fiches = fiche_de_la_faq(page_fr, langue)
+    elif chemin == "/backup/":
+        fiches = fiche_d_aurora_backup(page_fr, page, langue)
     for fiche in fiches:
         donnees = json.dumps(fiche, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         lignes.append(f'<script type="application/ld+json">{donnees}</script>')

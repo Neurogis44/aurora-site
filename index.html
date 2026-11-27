@@ -116,14 +116,16 @@
   }
   .langues button[aria-pressed="true"] { background: var(--accent); color: #fff; }
   .langues button:focus-visible, .kofi:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  /* Cinq liens : sur un écran moyen, le café ne garde que son cœur et les liens se resserrent ; plus étroit, ils
-     laissent la place (le reste de la page est à un défilement). */
-  @media (max-width: 1120px) {
+  /* Six liens : sur un écran moyen, le café ne garde que son cœur, l'onglet d'Aurora Backup devient « Backup » et les
+     liens se resserrent ; plus étroit, ils laissent la place (le reste de la page est à un défilement). Mesuré : en
+     français, la barre a besoin de 1 206 px avec tout en long, d'un peu plus de 1 011 px resserrée. */
+  @media (max-width: 1240px) {
     .liens a { padding: 8px 8px; }
+    .liens .long { display: none; }
     .kofi span { display: none; }
     .kofi { padding: 8px 10px; }
   }
-  @media (max-width: 940px) { .liens { display: none; } }
+  @media (max-width: 1030px) { .liens { display: none; } }
   @media (max-width: 520px) {
     .kofi span { display: none; }
     .kofi { padding: 8px 10px; }
@@ -466,7 +468,8 @@
       <a href="#nouveautes"><span class="fr">Nouveautés</span><span class="en">What's new</span></a>
       <a href="#visite"><span class="fr">Visite guidée</span><span class="en">Tour</span></a>
       <a href="#stream-deck">Stream Deck</a>
-      <a class="neuf" href="skins/"><i class="point" aria-hidden="true"></i>Skins</a>
+      <a class="neuf" href="skins/">Skins</a>
+      <a class="neuf" href="backup/"><i class="point" aria-hidden="true"></i><span class="long">Aurora </span>Backup</a>
       <a href="#pourquoi"><span class="fr">Pourquoi Aurora</span><span class="en">Why Aurora</span></a>
       <a href="#installer"><span class="fr">Installer</span><span class="en">Install</span></a>
     </nav>

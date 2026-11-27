@@ -1,0 +1,490 @@
+<!doctype html>
+<!-- Page anglaise fabriquée par _outils/langues.py à partir de /backup/ (la page française, écrite dans les deux langues) : la modifier là, puis relancer le script. -->
+<html lang="en" data-lang="en" data-langue-page="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aurora Backup — Free Backup for Windows, No Hassle</title>
+<meta name="description" content="Aurora Backup copies your files to another drive, on its own, once a day. Nothing is ever overwritten or deleted. Free, no account.">
+<meta name="theme-color" content="#09090b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aurora Backup — your files, safe">
+<meta property="og:description" content="A backup you can forget about: your files copied to another drive, on its own, once a day, and nothing is ever deleted. Free, no account, no ads.">
+<meta property="og:image" content="https://auroraapp.ca/img/backup/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- référencement : début (fabriqué par _outils/langues.py, ne pas modifier ici) -->
+<link rel="canonical" href="https://auroraapp.ca/en/backup/">
+<link rel="alternate" hreflang="fr" href="https://auroraapp.ca/backup/">
+<link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/backup/">
+<link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/backup/">
+<meta property="og:url" content="https://auroraapp.ca/en/backup/">
+<meta property="og:site_name" content="Aurora">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_CA">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aurora Backup","description":"Aurora Backup copies your files to another drive, on its own, once a day. Nothing is ever overwritten or deleted. Free, no account.","url":"https://auroraapp.ca/en/backup/","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"0.13.0","fileSize":"8.0 MB","downloadUrl":"https://github.com/Neurogis44/aurora-mises-a-jour/releases/download/backup-v0.13.0/AuroraBackup-Setup-0.13.0.exe","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@type":"Person","name":"Denis"},"image":"https://auroraapp.ca/img/backup/partage.jpg","screenshot":"https://auroraapp.ca/img/backup/accueil-en.webp"}</script>
+<!-- référencement : fin -->
+<link rel="icon" href="/img/backup/logo.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Rajdhani:wght@500;600;700&family=Teko:wght@500;600&display=swap">
+<style>
+  /* Les couleurs, les polices et les morceaux du site (thème Carbone d'Aurora), repris de la page d'accueil. */
+  :root {
+    --ground: #09090b; --panel: #141619; --panel-2: #1a1d22; --edge: #272a31; --edge-2: #383d46;
+    --accent: #ff2340; --accent-hi: #ff5468; --ink: #f2f4f7; --text: #c3c8d0; --dim: #868d97; --warm: #ffb020; --green: #3ddc84;
+    color-scheme: dark;
+  }
+  :root:not([data-lang="en"]) .en { display: none !important; }
+  :root[data-lang="en"] .fr { display: none !important; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(1300px 620px at 50% -240px, rgba(255, 35, 64, .22), transparent 70%),
+      radial-gradient(900px 520px at 105% 32%, rgba(255, 35, 64, .07), transparent 70%),
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, .021) 0 3px, transparent 3px 6px),
+      repeating-linear-gradient(-45deg, rgba(0, 0, 0, .32) 0 3px, transparent 3px 6px),
+      var(--ground);
+    color: var(--text);
+    font: 500 18px/1.6 Rajdhani, "Segoe UI", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: var(--accent-hi); }
+  strong, b { color: var(--ink); font-weight: 600; }
+  h1, h2, h3 { font-family: "Chakra Petch", "Segoe UI", sans-serif; color: var(--ink); margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(44px, 8.4vw, 92px); line-height: .98; letter-spacing: .5px; font-weight: 700; }
+  h2 { font-size: clamp(28px, 4.6vw, 46px); line-height: 1.08; font-weight: 700; }
+  h3 { font-size: clamp(23px, 3vw, 30px); line-height: 1.12; font-weight: 700; }
+  p { margin: 0; }
+  .wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
+  .centre { text-align: center; margin-inline: auto; }
+  .intro { max-width: 760px; display: grid; gap: 14px; }
+
+  /* La barre du haut, collante et translucide : le logo d'Aurora Backup, ses sections, le retour vers Aurora. */
+  .barre { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(14px);
+           background: color-mix(in srgb, var(--ground) 90%, transparent); border-bottom: 1px solid var(--edge); }
+  .barre .wrap { display: flex; align-items: center; gap: 18px; height: 64px; }
+  .marque { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+  .marque img { width: 34px; height: 34px; }
+  .marque span { font: 700 19px/1 "Chakra Petch", sans-serif; letter-spacing: 1.8px; }
+  .marque small { font: 600 13px/1 "Chakra Petch", sans-serif; letter-spacing: 2.4px; color: var(--dim); padding-left: 10px; margin-left: 2px; border-left: 1px solid var(--edge-2); }
+  .liens { display: flex; gap: 4px; margin-left: 12px; }
+  .liens a { color: var(--dim); text-decoration: none; font: 600 15px/1 Rajdhani, sans-serif; letter-spacing: .5px; padding: 8px 12px; transition: color .2s; white-space: nowrap; }
+  .liens a:hover { color: var(--ink); }
+  .barre .vide { flex: 1; }
+  .retour { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; white-space: nowrap;
+            font: 600 14px/1 Rajdhani, sans-serif; letter-spacing: .5px; color: var(--ink);
+            padding: 8px 13px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--edge-2); }
+  .retour:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+  .langues { display: flex; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--edge-2); overflow: hidden; }
+  .langues button { font: 600 13px/1 Rajdhani, sans-serif; letter-spacing: .8px; padding: 9px 13px; border: 0; background: transparent; color: var(--dim); cursor: pointer; }
+  .langues button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  @media (max-width: 1240px) { .liens a { padding: 8px 8px; } .retour .long { display: none; } }
+  @media (max-width: 1030px) { .liens { display: none; } }
+  /* Sur un téléphone, le logo et FR/EN seulement, comme la page des skins ; le retour reste au bas de la page. */
+  @media (max-width: 520px) { .retour { display: none; } }
+
+  /* L'étiquette de section, les boutons aux coins coupés. */
+  .tag { display: inline-block; width: fit-content; transform: skewX(-12deg); background: var(--accent); padding: 4px 14px; }
+  .tag span { display: block; transform: skewX(12deg); color: #fff; font: 700 12.5px/1.5 "Chakra Petch", sans-serif; letter-spacing: 1.8px; }
+  .bouton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; cursor: pointer;
+            background: var(--accent); color: #fff; border: 0; font: 600 18px/1 "Chakra Petch", sans-serif; letter-spacing: .4px; padding: 17px 28px;
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
+  .bouton:hover { filter: brightness(1.12); }
+  .bouton svg { width: 20px; height: 20px; flex: none; }
+  .bouton.discret { background: rgba(255, 255, 255, .04); color: var(--ink); box-shadow: inset 0 0 0 1px var(--edge-2); }
+
+  /* Le haut de la page. */
+  .hero { padding-block: clamp(46px, 8vw, 96px) 0; text-align: center; }
+  .hero .intro { max-width: 880px; gap: 22px; }
+  .nouveau { display: inline-flex; align-items: center; gap: 10px; margin-inline: auto; padding: 7px 16px 7px 12px; border-radius: 999px;
+             background: rgba(255, 35, 64, .1); box-shadow: inset 0 0 0 1px rgba(255, 35, 64, .35); color: var(--ink);
+             font: 600 14px/1 "Chakra Petch", sans-serif; letter-spacing: 1.4px; text-decoration: none; }
+  .point { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pouls 2s infinite; }
+  @keyframes pouls { 0% { box-shadow: 0 0 0 0 rgba(255, 35, 64, .65); } 70% { box-shadow: 0 0 0 10px rgba(255, 35, 64, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 35, 64, 0); } }
+  .hero h1 .rouge { color: var(--accent); text-shadow: 0 0 40px rgba(255, 35, 64, .45); }
+  .hero p.lead { font-size: clamp(19px, 2.4vw, 23px); color: var(--text); max-width: 740px; margin-inline: auto; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+  .meta { color: var(--dim); font-size: 15.5px; letter-spacing: .2px; }
+  .meta b { font: 600 21px/1 Teko, sans-serif; color: var(--ink); letter-spacing: .6px; }
+  .faits { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; color: var(--dim); font-size: 16px; }
+  .faits span::before { content: "◆"; color: var(--accent); margin-right: 8px; font-size: 10px; vertical-align: 2px; }
+  .ecran { position: relative; margin: clamp(40px, 6vw, 70px) auto 0; max-width: 1100px; }
+  .ecran .cadre { position: relative; border-radius: 12px; background: #000;
+                  box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 50px 140px -30px rgba(255, 35, 64, .45), 0 36px 90px rgba(0, 0, 0, .7); }
+  @property --angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  .ecran .cadre::before { content: ""; position: absolute; inset: -1.5px; border-radius: 13px; z-index: -1;
+                          background: conic-gradient(from var(--angle), transparent 0 58%, rgba(255, 35, 64, .9) 72%, transparent 86%); animation: tourne 7s linear infinite; }
+  @keyframes tourne { to { --angle: 360deg; } }
+  .ecran .cadre img { width: 100%; border-radius: 12px; }
+  .legende { color: var(--dim); font-size: 15px; margin-top: 16px; text-align: center; }
+
+  /* Les sections. */
+  section { padding-top: clamp(80px, 11vw, 136px); }
+  .entete { display: grid; gap: 16px; justify-items: center; text-align: center; margin-bottom: clamp(36px, 5vw, 56px); }
+  .entete p { color: var(--dim); font-size: clamp(18px, 2.2vw, 21px); max-width: 700px; }
+  .rangee { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(28px, 4.5vw, 56px); align-items: center; }
+  .rangee + .rangee { margin-top: clamp(64px, 9vw, 110px); }
+  .rangee.inverse { grid-template-columns: 1fr 1.4fr; }
+  .rangee.inverse .visuel { order: 2; }
+  .rangee .texte { display: grid; gap: 18px; align-content: start; }
+  .rangee .texte > p { font-size: 19px; }
+  @media (max-width: 900px) { .rangee, .rangee.inverse { grid-template-columns: 1fr; } .rangee.inverse .visuel { order: 0; } }
+  .visuel { perspective: 1600px; }
+  .visuel .capture { position: relative; border-radius: 10px; overflow: hidden;
+                     box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 30px 80px -20px rgba(255, 35, 64, .28), 0 24px 60px rgba(0, 0, 0, .6);
+                     transform: rotateY(var(--pivot, -5deg)) rotateX(1.5deg); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .rangee.inverse .visuel .capture { --pivot: 5deg; }
+  .visuel .capture:hover { transform: none; }
+  .puces { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+  .puces li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; }
+  .puces li::before { content: ""; width: 14px; height: 14px; margin-top: 6px; background: var(--accent);
+                      clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 4px 100%, 0 calc(100% - 4px)); }
+
+  /* Les cartes aux coins coupés. */
+  .carte { position: relative; padding: 22px 22px 24px; background: var(--panel);
+           clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+           display: grid; gap: 10px; align-content: start; }
+  .carte::after { content: ""; position: absolute; left: 0; top: 0; width: 46px; height: 2px; background: var(--accent); }
+  .carte h4 { margin: 0; color: var(--ink); font: 700 19px/1.2 "Chakra Petch", sans-serif; }
+  .carte p { color: var(--dim); font-size: 16.5px; line-height: 1.5; }
+  .carte .icone { width: 38px; height: 38px; color: var(--accent); }
+  .carte .icone svg { width: 38px; height: 38px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  /* Six cartes : trois par rangée sur un grand écran. */
+  .grille { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+
+  /* Installer. */
+  .installer { display: grid; gap: 26px; }
+  .etapes { counter-reset: etape; list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .etapes li { counter-increment: etape; position: relative; padding: 22px 20px 20px 72px; background: var(--panel); min-height: 110px;
+               clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }
+  .etapes li::before { content: counter(etape); position: absolute; left: 20px; top: 20px; width: 38px; height: 38px; display: grid; place-items: center;
+                       font: 600 26px/1 Teko, sans-serif; color: #fff; background: var(--accent);
+                       clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px)); }
+  .etapes p { font-size: 17px; }
+  .avertissement { border-left: 3px solid var(--warm); padding: 14px 18px; background: linear-gradient(90deg, rgba(255, 176, 32, .09), transparent); display: grid; gap: 6px; }
+  .avertissement h4 { margin: 0; color: var(--warm); font: 700 18px/1.2 "Chakra Petch", sans-serif; }
+  code { font: 500 14px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--ink); background: rgba(255, 255, 255, .05); padding: 2px 7px; overflow-wrap: anywhere; }
+  .empreinte { display: grid; gap: 10px; }
+  .empreinte .ligne { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
+  .empreinte code#empreinte { flex: 1 1 520px; padding: 12px 14px; box-shadow: inset 0 0 0 1px var(--edge); word-break: break-all; }
+  .copier { cursor: pointer; border: 0; padding: 0 18px; min-height: 46px; background: rgba(255, 255, 255, .05); color: var(--ink);
+            font: 600 15px/1 Rajdhani, sans-serif; letter-spacing: .5px; box-shadow: inset 0 0 0 1px var(--edge-2); }
+  .copier:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+  .copier.fait { color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+
+  /* Les questions (comme la page des skins). */
+  .questions { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
+  .questions div { background: linear-gradient(180deg, var(--panel-2), var(--panel)); box-shadow: inset 0 0 0 1px var(--edge); padding: 18px 20px; }
+  .questions h3 { font-size: 19px; margin-bottom: 6px; }
+
+  footer { margin-top: clamp(70px, 10vw, 110px); border-top: 1px solid var(--edge); padding-block: 34px 60px; color: var(--dim); font-size: 15.5px; }
+  footer .wrap { display: grid; gap: 10px; }
+  footer p { max-width: 900px; }
+</style>
+</head>
+<body>
+<header class="barre">
+  <div class="wrap">
+    <a class="marque" href="#haut" aria-label="Aurora Backup"><img src="/img/backup/logo.svg" alt="" width="34" height="34"><span>AURORA</span><small>BACKUP</small></a>
+    <nav class="liens" aria-label="Sections">
+      <a href="#ce-qu-elle-fait"><span class="en">What it does</span></a>
+      <a href="#rien-n-est-efface"><span class="en">Nothing is deleted</span></a>
+      <a href="#installer"><span class="en">Install</span></a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <div class="vide"></div>
+    <a class="retour" href="/en/"><span class="en">‹ Aurora<span class="long">, the monitor</span></span></a>
+    <div class="langues" role="group" aria-label="Langue / Language">
+      <button id="btn-fr" type="button" aria-pressed="true">FR</button>
+      <button id="btn-en" type="button" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="haut">
+  <div class="hero">
+    <div class="wrap">
+      <div class="intro centre">
+        <a class="nouveau" href="#installer"><i class="point"></i><span class="en">NEW · FROM THE AURORA FAMILY · FREE</span></a>
+        <h1><span class="en">Your files, <span class="rouge">safe.</span></span></h1>
+        <p class="lead">
+          
+          <span class="en">Aurora Backup copies your files to another drive, <b>on its own, once a day</b>. Nothing is ever overwritten or deleted: an older version is two clicks away. No hassle, free, no account.</span>
+        </p>
+        <div class="actions">
+          <a class="bouton" href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/download/backup-v0.13.0/AuroraBackup-Setup-0.13.0.exe">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+            <span class="en">Download Aurora Backup</span>
+          </a>
+          <a class="bouton discret" href="#ce-qu-elle-fait"><span class="en">See what it does</span></a>
+        </div>
+        <p class="meta">
+          
+          <span class="en">Version <b>0.13.0</b> · 8.0&nbsp;MB · signed by Denis Desbiens · Windows 10&nbsp;and 11</span>
+        </p>
+        <div class="faits">
+          <span class="en">Nothing is ever deleted</span>
+          <span class="en">Every copy checked</span>
+          <span class="en">Your files never leave home</span>
+          <span class="en">No account, no ads</span>
+        </div>
+      </div>
+      <div class="ecran">
+        <div class="cadre">
+          <img src="/img/backup/accueil-en.webp" data-src-fr="/img/backup/accueil-fr.webp" data-src-en="/img/backup/accueil-en.webp"
+               data-alt-fr="L'accueil d'Aurora Backup : tes fichiers sont à l'abri, la dernière sauvegarde, ce qui est protégé et où"
+               data-alt-en="Aurora Backup's home screen: your files are safe, the last backup, what's protected and where"
+               alt="Aurora Backup's home screen: your files are safe, the last backup, what's protected and where" width="1180" height="629">
+        </div>
+        <p class="legende"><span class="en">The real Aurora Backup: the home screen tells you in one sentence whether your files are safe.</span></p>
+      </div>
+    </div>
+  </div>
+
+  <section id="ce-qu-elle-fait">
+    <div class="wrap">
+      <div class="entete">
+        <div class="tag"><span class="en">WHAT IT DOES</span></div>
+        <h2><span class="en">A backup you can forget about</span></h2>
+        <p><span class="en">Two questions to start, then it takes care of everything. And the day you need it, everything is there.</span></p>
+      </div>
+
+      <div class="rangee">
+        <div class="visuel"><div class="capture">
+          <img loading="lazy" src="/img/backup/bienvenue-en.webp" data-src-fr="/img/backup/bienvenue-fr.webp" data-src-en="/img/backup/bienvenue-en.webp"
+               data-alt-fr="Le premier démarrage : quoi protéger, et où ranger la copie" data-alt-en="First start: what to protect, and where to keep the copy"
+               alt="First start: what to protect, and where to keep the copy" width="1180" height="720">
+        </div></div>
+        <div class="texte">
+          <h3><span class="en">Two questions, and you're off</span></h3>
+          <p><span class="en">What to protect, and where to keep the copy. Then it works on its own.</span></p>
+          <ul class="puces">
+            <li><span class="en">Documents, Pictures, Desktop and Music checked by default.</span></li>
+            <li><span class="en">A USB drive or an external drive suggested, with the space it needs; never your PC's own drive.</span></li>
+            <li><span class="en">Once a day, as soon as your drive is plugged in; on battery, it waits for the charger.</span></li>
+            <li><span class="en">It waits quietly by the clock and never gets in the way.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rangee inverse">
+        <div class="visuel"><div class="capture">
+          <img loading="lazy" src="/img/backup/retrouver-en.webp" data-src-fr="/img/backup/retrouver-fr.webp" data-src-en="/img/backup/retrouver-en.webp"
+               data-alt-fr="Retrouver un fichier : les dates de la sauvegarde et les fichiers d'un dossier" data-alt-en="Find a file: the backup's dates and the files of a folder"
+               alt="Find a file: the backup's dates and the files of a folder" width="1180" height="720">
+        </div></div>
+        <div class="texte">
+          <h3><span class="en">Find a file, even from months ago</span></h3>
+          <p><span class="en">Each date keeps what the backup replaced or saw disappear.</span></p>
+          <ul class="puces">
+            <li><span class="en">Search by name, across every date at once.</span></li>
+            <li><span class="en">Put it back: the one on the PC is kept alongside, never sent to the recycle bin.</span></li>
+            <li><span class="en">Open a copy without touching the backup.</span></li>
+            <li><span class="en">A new PC? “Restore everything” in one click.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rangee">
+        <div class="visuel"><div class="capture">
+          <img loading="lazy" src="/img/backup/disques-en.webp" data-src-fr="/img/backup/disques-fr.webp" data-src-en="/img/backup/disques-en.webp"
+               data-alt-fr="L'onglet Disques : la santé de chaque disque, et les façons de cloner" data-alt-en="The Drives tab: each drive's health, and the ways to clone"
+               alt="The Drives tab: each drive's health, and the ways to clone" width="1180" height="720">
+        </div></div>
+        <div class="texte">
+          <h3><span class="en">Your drives, and when they fail</span></h3>
+          <p><span class="en">Their health, like in Aurora, and what you need to act in time.</span></p>
+          <ul class="puces">
+            <li><span class="en">Each drive's wear, and the home screen warns you when one is tiring.</span></li>
+            <li><span class="en">Clone a USB drive, or keep it in an image.</span></li>
+            <li><span class="en">Rescue a failing drive: everything still readable, without writing to it.</span></li>
+            <li><span class="en">Move Windows to a new drive, bigger or smaller, and start from it as before.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rangee inverse">
+        <div class="visuel"><div class="capture">
+          <img loading="lazy" src="/img/backup/avance-en.webp" data-src-fr="/img/backup/avance-fr.webp" data-src-en="/img/backup/avance-en.webp"
+               data-alt-fr="Le coin Avancé : laisser de côté, et un deuxième endroit" data-alt-en="The Advanced corner: leave out, and a second place"
+               alt="The Advanced corner: leave out, and a second place" width="1180" height="720">
+        </div></div>
+        <div class="texte">
+          <h3><span class="en">To go further</span></h3>
+          <p><span class="en">The “Advanced” corner, for those who want more. Everything works very well without it.</span></p>
+          <ul class="puces">
+            <li><span class="en">Leave out a folder, videos, files that are too big.</span></li>
+            <li><span class="en">A second drive kept elsewhere: if one burns or gets stolen, the other remains.</span></li>
+            <li><span class="en">A NAS or the shared folder of another PC at home.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rien-n-est-efface">
+    <div class="wrap">
+      <div class="entete">
+        <div class="tag"><span class="en">YOUR FILES FIRST</span></div>
+        <h2><span class="en">Nothing is ever deleted</span></h2>
+        <p><span class="en">A backup that loses a file is worse than no backup. So it plays it safe.</span></p>
+      </div>
+      <div class="grille">
+        <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 7v12h10V7M10 4h4"/></svg></div>
+          <h4><span class="en">Nothing overwritten</span></h4>
+          <p><span class="en">An older version, or a file removed from the PC, moves to the older versions. It isn't lost.</span></p></div>
+        <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg></div>
+          <h4><span class="en">Unplugged isn't emptied</span></h4>
+          <p><span class="en">If more than half the files vanish at once, it touches nothing: it's often an unplugged drive.</span></p></div>
+        <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
+          <h4><span class="en">Every copy checked</span></h4>
+          <p><span class="en">A fingerprint for every file; “Check the copy” rereads everything, byte for byte.</span></p></div>
+        <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+          <h4><span class="en">A power cut? It resumes</span></h4>
+          <p><span class="en">Each file is copied alongside, then takes its place: a failed copy leaves the old one intact.</span></p></div>
+        <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+          <h4><span class="en">Plain files</span></h4>
+          <p><span class="en">Your backup opens on any PC, even without Aurora Backup.</span></p></div>
+        <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <h4><span class="en">Nothing is sent</span></h4>
+          <p><span class="en">Your files stay home. The only question asked online, once a day: “is there a new version?”</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="installer">
+    <div class="wrap installer">
+      <div class="entete">
+        <div class="tag"><span class="en">INSTALL</span></div>
+        <h2><span class="en">Three minutes, and you're done</span></h2>
+        <p><span class="en">No administrator rights needed: it installs for you only.</span></p>
+      </div>
+      <ol class="etapes">
+        <li><p><span class="en"><b>Download</b> the installer (8.0&nbsp;MB).</span></p></li>
+        <li><p><span class="en"><b>Open it.</b> Windows shows “Verified publisher: Denis Desbiens”.</span></p></li>
+        <li><p><span class="en"><b>Choose</b> what to protect and where, then “Let's go”: the first copy starts.</span></p></li>
+      </ol>
+      <div class="actions">
+        <a class="bouton" href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/download/backup-v0.13.0/AuroraBackup-Setup-0.13.0.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+          <span class="en">Download Aurora Backup 0.13.0</span>
+        </a>
+      </div>
+      <div class="avertissement">
+        <h4><span class="en">A brand-new version</span></h4>
+        <p><span class="en">In the first days, Windows (SmartScreen) may be wary of it: click <b>More info</b>, check the publisher's name, then <b>Run anyway</b>.</span></p>
+      </div>
+      <div class="empreinte">
+        <p><span class="en">To check the file yourself: right-click → Properties → “Digital Signatures”. Or compare its fingerprint, in PowerShell: <code>Get-FileHash .\AuroraBackup-Setup-0.13.0.exe -Algorithm SHA256</code></span></p>
+        <div class="ligne">
+          <code id="empreinte">4CCDC46F8F30A09C5F1B9EBCBE2DD5EE86BF4C87D7F659422BE8522CB6CF7665</code>
+          <button class="copier" type="button" id="copier"><span class="en">Copy</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="wrap">
+      <div class="entete">
+        <div class="tag"><span>QUESTIONS</span></div>
+        <h2><span class="en">The short answers</span></h2>
+      </div>
+      <div class="questions">
+        <div><h3><span class="en">Is it really free?</span></h3>
+          <p><span class="en">Yes, like Aurora: no ads, no account, nothing to sell.</span></p></div>
+        <div><h3><span class="en">Do my files go online?</span></h3>
+          <p><span class="en">No. To your drive, your USB drive or your NAS, at home. Nothing is sent.</span></p></div>
+        <div><h3><span class="en">Do I need Aurora?</span></h3>
+          <p><span class="en">No. They're from the same family, but each installs on its own.</span></p></div>
+        <div><h3><span class="en">Which drive should I use?</span></h3>
+          <p><span class="en">A big enough USB or external drive. Your PC's drive is never offered: a copy on it would be lost with it.</span></p></div>
+        <div><h3><span class="en">What if my drive fills up?</span></h3>
+          <p><span class="en">It asks you first. Only the oldest older versions, never your up-to-date copy or anything less than 3&nbsp;months old.</span></p></div>
+        <div><h3><span class="en">What if I uninstall it?</span></h3>
+          <p><span class="en">Your backups stay on your drive, plain files you can open anywhere.</span></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><span class="en">Aurora Backup — Backup · <a href="/en/">auroraapp.ca</a> · <a href="/en/">Aurora, the monitor</a> · <a href="#questions">Questions</a> · <a href="/en/confidentialite/">Site privacy</a> · Like the rest of the site, this page counts its visitors with Cloudflare, with no cookies and nothing that identifies anyone.</span></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var racine = document.documentElement;
+  var boutons = { fr: document.getElementById('btn-fr'), en: document.getElementById('btn-en') };
+  var titres = { fr: "Aurora Backup — sauvegarde gratuite pour Windows, sans prise de tête", en: "Aurora Backup — Free Backup for Windows, No Hassle" };
+
+  function appliquer(choix) {
+    racine.setAttribute('data-lang', choix);
+    racine.lang = choix;
+    document.title = titres[choix];
+    boutons.fr.setAttribute('aria-pressed', String(choix === 'fr'));
+    boutons.en.setAttribute('aria-pressed', String(choix === 'en'));
+    document.querySelectorAll('[data-src-' + choix + ']').forEach(function (el) {
+      el.setAttribute('src', el.getAttribute('data-src-' + choix));
+      el.setAttribute('alt', el.getAttribute('data-alt-' + choix) || '');
+    });
+  }
+
+  // Chaque langue a sa propre adresse : le français à la racine, l'anglais sous /en/ (son lien « alternate »). La page
+  // reste dans sa langue, jamais d'après celle du navigateur (comme les autres pages du site). Un lien « ?lang=en » ou
+  // un choix déjà fait (FR, EN) mènent à l'autre adresse.
+  var ici = racine.getAttribute('data-langue-page') === 'en' ? 'en' : 'fr';
+  var lienAutre = document.querySelector('link[rel="alternate"][hreflang="' + (ici === 'en' ? 'fr' : 'en') + '"]');
+  var autre = lienAutre ? new URL(lienAutre.getAttribute('href'), location.href).pathname : null;
+  function retenir(choix) {
+    try { localStorage.setItem('aurora-langue', choix); } catch (e) { /* navigation privée */ }
+  }
+  function aller(choix) {
+    retenir(choix);
+    if (choix !== ici && autre) { location.href = autre + location.hash; }
+  }
+  var demandee = new URLSearchParams(location.search).get('lang');
+  var retenue = null;
+  try { retenue = localStorage.getItem('aurora-langue'); } catch (e) { /* idem */ }
+  var voulue = demandee === 'fr' || demandee === 'en' ? demandee : retenue;
+  if (voulue && voulue !== ici && autre) { location.replace(autre + location.hash); }
+  appliquer(ici);
+  boutons.fr.addEventListener('click', function () { aller('fr'); });
+  boutons.en.addEventListener('click', function () { aller('en'); });
+  // Un navigateur dans l'autre langue, sans choix fait : une pastille propose l'autre version.
+  var langueNavigateur = (navigator.language || 'fr').toLowerCase();
+  var autreLangue = ici === 'fr' ? langueNavigateur.indexOf('fr') !== 0 : langueNavigateur.indexOf('fr') === 0;
+  if (!voulue && autre && autreLangue) {
+    var pastille = document.createElement('a');
+    pastille.href = autre + location.hash;
+    pastille.lang = ici === 'fr' ? 'en' : 'fr';
+    pastille.textContent = ici === 'fr' ? 'English version →' : 'Version française →';
+    pastille.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:1000;padding:10px 18px;border-radius:999px;' +
+      'background:var(--accent,#ff2340);color:#fff;font:600 15px/1.2 Rajdhani,system-ui,sans-serif;text-decoration:none;' +
+      'box-shadow:0 8px 24px rgba(0,0,0,.4)';
+    pastille.addEventListener('click', function () { retenir(ici === 'fr' ? 'en' : 'fr'); });
+    document.body.appendChild(pastille);
+  }
+
+  // L'empreinte de l'installeur, copiée d'un clic.
+  var copier = document.getElementById('copier');
+  copier.addEventListener('click', function () {
+    var texte = document.getElementById('empreinte').textContent.trim();
+    var fini = function () {
+      copier.classList.add('fait');
+      setTimeout(function () { copier.classList.remove('fait'); }, 1600);
+    };
+    if (navigator.clipboard) { navigator.clipboard.writeText(texte).then(fini, function () {}); }
+  });
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "2b2e9afa214040b4842912487d06564f"}'></script>
+</body>
+</html>

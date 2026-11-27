@@ -5,7 +5,7 @@ nom commence par « _ ».
 
 ## `langues.py` : les pages anglaises et le référencement
 
-Les pages du site (`index.html`, `faq/`, `skins/`, `presse/`, `licence/`, `conditions/`) sont écrites dans les deux
+Les pages du site (`index.html`, `faq/`, `skins/`, `backup/`, `presse/`, `licence/`, `conditions/`, `confidentialite/`) sont écrites dans les deux
 langues et servies à la racine, en français. **Après chaque modification d'une page**, relancer :
 
 ```
