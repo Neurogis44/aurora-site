@@ -121,6 +121,24 @@ PAGES = [
         ),
     },
     {
+        "source": "backup/licence/index.html",
+        "chemin": "/backup/licence/",
+        "titre": ("Licence et vie privée — Aurora Backup", "Licence and privacy — Aurora Backup"),
+        "description": (
+            "La licence d'Aurora Backup, sauvegarde gratuite pour Windows, et tout ce qu'elle envoie et garde : en mots "
+            "simples.",
+            "The licence of Aurora Backup, the free backup app for Windows, and everything it sends and keeps: in plain "
+            "words.",
+        ),
+        "partage": ("Aurora Backup — licence et vie privée", "Aurora Backup — licence and privacy"),
+        "partage_description": (
+            "Gratuite, et tes fichiers restent chez toi : ce que tu peux faire d'Aurora Backup, et la seule chose qu'elle "
+            "demande à Internet.",
+            "Free, and your files stay with you: what you can do with Aurora Backup, and the only thing it asks the "
+            "Internet.",
+        ),
+    },
+    {
         "source": "presse/index.html",
         "chemin": "/presse/",
         "titre": ("Trousse de presse — Aurora, moniteur de PC gratuit", "Press kit — Aurora, the free PC monitor"),
