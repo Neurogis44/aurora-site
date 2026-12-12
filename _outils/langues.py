@@ -57,9 +57,9 @@ PAGES = [
         "titre": ("Aurora — Moniteur de PC, sauvegarde et explorateur gratuits pour Windows",
                   "Aurora — Free PC Monitor, Backup and File Explorer for Windows"),
         "description": (
-            "Trois logiciels gratuits pour Windows, faits au Québec : Aurora surveille ton PC, Aurora Backup sauvegarde "
+            "Trois logiciels gratuits pour Windows : Aurora surveille ton PC, Aurora Backup sauvegarde "
             "tes fichiers, Aurora Files les range. Sans compte.",
-            "Three free programs for Windows, made in Québec: Aurora watches your PC, Aurora Backup backs up your files, "
+            "Three free programs for Windows: Aurora watches your PC, Aurora Backup backs up your files, "
             "Aurora Files keeps them at hand. No account.",
         ),
         "partage": ("Aurora — ton PC, en mots simples", "Aurora — your PC, in plain words"),

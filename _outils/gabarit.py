@@ -297,8 +297,8 @@ def pied(fin: str) -> str:
         '    <div class="site-qui">',
         '      <a class="site-marque" href="/"><img src="/favicon.svg" alt="" width="32" height="32"><span>AURORA</span></a>',
         "      <p>" + deux(
-            "Des logiciels gratuits pour Windows, en mots simples. Faits par Denis, au Québec, sans compte ni publicité.",
-            "Free software for Windows, in plain words. Made by Denis, in Québec, with no account and no ads.") + "</p>",
+            "Des logiciels gratuits pour Windows, en mots simples, sans compte ni publicité.",
+            "Free software for Windows, in plain words, with no account and no ads.") + "</p>",
         f'      <a class="site-kofi" href="{KOFI}" rel="noopener">{COEUR}{deux("Offrir un café", "Buy a coffee")}</a>',
         "    </div>",
         *liste(("Les applications", "The apps"), applications),
