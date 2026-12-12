@@ -1,0 +1,474 @@
+<!doctype html>
+<!-- Page anglaise fabriquée par _outils/langues.py à partir de /files/versions/ (la page française, écrite dans les deux langues) : la modifier là, puis relancer le script. -->
+<html lang="en" data-lang="en" data-langue-page="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aurora Files versions — release notes</title>
+<meta name="description" content="Every version of Aurora Files, the free file explorer for Windows: what it brought and when, since 1.0.">
+<meta name="theme-color" content="#09090b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aurora Files — the versions">
+<meta property="og:description" content="Every version of Aurora Files, what it brought and when. Your Aurora Files tells you itself when a new version comes out.">
+<meta property="og:image" content="https://auroraapp.ca/img/files/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- référencement : début (fabriqué par _outils/langues.py, ne pas modifier ici) -->
+<link rel="canonical" href="https://auroraapp.ca/en/files/versions/">
+<link rel="alternate" hreflang="fr" href="https://auroraapp.ca/files/versions/">
+<link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/files/versions/">
+<link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/files/versions/">
+<meta property="og:url" content="https://auroraapp.ca/en/files/versions/">
+<meta property="og:site_name" content="Aurora">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_CA">
+<!-- référencement : fin -->
+<link rel="icon" href="/img/files/logo.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Rajdhani:wght@500;600;700&family=Teko:wght@500;600&display=swap">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js" defer></script>
+<style>
+  /* Carbone, le thème d'origine d'Aurora : fibre de carbone, rouge vif, coins coupés. */
+  :root {
+    --theme: #ff2340;
+  }
+  
+  html { scroll-behavior: smooth; }
+  
+  body {
+    background:
+      radial-gradient(1300px 620px at 50% -240px, rgba(255, 35, 64, .22), transparent 70%),
+      radial-gradient(900px 520px at 105% 32%, rgba(255, 35, 64, .07), transparent 70%),
+      radial-gradient(900px 520px at -5% 62%, rgba(255, 35, 64, .05), transparent 70%),
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, .021) 0 3px, transparent 3px 6px),
+      repeating-linear-gradient(-45deg, rgba(0, 0, 0, .32) 0 3px, transparent 3px 6px),
+      var(--ground);
+    color: var(--text);
+    font: 500 18px/1.6 Rajdhani, "Segoe UI", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  img, video { display: block; max-width: 100%; height: auto; }
+  a { color: var(--accent-hi); }
+  strong, b { color: var(--ink); font-weight: 600; }
+  h1, h2, h3 { font-family: "Chakra Petch", "Segoe UI", sans-serif; color: var(--ink); margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(44px, 8.4vw, 92px); line-height: .98; letter-spacing: .5px; font-weight: 700; }
+  h2 { font-size: clamp(28px, 4.6vw, 46px); line-height: 1.08; font-weight: 700; }
+  h3 { font-size: clamp(23px, 3vw, 30px); line-height: 1.12; font-weight: 700; }
+  p { margin: 0; }
+  .wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
+  .centre { text-align: center; margin-inline: auto; }
+  .intro { max-width: 760px; display: grid; gap: 14px; }
+  .intro p { color: var(--dim); font-size: clamp(18px, 2.2vw, 21px); }
+
+  /* Étiquette de section : le rectangle rouge en biais d'Aurora. */
+  .tag { display: inline-block; width: fit-content; transform: skewX(-12deg); background: var(--accent); padding: 4px 14px; }
+  .tag span { display: block; transform: skewX(12deg); color: #fff; font: 700 12.5px/1.5 "Chakra Petch", sans-serif; letter-spacing: 1.8px; }
+
+  /* Boutons aux coins coupés. */
+  .bouton {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; cursor: pointer;
+    background: var(--accent); color: #fff; border: 0;
+    font: 600 18px/1 "Chakra Petch", sans-serif; letter-spacing: .4px; padding: 17px 28px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: filter .2s, transform .2s;
+  }
+  .bouton:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  .bouton:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .bouton svg { width: 20px; height: 20px; flex: none; }
+  .bouton.discret { background: rgba(255, 255, 255, .04); color: var(--ink); box-shadow: inset 0 0 0 1px var(--edge-2); }
+  .bouton.discret:hover { background: rgba(255, 255, 255, .08); }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+  .puces { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+  .puces li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; }
+  .puces li::before {
+    content: ""; width: 10px; height: 10px; margin-top: 9px; background: var(--accent); transform: rotate(45deg);
+    box-shadow: 0 0 12px rgba(255, 35, 64, .6);
+  }
+  .temoin {
+    border-left: 3px solid var(--accent); padding: 12px 18px; background: linear-gradient(90deg, rgba(255, 35, 64, .1), transparent);
+    color: var(--ink); font-size: 18px; font-style: italic;
+  }
+  .temoin cite { display: block; margin-top: 6px; font-style: normal; color: var(--dim); font-size: 15px; }
+
+  .trio { display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); margin-top: clamp(56px, 8vw, 96px); }
+  @media (max-width: 900px) { .trio { grid-template-columns: 1fr; } }
+  a.carte { text-decoration: none; color: inherit; }
+  a.carte .suite { color: var(--accent-hi); font-weight: 600; }
+  a.carte:hover .suite { text-decoration: underline; }
+
+  /* Panneaux aux coins coupés, lueur qui suit la souris. */
+  .carte {
+    position: relative; padding: 22px 22px 24px; background: var(--panel);
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+    display: grid; gap: 10px; align-content: start;
+  }
+  .carte::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 35, 64, .16), transparent 60%);
+  }
+  .carte:hover::before { opacity: 1; }
+  .carte::after { content: ""; position: absolute; left: 0; top: 0; width: 46px; height: 2px; background: var(--accent); }
+  .carte h4 { margin: 0; color: var(--ink); font: 700 19px/1.2 "Chakra Petch", sans-serif; }
+  .carte p { color: var(--dim); font-size: 16.5px; line-height: 1.5; }
+  .carte .icone { width: 38px; height: 38px; color: var(--accent); }
+  .carte .icone svg { width: 38px; height: 38px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  code {
+    font: 500 14px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--ink);
+    background: rgba(255, 255, 255, .05); padding: 2px 7px; overflow-wrap: anywhere;
+  }
+
+  /* Le badge d'AlternativeTo : leur image, gardée ici (aucune requête vers eux avant un clic). */
+  .site-note .alternativeto { justify-self: start; margin-top: 2px; }
+  .site-note .alternativeto img { width: 183px; height: auto; }
+
+  /* Loupe : un clic sur une capture l'agrandit. */
+  .loupe { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; padding: clamp(12px, 3vw, 40px); background: rgba(0, 0, 0, .93); cursor: zoom-out; }
+  .loupe[open] { display: grid; }
+  .loupe img { max-width: 100%; max-height: 100%; width: auto; height: auto; box-shadow: 0 0 0 1px var(--edge-2); }
+  .loupe .fermer {
+    position: absolute; top: 14px; right: 16px; width: 42px; height: 42px; cursor: pointer; border-radius: 50%;
+    background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .35); font: 600 22px/1 "Chakra Petch", sans-serif;
+  }
+  .loupe .fermer:hover { border-color: var(--accent); color: var(--accent); }
+  .loupe .texte-loupe { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: #b9c0c9; font-size: 14px; padding-inline: 20px; }
+
+
+  /* ——— La page Versions (la refonte, 12/12/2026) : une ligne par version, qu'un clic déplie ——— */
+  .lien-suite { display: inline-flex; align-items: center; gap: 6px; font: 600 16px/1.2 "Chakra Petch", sans-serif; color: var(--accent-hi); text-decoration: none; letter-spacing: .3px; }
+  .lien-suite:hover { text-decoration: underline; }
+  .page-titre { padding-block: clamp(40px, 6vw, 70px) 0; }
+  .page-titre .intro { max-width: 760px; gap: 16px; justify-items: center; }
+  .page-titre h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.05; }
+  .page-titre p { color: var(--dim); font-size: clamp(18px, 2.1vw, 20px); }
+  .versions { display: grid; gap: 8px; margin-top: 34px; }
+  .annee { margin: 0 0 6px; font: 700 13px/1 "Chakra Petch", sans-serif; letter-spacing: 2px; color: var(--dim); }
+  .version { background: var(--panel); box-shadow: inset 0 0 0 1px var(--edge); }
+  .version[open] { box-shadow: inset 0 0 0 1px rgba(255, 35, 64, .45); }
+  .version > summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 92px 160px 1fr 24px; gap: 16px; align-items: center; padding: 16px 20px; }
+  .version > summary::-webkit-details-marker { display: none; }
+  .version > summary::after { content: "+"; color: var(--accent); font-size: 24px; line-height: 1; justify-self: end; }
+  .version[open] > summary::after { content: "–"; }
+  .version > summary:focus-visible, .serie > summary:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .version .numero { font: 600 26px/1 Teko, sans-serif; color: var(--ink); letter-spacing: .6px; }
+  .version time { color: var(--dim); font-size: 15.5px; }
+  .version .titre { font: 700 18.5px/1.25 "Chakra Petch", sans-serif; color: var(--ink); }
+  .version .titre small { display: block; font: 500 16px/1.4 Rajdhani, sans-serif; color: var(--dim); margin-top: 3px; }
+  .version .neuf { display: inline-block; margin-left: 10px; vertical-align: 3px; padding: 3px 8px; background: var(--accent); color: #fff; font: 700 11px/1 "Chakra Petch", sans-serif; letter-spacing: 1.2px; }
+  .version .dedans { display: grid; gap: 30px; padding: 8px 20px 24px 128px; }
+  .version .point { display: grid; grid-template-columns: 1fr 1.1fr; gap: 26px; align-items: start; }
+  .version .point.sans-image { grid-template-columns: minmax(0, 760px); }
+  .version .point .texte { display: grid; gap: 12px; align-content: start; }
+  .version .point h3 { font-size: 21px; line-height: 1.2; }
+  .version .point .texte > p, .version .recit { font-size: 17.5px; }
+  .version .recit { max-width: 760px; color: var(--text); }
+  .version .point .actions { justify-content: flex-start; }
+  .version .capture { border-radius: 8px; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 18px 44px rgba(0, 0, 0, .5); }
+  .version .capture:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .version .trio { margin-top: 0; }
+  .version .bas { margin: 0; }
+  .version .bas a { font-size: 16px; }
+  .serie { margin-top: 18px; background: rgba(255, 255, 255, .02); box-shadow: inset 0 0 0 1px var(--edge-2); }
+  .serie[open] { background: transparent; box-shadow: none; }
+  .serie > summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 92px 1fr auto; gap: 16px; align-items: center; padding: 18px 20px; }
+  .serie > summary::-webkit-details-marker { display: none; }
+  .serie > summary .numero { font: 600 26px/1 Teko, sans-serif; color: var(--dim); letter-spacing: .6px; }
+  .serie > summary .titre { font: 700 18.5px/1.25 "Chakra Petch", sans-serif; color: var(--ink); }
+  .serie > summary .titre small { display: block; font: 500 16px/1.4 Rajdhani, sans-serif; color: var(--dim); margin-top: 3px; }
+  .serie > summary .ouvrir { font: 600 15px/1 Rajdhani, sans-serif; letter-spacing: .5px; color: var(--accent-hi); white-space: nowrap; }
+  .serie > summary .ouvrir .ferme::after { content: " ▾"; }
+  .serie > summary .ouvrir .ouvert::after { content: " ▴"; }
+  .serie:not([open]) > summary .ouvert, .serie[open] > summary .ferme { display: none; }
+  .serie[open] > summary { grid-template-columns: 1fr auto; padding-inline: 0; }
+  .serie[open] > summary .numero { display: none; }
+  .serie .dedans-serie { display: grid; gap: 8px; }
+  .apres-versions { margin-top: 30px; text-align: center; color: var(--dim); display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: baseline; }
+  .apres-versions .fr, .apres-versions .en { display: inline-flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: baseline; }
+  @media (max-width: 800px) {
+    .version > summary { grid-template-columns: auto 1fr 20px; gap: 6px 14px; align-items: baseline; }
+    .version time { grid-column: 2; grid-row: 1; font-size: 14.5px; }
+    .version .titre { grid-column: 1 / -1; grid-row: 2; }
+    .version > summary::after { grid-column: 3; grid-row: 1; align-self: center; }
+    .version .dedans { padding-left: 20px; }
+    .version .point { grid-template-columns: 1fr; }
+    .version .point .capture { order: -1; }
+    .serie > summary { grid-template-columns: 1fr; }
+    .serie > summary .numero { display: none; }
+  }
+
+
+  /* ——— Les versions d'Aurora Backup et d'Aurora Files (la refonte, lot D) : leurs notes telles quelles ——— */
+  .version .dedans > .puces { max-width: 780px; gap: 9px; font-size: 17.5px; }
+  .version .dedans > .puces li { grid-template-columns: 18px 1fr; gap: 10px; }
+  .version .dedans > .puces li::before { width: 9px; height: 9px; margin-top: 10px; }
+  .version .garantie { max-width: 780px; color: var(--dim); font-size: 16px; padding: 2px 0 2px 14px; border-left: 3px solid var(--accent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- gabarit : barre du haut (fabriquée par _outils/langues.py, ne pas modifier ici) -->
+<header class="site-barre site-part">
+  <div class="site-cadre">
+    <a class="site-marque" href="/en/" aria-label="Aurora, home"><img src="/favicon.svg" alt="" width="32" height="32"><span>AURORA</span></a>
+    <nav class="site-famille" aria-label="The apps">
+      <a href="/en/aurora/"><img src="/favicon.svg" alt="" width="22" height="22"><span class="site-nom"><b>Aurora</b><small><span class="en">PC monitor</span></small></span></a>
+      <a href="/en/backup/"><img src="/img/backup/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Backup</b><small><span class="en">File backup</span></small></span></a>
+      <a href="/en/files/" class="site-ici" aria-current="page"><img src="/img/files/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Files</b><small><span class="en">File explorer</span></small></span></a>
+      <span class="site-sep" aria-hidden="true"></span>
+      <a class="site-simple" href="/en/skins/">Skins</a>
+      <a class="site-simple" href="/en/faq/"><span class="en">Help</span></a>
+    </nav>
+    <div class="site-vide"></div>
+    <a class="site-kofi" href="https://ko-fi.com/auroraapp" rel="noopener" aria-label="Buy a coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9z"/></svg><span class="site-libelle"><span class="en">Buy a coffee</span></span></a>
+    <div class="site-langues" role="group" aria-label="Langue / Language">
+      <button id="btn-fr" type="button" aria-pressed="true">FR</button>
+      <button id="btn-en" type="button" aria-pressed="false">EN</button>
+    </div>
+    <button class="site-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-tiroir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="site-tiroir" id="site-tiroir" aria-label="Menu">
+    <a href="/en/aurora/"><img src="/favicon.svg" alt="" width="28" height="28"><span>Aurora<small><span class="en">PC monitor</span></small></span></a>
+    <a href="/en/backup/"><img src="/img/backup/logo.svg" alt="" width="28" height="28"><span>Aurora Backup<small><span class="en">Backs up your files</span></small></span></a>
+    <a href="/en/files/" class="site-ici" aria-current="page"><img src="/img/files/logo.svg" alt="" width="28" height="28"><span>Aurora Files<small><span class="en">File explorer</span></small></span></a>
+    <hr>
+    <a href="/en/skins/">Skins</a>
+    <a href="/en/faq/"><span class="en">Help and FAQ</span></a>
+    <a href="https://ko-fi.com/auroraapp" rel="noopener"><span class="en">♥ Buy a coffee</span></a>
+  </nav>
+</header>
+<div class="app-barre">
+  <div class="site-cadre">
+    <a class="app-nom" href="/en/files/"><img src="/img/files/logo.svg" alt="" width="26" height="26">Aurora Files <small>1.1.1</small></a>
+    <nav aria-label="On this page">
+      <a href="/en/files/#ce-qu-il-fait"><span class="en">What it does</span></a>
+      <a href="/en/files/#tes-fichiers-d-abord"><span class="en">Your files first</span></a>
+      <a href="/en/files/#installer"><span class="en">Install</span></a>
+      <a href="/en/files/#questions">Questions</a>
+      <a href="/en/files/versions/" class="site-ici" aria-current="page">Versions</a>
+    </nav>
+    <div class="site-vide"></div>
+    <a class="app-telecharger" href="/en/files/#installer" aria-label="Download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg><span class="site-libelle"><span class="en">Download</span></span></a>
+  </div>
+</div>
+<!-- gabarit : fin de la barre du haut -->
+
+<main id="haut">
+  <div class="page-titre">
+    <div class="wrap">
+      <div class="intro centre">
+        <div class="tag"><span class="en">RELEASE NOTES</span></div>
+        <h1><span class="en">Aurora Files versions</span></h1>
+        <p><span class="en">Every version, what it brought and when. There's nothing to download here: your Aurora Files tells you itself when a new version comes out.</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="versions">
+      <p class="annee"><span class="en">SERIES 1 · 3 VERSIONS</span></p>
+      <details class="version correctif" id="v-1-1-1" open>
+        <summary><span class="numero">1.1.1</span><time datetime="2026-12-11"><span class="en">December 11, 2026</span></time><h2 class="titre"><span class="en">The installer no longer stays behind</span> <span class="neuf"><span class="en">CURRENT</span></span><small><span class="en">After an update, the downloaded installer is deleted.</span></small></h2></summary>
+        <div class="dedans">
+          <ul class="puces">
+            <li><span><span class="en"><b>After an update,</b> the installer that was downloaded no longer stays in the updates folder: Aurora Files waits until it has finished, then deletes it. The one from the previous version, left behind, goes too.</span></span></li>
+          </ul>
+          <p class="garantie"><span class="en"><b>Your files:</b> nothing changes for them.</span></p>
+          <p class="bas"><a href="https://github.com/Neurogis44/aurora-files-versions/releases/tag/v1.1.1" rel="noopener"><span class="en">This version on GitHub ↗</span></a></p>
+        </div>
+      </details>
+      <details class="version" id="v-1-1-0">
+        <summary><span class="numero">1.1.0</span><time datetime="2026-12-11"><span class="en">December 11, 2026</span></time><h2 class="titre"><span class="en">Your folders can open with Aurora Files</span><small><span class="en">A double-clicked folder, Win + E or “This PC” open it, if you choose so in Settings.</span></small></h2></summary>
+        <div class="dedans">
+          <ul class="puces">
+            <li><span><span class="en"><b>Your folders can open with Aurora Files.</b> In Settings, “Opening folders”: choose “With Aurora Files”, and a double-clicked folder, Win + E, “This PC” or a folder opened by a program (Downloads, “Show in folder”) open Aurora Files. It's your choice: nothing changes until you make it.</span></span></li>
+            <li><span><span class="en"><b>In the window that's already open:</b> what Windows hands over arrives in a new tab, which glows for a second, and the window comes to the front.</span></span></li>
+            <li><span><span class="en"><b>Come back whenever you like:</b> “With Windows File Explorer”, in one click, or by uninstalling Aurora Files, which puts everything back. Only for your Windows account: the other accounts on the PC don't change.</span></span></li>
+            <li><span><span class="en"><b>Just this once,</b> right-clicking a folder offers “Open in Windows File Explorer”.</span></span></li>
+            <li><span><span class="en"><b>If another program takes over,</b> Aurora Files doesn't take it back on its own: Settings tell you, with “Take them back”.</span></span></li>
+          </ul>
+          <p class="garantie"><span class="en"><b>Your files:</b> nothing changes for them.</span></p>
+          <p class="bas"><a href="https://github.com/Neurogis44/aurora-files-versions/releases/tag/v1.1.0" rel="noopener"><span class="en">This version on GitHub ↗</span></a></p>
+        </div>
+      </details>
+      <details class="version" id="v-1-0-0">
+        <summary><span class="numero">1.0.0</span><time datetime="2026-12-11"><span class="en">December 11, 2026</span></time><h2 class="titre"><span class="en">Version 1.0: put to the test</span><small><span class="en">A power cut, a USB drive pulled out, a full disk, very long paths: your files stay whole.</span></small></h2></summary>
+        <div class="dedans">
+          <p class="recit"><span class="en"><b>Aurora Files 1.0.</b> Before calling it 1.0, we put it to the test: a power cut, very long paths, a USB drive pulled out, a full disk, a million files.</span></p>
+          <ul class="puces">
+            <li><span><span class="en"><b>A power cut during a copy</b> never leaves a half-written file under its real name: each file is fully written to the disk before it takes its name, and what is left of an interrupted copy is cleaned up the next time you open Aurora Files.</span></span></li>
+            <li><span><span class="en"><b>A USB drive pulled out or a full disk</b> during a copy: the copy stops and says so in plain words (“The drive isn't responding”); plug the drive back in or free up some space, then “Try again” finishes the job, leaving nothing half-written.</span></span></li>
+            <li><span><span class="en"><b>Very long paths</b> (over 260 characters): PDFs, videos, music and their pictures open in the preview, and the Recycle Bin accepts them (Ctrl + Z included).</span></span></li>
+            <li><span><span class="en">Copying thousands of tiny files can take a little longer: that is the price of this safety.</span></span></li>
+          </ul>
+          <p class="garantie"><span class="en"><b>Your files:</b> nothing changes for them.</span></p>
+          <p class="bas"><a href="https://github.com/Neurogis44/aurora-files-versions/releases/tag/v1.0.0" rel="noopener"><span class="en">This version on GitHub ↗</span></a></p>
+        </div>
+      </details>
+    </div>
+    <p class="apres-versions"><span class="en">No Aurora Files yet? <a class="lien-suite" href="/en/files/#installer">It installs from its page →</a></span></p>
+  </div>
+</main>
+
+<div class="site-note">
+  <div class="site-cadre">
+    <p><span class="en">Aurora is a personal project, free, offered as is, with no warranty (see its <a href="/en/licence/">licence</a>). It was put together on a handful of PCs only: on very different hardware, it may show fewer things.</span></p>
+    <p><span class="en">A question? The answer may be in the <a href="/en/faq/">FAQ</a>. A bug, a motherboard Aurora reads badly, an idea? Write to me from Aurora (Settings → Support) or at <a href="mailto:contact@auroraapp.ca">contact@auroraapp.ca</a>. Say what you see and on what hardware; if there was a crash, the file <code>%APPDATA%\Aurora\crash.log</code> helps a lot.</span></p>
+    <p><span class="en">You can also find it on AlternativeTo, the directory of apps and their alternatives.</span></p>
+    <a class="alternativeto" href="https://alternativeto.net/software/aurora-hardware-monitor/about/?utm_source=badge&amp;utm_medium=referral" rel="noopener"><img src="/img/alternativeto.svg" alt="Aurora Hardware Monitor | AlternativeTo" width="244" height="83" loading="lazy"></a>
+    <p><span class="en">Open-source libraries used: LibreHardwareMonitor, HidSharp, PresentMon, and the Orbitron, Rajdhani, Teko, Chakra Petch and Exo 2&nbsp;fonts. Their licences ship with the installation.</span></p>
+  </div>
+</div>
+<!-- gabarit : bas de page (fabriqué par _outils/langues.py, ne pas modifier ici) -->
+<footer class="site-pied">
+  <div class="site-cadre site-colonnes">
+    <div class="site-qui">
+      <a class="site-marque" href="/en/"><img src="/favicon.svg" alt="" width="32" height="32"><span>AURORA</span></a>
+      <p><span class="en">Free software for Windows, in plain words. Made by Denis, in Québec, with no account and no ads.</span></p>
+      <a class="site-kofi" href="https://ko-fi.com/auroraapp" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9z"/></svg><span class="en">Buy a coffee</span></a>
+    </div>
+    <div>
+      <p class="site-titre"><span class="en">The apps</span></p>
+      <ul>
+        <li><a href="/en/aurora/">Aurora</a></li>
+        <li><a href="/en/backup/">Aurora Backup</a></li>
+        <li><a href="/en/files/">Aurora Files</a></li>
+        <li><a href="/en/skins/"><span class="en">The skins</span></a></li>
+        <li><a href="/en/aurora/#stream-deck"><span class="en">The Stream Deck plugin</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="en">Help</span></p>
+      <ul>
+        <li><a href="/en/faq/"><span class="en">FAQ</span></a></li>
+        <li><span class="en">Release notes:</span><br><a href="/en/aurora/versions/">Aurora</a> · <a href="/en/backup/versions/">Backup</a> · <a href="/en/files/versions/">Files</a></li>
+        <li><a href="mailto:contact@auroraapp.ca"><span class="en">Write to Denis</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="en">About</span></p>
+      <ul>
+        <li><a href="/en/presse/"><span class="en">Press kit</span></a></li>
+        <li>Licences&nbsp;:<br><a href="/en/licence/">Aurora</a> · <a href="/en/backup/licence/">Backup</a> · <a href="/en/files/licence/">Files</a></li>
+        <li><a href="/en/conditions/"><span class="en">Terms of sale</span></a></li>
+        <li><a href="/en/confidentialite/"><span class="en">Privacy</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="en">Follow</span></p>
+      <ul>
+        <li><a href="https://discord.gg/fwftAMTeFK" rel="noopener">Discord</a></li>
+        <li><a href="https://www.youtube.com/@Auroraapp-info" rel="noopener">YouTube</a></li>
+        <li><a href="https://www.facebook.com/AuroraMoniteur" rel="noopener">Facebook</a></li>
+        <li><a href="https://alternativeto.net/software/aurora-hardware-monitor/about/" rel="noopener">AlternativeTo</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-cadre site-bas">
+    <span><span class="en">Personal projects, free, offered as is, with no warranty (see their licences).</span></span>
+    <span><span class="en">This site counts its visitors with Cloudflare, with no cookies and nothing that identifies anyone; the apps themselves know nothing about it.</span></span>
+  </div>
+</footer>
+<!-- gabarit : fin du bas de page -->
+
+<script>
+(function () {
+  var racine = document.documentElement;
+  var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var langue = 'fr';
+
+  /* ——— Langue : textes, et images et vidéos de la bonne langue ——— */
+  var boutons = { fr: document.getElementById('btn-fr'), en: document.getElementById('btn-en') };
+  var titres = { fr: "Les versions d'Aurora Files — notes de version", en: "Aurora Files versions — release notes" };
+
+  function medias() {
+    document.querySelectorAll('[data-src-' + langue + ']').forEach(function (el) {
+      var src = el.getAttribute('data-src-' + langue);
+      var poster = el.getAttribute('data-poster-' + langue);
+      if (poster && el.getAttribute('poster') !== poster) { el.setAttribute('poster', poster); }
+      if (el.getAttribute('src') !== src) {
+        el.setAttribute('src', src);
+        if (el.tagName === 'VIDEO') { el.load(); if (el.dataset.visible === 'oui' && !calme) { el.play().catch(function () {}); } }
+      }
+    });
+    document.querySelectorAll('[data-alt-' + langue + ']').forEach(function (el) {
+      var texte = el.getAttribute('data-alt-' + langue);
+      if (el.tagName === 'VIDEO') { el.setAttribute('aria-label', texte); } else if (el.getAttribute('alt') !== null) { el.setAttribute('alt', texte); }
+    });
+  }
+
+  function appliquer(choix) {
+    langue = choix;
+    racine.setAttribute('data-lang', choix);
+    racine.lang = choix;
+    document.title = titres[choix];
+    boutons.fr.setAttribute('aria-pressed', String(choix === 'fr'));
+    boutons.en.setAttribute('aria-pressed', String(choix === 'en'));
+    medias();
+  }
+  // Chaque langue a sa propre adresse : le français à la racine, l'anglais sous /en/ (son lien « alternate »). La page
+  // reste dans sa langue, jamais d'après celle du navigateur : les robots des moteurs de recherche lisent en anglais, et
+  // prenaient les pages françaises pour des pages anglaises. Un lien « ?lang=en » (courriels, Readme anglais) ou un choix
+  // déjà fait (FR, EN) mènent à l'autre adresse.
+  var ici = racine.getAttribute('data-langue-page') === 'en' ? 'en' : 'fr';
+  var lienAutre = document.querySelector('link[rel="alternate"][hreflang="' + (ici === 'en' ? 'fr' : 'en') + '"]');
+  var autre = lienAutre ? new URL(lienAutre.getAttribute('href'), location.href).pathname : null;
+  function retenir(choix) {
+    try { localStorage.setItem('aurora-langue', choix); } catch (e) { /* navigation privée */ }
+  }
+  function aller(choix) {
+    retenir(choix);
+    if (choix !== ici && autre) { location.href = autre + location.hash; }
+  }
+  var demandee = new URLSearchParams(location.search).get('lang');
+  var retenue = null;
+  try { retenue = localStorage.getItem('aurora-langue'); } catch (e) { /* idem */ }
+  var voulue = demandee === 'fr' || demandee === 'en' ? demandee : retenue;
+  if (voulue && voulue !== ici && autre) { location.replace(autre + location.hash); }
+  appliquer(ici);
+  boutons.fr.addEventListener('click', function () { aller('fr'); });
+  boutons.en.addEventListener('click', function () { aller('en'); });
+  // Un navigateur dans l'autre langue, sans choix fait : une pastille propose l'autre version.
+  var langueNavigateur = (navigator.language || 'fr').toLowerCase();
+  var autreLangue = ici === 'fr' ? langueNavigateur.indexOf('fr') !== 0 : langueNavigateur.indexOf('fr') === 0;
+  if (!voulue && autre && autreLangue) {
+    var pastille = document.createElement('a');
+    pastille.href = autre + location.hash;
+    pastille.lang = ici === 'fr' ? 'en' : 'fr';
+    pastille.textContent = ici === 'fr' ? 'English version →' : 'Version française →';
+    pastille.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:1000;padding:10px 18px;border-radius:999px;' +
+      'background:var(--accent,#ff2340);color:#fff;font:600 15px/1.2 Rajdhani,system-ui,sans-serif;text-decoration:none;' +
+      'box-shadow:0 8px 24px rgba(0,0,0,.4)';
+    pastille.addEventListener('click', function () { retenir(ici === 'fr' ? 'en' : 'fr'); });
+    document.body.appendChild(pastille);
+  }
+
+  /* ——— Une adresse qui mène à une version la déplie : #v-1-0-0 ——— */
+  function suivreAdresse(e) {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (!id) { return; }
+    var cible = document.getElementById(id);
+    if (!cible) { return; }
+    for (var d = cible.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) { d.open = true; }
+    cible.scrollIntoView({ behavior: e ? 'smooth' : 'instant' });
+  }
+  window.addEventListener('hashchange', suivreAdresse);
+  suivreAdresse();
+
+})();
+</script>
+
+<!-- Compteur de visites de Cloudflare : pas de cookie, pas de profil, rien qui identifie personne.
+     Il n'est pas injecté automatiquement (les enregistrements DNS sont en « DNS only », obligatoire
+     pour le certificat de GitHub Pages), d'où ce script posé à la main. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "2b2e9afa214040b4842912487d06564f"}'></script>
+</body>
+</html>

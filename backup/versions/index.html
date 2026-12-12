@@ -1,0 +1,542 @@
+<!doctype html>
+<!-- Page écrite dans les deux langues : sa version anglaise (/en/…) et son référencement se refont avec _outils/langues.py. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les versions d'Aurora Backup — notes de version</title>
+<meta name="description" content="Chaque version d'Aurora Backup, logiciel de sauvegarde gratuit pour Windows : ce qu'elle a apporté et quand, depuis la 1.0.">
+<meta name="theme-color" content="#09090b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aurora Backup — les versions">
+<meta property="og:description" content="Chaque version d'Aurora Backup, ce qu'elle a apporté et quand. Ton Aurora Backup te prévient elle-même quand une nouvelle version sort.">
+<meta property="og:image" content="https://auroraapp.ca/img/backup/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- référencement : début (fabriqué par _outils/langues.py, ne pas modifier ici) -->
+<link rel="canonical" href="https://auroraapp.ca/backup/versions/">
+<link rel="alternate" hreflang="fr" href="https://auroraapp.ca/backup/versions/">
+<link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/backup/versions/">
+<link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/backup/versions/">
+<meta property="og:url" content="https://auroraapp.ca/backup/versions/">
+<meta property="og:site_name" content="Aurora">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_US">
+<!-- référencement : fin -->
+<link rel="icon" href="/img/backup/logo.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Rajdhani:wght@500;600;700&family=Teko:wght@500;600&display=swap">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js" defer></script>
+<style>
+  /* Carbone, le thème d'origine d'Aurora : fibre de carbone, rouge vif, coins coupés. */
+  :root {
+    --theme: #ff2340;
+  }
+  
+  html { scroll-behavior: smooth; }
+  
+  body {
+    background:
+      radial-gradient(1300px 620px at 50% -240px, rgba(255, 35, 64, .22), transparent 70%),
+      radial-gradient(900px 520px at 105% 32%, rgba(255, 35, 64, .07), transparent 70%),
+      radial-gradient(900px 520px at -5% 62%, rgba(255, 35, 64, .05), transparent 70%),
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, .021) 0 3px, transparent 3px 6px),
+      repeating-linear-gradient(-45deg, rgba(0, 0, 0, .32) 0 3px, transparent 3px 6px),
+      var(--ground);
+    color: var(--text);
+    font: 500 18px/1.6 Rajdhani, "Segoe UI", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  img, video { display: block; max-width: 100%; height: auto; }
+  a { color: var(--accent-hi); }
+  strong, b { color: var(--ink); font-weight: 600; }
+  h1, h2, h3 { font-family: "Chakra Petch", "Segoe UI", sans-serif; color: var(--ink); margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(44px, 8.4vw, 92px); line-height: .98; letter-spacing: .5px; font-weight: 700; }
+  h2 { font-size: clamp(28px, 4.6vw, 46px); line-height: 1.08; font-weight: 700; }
+  h3 { font-size: clamp(23px, 3vw, 30px); line-height: 1.12; font-weight: 700; }
+  p { margin: 0; }
+  .wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
+  .centre { text-align: center; margin-inline: auto; }
+  .intro { max-width: 760px; display: grid; gap: 14px; }
+  .intro p { color: var(--dim); font-size: clamp(18px, 2.2vw, 21px); }
+
+  /* Étiquette de section : le rectangle rouge en biais d'Aurora. */
+  .tag { display: inline-block; width: fit-content; transform: skewX(-12deg); background: var(--accent); padding: 4px 14px; }
+  .tag span { display: block; transform: skewX(12deg); color: #fff; font: 700 12.5px/1.5 "Chakra Petch", sans-serif; letter-spacing: 1.8px; }
+
+  /* Boutons aux coins coupés. */
+  .bouton {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; cursor: pointer;
+    background: var(--accent); color: #fff; border: 0;
+    font: 600 18px/1 "Chakra Petch", sans-serif; letter-spacing: .4px; padding: 17px 28px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: filter .2s, transform .2s;
+  }
+  .bouton:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  .bouton:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .bouton svg { width: 20px; height: 20px; flex: none; }
+  .bouton.discret { background: rgba(255, 255, 255, .04); color: var(--ink); box-shadow: inset 0 0 0 1px var(--edge-2); }
+  .bouton.discret:hover { background: rgba(255, 255, 255, .08); }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+  .puces { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+  .puces li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; }
+  .puces li::before {
+    content: ""; width: 10px; height: 10px; margin-top: 9px; background: var(--accent); transform: rotate(45deg);
+    box-shadow: 0 0 12px rgba(255, 35, 64, .6);
+  }
+  .temoin {
+    border-left: 3px solid var(--accent); padding: 12px 18px; background: linear-gradient(90deg, rgba(255, 35, 64, .1), transparent);
+    color: var(--ink); font-size: 18px; font-style: italic;
+  }
+  .temoin cite { display: block; margin-top: 6px; font-style: normal; color: var(--dim); font-size: 15px; }
+
+  .trio { display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); margin-top: clamp(56px, 8vw, 96px); }
+  @media (max-width: 900px) { .trio { grid-template-columns: 1fr; } }
+  a.carte { text-decoration: none; color: inherit; }
+  a.carte .suite { color: var(--accent-hi); font-weight: 600; }
+  a.carte:hover .suite { text-decoration: underline; }
+
+  /* Panneaux aux coins coupés, lueur qui suit la souris. */
+  .carte {
+    position: relative; padding: 22px 22px 24px; background: var(--panel);
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+    display: grid; gap: 10px; align-content: start;
+  }
+  .carte::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 35, 64, .16), transparent 60%);
+  }
+  .carte:hover::before { opacity: 1; }
+  .carte::after { content: ""; position: absolute; left: 0; top: 0; width: 46px; height: 2px; background: var(--accent); }
+  .carte h4 { margin: 0; color: var(--ink); font: 700 19px/1.2 "Chakra Petch", sans-serif; }
+  .carte p { color: var(--dim); font-size: 16.5px; line-height: 1.5; }
+  .carte .icone { width: 38px; height: 38px; color: var(--accent); }
+  .carte .icone svg { width: 38px; height: 38px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  code {
+    font: 500 14px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--ink);
+    background: rgba(255, 255, 255, .05); padding: 2px 7px; overflow-wrap: anywhere;
+  }
+
+  /* Le badge d'AlternativeTo : leur image, gardée ici (aucune requête vers eux avant un clic). */
+  .site-note .alternativeto { justify-self: start; margin-top: 2px; }
+  .site-note .alternativeto img { width: 183px; height: auto; }
+
+  /* Loupe : un clic sur une capture l'agrandit. */
+  .loupe { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; padding: clamp(12px, 3vw, 40px); background: rgba(0, 0, 0, .93); cursor: zoom-out; }
+  .loupe[open] { display: grid; }
+  .loupe img { max-width: 100%; max-height: 100%; width: auto; height: auto; box-shadow: 0 0 0 1px var(--edge-2); }
+  .loupe .fermer {
+    position: absolute; top: 14px; right: 16px; width: 42px; height: 42px; cursor: pointer; border-radius: 50%;
+    background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .35); font: 600 22px/1 "Chakra Petch", sans-serif;
+  }
+  .loupe .fermer:hover { border-color: var(--accent); color: var(--accent); }
+  .loupe .texte-loupe { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: #b9c0c9; font-size: 14px; padding-inline: 20px; }
+
+
+  /* ——— La page Versions (la refonte, 12/12/2026) : une ligne par version, qu'un clic déplie ——— */
+  .lien-suite { display: inline-flex; align-items: center; gap: 6px; font: 600 16px/1.2 "Chakra Petch", sans-serif; color: var(--accent-hi); text-decoration: none; letter-spacing: .3px; }
+  .lien-suite:hover { text-decoration: underline; }
+  .page-titre { padding-block: clamp(40px, 6vw, 70px) 0; }
+  .page-titre .intro { max-width: 760px; gap: 16px; justify-items: center; }
+  .page-titre h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.05; }
+  .page-titre p { color: var(--dim); font-size: clamp(18px, 2.1vw, 20px); }
+  .versions { display: grid; gap: 8px; margin-top: 34px; }
+  .annee { margin: 0 0 6px; font: 700 13px/1 "Chakra Petch", sans-serif; letter-spacing: 2px; color: var(--dim); }
+  .version { background: var(--panel); box-shadow: inset 0 0 0 1px var(--edge); }
+  .version[open] { box-shadow: inset 0 0 0 1px rgba(255, 35, 64, .45); }
+  .version > summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 92px 160px 1fr 24px; gap: 16px; align-items: center; padding: 16px 20px; }
+  .version > summary::-webkit-details-marker { display: none; }
+  .version > summary::after { content: "+"; color: var(--accent); font-size: 24px; line-height: 1; justify-self: end; }
+  .version[open] > summary::after { content: "–"; }
+  .version > summary:focus-visible, .serie > summary:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .version .numero { font: 600 26px/1 Teko, sans-serif; color: var(--ink); letter-spacing: .6px; }
+  .version time { color: var(--dim); font-size: 15.5px; }
+  .version .titre { font: 700 18.5px/1.25 "Chakra Petch", sans-serif; color: var(--ink); }
+  .version .titre small { display: block; font: 500 16px/1.4 Rajdhani, sans-serif; color: var(--dim); margin-top: 3px; }
+  .version .neuf { display: inline-block; margin-left: 10px; vertical-align: 3px; padding: 3px 8px; background: var(--accent); color: #fff; font: 700 11px/1 "Chakra Petch", sans-serif; letter-spacing: 1.2px; }
+  .version .dedans { display: grid; gap: 30px; padding: 8px 20px 24px 128px; }
+  .version .point { display: grid; grid-template-columns: 1fr 1.1fr; gap: 26px; align-items: start; }
+  .version .point.sans-image { grid-template-columns: minmax(0, 760px); }
+  .version .point .texte { display: grid; gap: 12px; align-content: start; }
+  .version .point h3 { font-size: 21px; line-height: 1.2; }
+  .version .point .texte > p, .version .recit { font-size: 17.5px; }
+  .version .recit { max-width: 760px; color: var(--text); }
+  .version .point .actions { justify-content: flex-start; }
+  .version .capture { border-radius: 8px; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 18px 44px rgba(0, 0, 0, .5); }
+  .version .capture:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .version .trio { margin-top: 0; }
+  .version .bas { margin: 0; }
+  .version .bas a { font-size: 16px; }
+  .serie { margin-top: 18px; background: rgba(255, 255, 255, .02); box-shadow: inset 0 0 0 1px var(--edge-2); }
+  .serie[open] { background: transparent; box-shadow: none; }
+  .serie > summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 92px 1fr auto; gap: 16px; align-items: center; padding: 18px 20px; }
+  .serie > summary::-webkit-details-marker { display: none; }
+  .serie > summary .numero { font: 600 26px/1 Teko, sans-serif; color: var(--dim); letter-spacing: .6px; }
+  .serie > summary .titre { font: 700 18.5px/1.25 "Chakra Petch", sans-serif; color: var(--ink); }
+  .serie > summary .titre small { display: block; font: 500 16px/1.4 Rajdhani, sans-serif; color: var(--dim); margin-top: 3px; }
+  .serie > summary .ouvrir { font: 600 15px/1 Rajdhani, sans-serif; letter-spacing: .5px; color: var(--accent-hi); white-space: nowrap; }
+  .serie > summary .ouvrir .ferme::after { content: " ▾"; }
+  .serie > summary .ouvrir .ouvert::after { content: " ▴"; }
+  .serie:not([open]) > summary .ouvert, .serie[open] > summary .ferme { display: none; }
+  .serie[open] > summary { grid-template-columns: 1fr auto; padding-inline: 0; }
+  .serie[open] > summary .numero { display: none; }
+  .serie .dedans-serie { display: grid; gap: 8px; }
+  .apres-versions { margin-top: 30px; text-align: center; color: var(--dim); display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: baseline; }
+  .apres-versions .fr, .apres-versions .en { display: inline-flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: baseline; }
+  @media (max-width: 800px) {
+    .version > summary { grid-template-columns: auto 1fr 20px; gap: 6px 14px; align-items: baseline; }
+    .version time { grid-column: 2; grid-row: 1; font-size: 14.5px; }
+    .version .titre { grid-column: 1 / -1; grid-row: 2; }
+    .version > summary::after { grid-column: 3; grid-row: 1; align-self: center; }
+    .version .dedans { padding-left: 20px; }
+    .version .point { grid-template-columns: 1fr; }
+    .version .point .capture { order: -1; }
+    .serie > summary { grid-template-columns: 1fr; }
+    .serie > summary .numero { display: none; }
+  }
+
+
+  /* ——— Les versions d'Aurora Backup et d'Aurora Files (la refonte, lot D) : leurs notes telles quelles ——— */
+  .version .dedans > .puces { max-width: 780px; gap: 9px; font-size: 17.5px; }
+  .version .dedans > .puces li { grid-template-columns: 18px 1fr; gap: 10px; }
+  .version .dedans > .puces li::before { width: 9px; height: 9px; margin-top: 10px; }
+  .version .garantie { max-width: 780px; color: var(--dim); font-size: 16px; padding: 2px 0 2px 14px; border-left: 3px solid var(--accent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- gabarit : barre du haut (fabriquée par _outils/langues.py, ne pas modifier ici) -->
+<header class="site-barre site-part">
+  <div class="site-cadre">
+    <a class="site-marque" href="/" aria-label="Aurora, l'accueil"><img src="/favicon.svg" alt="" width="32" height="32"><span>AURORA</span></a>
+    <nav class="site-famille" aria-label="Les applications">
+      <a href="/aurora/"><img src="/favicon.svg" alt="" width="22" height="22"><span class="site-nom"><b>Aurora</b><small><span class="fr">Moniteur de PC</span><span class="en">PC monitor</span></small></span></a>
+      <a href="/backup/" class="site-ici" aria-current="page"><img src="/img/backup/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Backup</b><small><span class="fr">Sauvegarde</span><span class="en">File backup</span></small></span></a>
+      <a href="/files/"><img src="/img/files/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Files</b><small><span class="fr">Explorateur</span><span class="en">File explorer</span></small></span></a>
+      <span class="site-sep" aria-hidden="true"></span>
+      <a class="site-simple" href="/skins/">Skins</a>
+      <a class="site-simple" href="/faq/"><span class="fr">Aide</span><span class="en">Help</span></a>
+    </nav>
+    <div class="site-vide"></div>
+    <a class="site-kofi" href="https://ko-fi.com/auroraapp" rel="noopener" aria-label="Offrir un café"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9z"/></svg><span class="site-libelle"><span class="fr">Offrir un café</span><span class="en">Buy a coffee</span></span></a>
+    <div class="site-langues" role="group" aria-label="Langue / Language">
+      <button id="btn-fr" type="button" aria-pressed="true">FR</button>
+      <button id="btn-en" type="button" aria-pressed="false">EN</button>
+    </div>
+    <button class="site-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-tiroir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="site-tiroir" id="site-tiroir" aria-label="Menu">
+    <a href="/aurora/"><img src="/favicon.svg" alt="" width="28" height="28"><span>Aurora<small><span class="fr">Moniteur de PC</span><span class="en">PC monitor</span></small></span></a>
+    <a href="/backup/" class="site-ici" aria-current="page"><img src="/img/backup/logo.svg" alt="" width="28" height="28"><span>Aurora Backup<small><span class="fr">Sauvegarde de tes fichiers</span><span class="en">Backs up your files</span></small></span></a>
+    <a href="/files/"><img src="/img/files/logo.svg" alt="" width="28" height="28"><span>Aurora Files<small><span class="fr">Explorateur de fichiers</span><span class="en">File explorer</span></small></span></a>
+    <hr>
+    <a href="/skins/">Skins</a>
+    <a href="/faq/"><span class="fr">Aide et questions</span><span class="en">Help and FAQ</span></a>
+    <a href="https://ko-fi.com/auroraapp" rel="noopener"><span class="fr">♥ Offrir un café</span><span class="en">♥ Buy a coffee</span></a>
+  </nav>
+</header>
+<div class="app-barre">
+  <div class="site-cadre">
+    <a class="app-nom" href="/backup/"><img src="/img/backup/logo.svg" alt="" width="26" height="26">Aurora Backup <small>1.5.1</small></a>
+    <nav aria-label="Sur cette page">
+      <a href="/backup/#ce-qu-elle-fait"><span class="fr">Ce qu'elle fait</span><span class="en">What it does</span></a>
+      <a href="/backup/#rien-n-est-efface"><span class="fr">Rien n'est effacé</span><span class="en">Nothing is deleted</span></a>
+      <a href="/backup/#installer"><span class="fr">Installer</span><span class="en">Install</span></a>
+      <a href="/backup/#questions">Questions</a>
+      <a href="/backup/versions/" class="site-ici" aria-current="page">Versions</a>
+    </nav>
+    <div class="site-vide"></div>
+    <a class="app-telecharger" href="/backup/#installer" aria-label="Télécharger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg><span class="site-libelle"><span class="fr">Télécharger</span><span class="en">Download</span></span></a>
+  </div>
+</div>
+<!-- gabarit : fin de la barre du haut -->
+
+<main id="haut">
+  <div class="page-titre">
+    <div class="wrap">
+      <div class="intro centre">
+        <div class="tag"><span class="fr">NOTES DE VERSION</span><span class="en">RELEASE NOTES</span></div>
+        <h1><span class="fr">Les versions d'Aurora Backup</span><span class="en">Aurora Backup versions</span></h1>
+        <p><span class="fr">Chaque version, ce qu'elle a apporté et quand. Tu n'as rien à télécharger ici&nbsp;: ton Aurora Backup te prévient elle-même quand une nouvelle version sort.</span><span class="en">Every version, what it brought and when. There's nothing to download here: your Aurora Backup tells you itself when a new version comes out.</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="versions">
+      <p class="annee"><span class="fr">LA SÉRIE 1 · 8 VERSIONS</span><span class="en">SERIES 1 · 8 VERSIONS</span></p>
+      <details class="version" id="v-1-5-1" open>
+        <summary><span class="numero">1.5.1</span><time datetime="2026-12-11"><span class="fr">11 décembre 2026</span><span class="en">December 11, 2026</span></time><h2 class="titre"><span class="fr">Plus légère, cachée ou ouverte</span><span class="en">Lighter, hidden or open</span> <span class="neuf"><span class="fr">ACTUELLE</span><span class="en">CURRENT</span></span><small><span class="fr">La fenêtre est dessinée par le processeur&nbsp;: près de l'horloge, elle ne prend presque plus rien.</span><span class="en">The window is drawn by the processor: next to the clock, it takes almost nothing.</span></small></h2></summary>
+        <div class="dedans">
+          <ul class="puces">
+            <li><span><span class="fr">La fenêtre est maintenant dessinée par le processeur, sans la carte graphique. Avec certaines cartes graphiques (AMD, entre autres), la 1.5.0 cachée près de l'horloge pouvait occuper tout un cœur du processeur, du démarrage de Windows jusqu'à ce qu'on la quitte&nbsp;: elle ne prend maintenant presque plus rien, cachée ou ouverte.</span><span class="en">The window is now drawn by the processor, without the graphics card. With some graphics cards (AMD, among others), version 1.5.0 hidden near the clock could keep a whole processor core busy, from Windows startup until you quit it: it now uses almost nothing, hidden or open.</span></span></li>
+            <li><span><span class="fr">Rien ne change à l'écran.</span><span class="en">Nothing changes on screen.</span></span></li>
+          </ul>
+          <p class="garantie"><span class="fr">Moteur de sauvegarde&nbsp;: inchangé.</span><span class="en">Backup engine: unchanged.</span></p>
+          <p class="bas"><a href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/tag/backup-v1.5.1" rel="noopener"><span class="fr">Cette version sur GitHub ↗</span><span class="en">This version on GitHub ↗</span></a></p>
+        </div>
+      </details>
+      <details class="version" id="v-1-5-0">
+        <summary><span class="numero">1.5.0</span><time datetime="2026-12-05"><span class="fr">5 décembre 2026</span><span class="en">December 5, 2026</span></time><h2 class="titre"><span class="fr">La santé d'un SSD dans un boîtier USB</span><span class="en">The health of an SSD in a USB enclosure</span><small><span class="fr">«&nbsp;Lire ses détails&nbsp;»&nbsp;: sa vie restante, ses heures de marche, sa température et ses erreurs.</span><span class="en">“Read its details”: its remaining life, power-on hours, temperature and errors.</span></small></h2></summary>
+        <div class="dedans">
+          <ul class="puces">
+            <li><span><span class="fr">Nouveau, dans l'onglet Disques&nbsp;: «&nbsp;Lire ses détails&nbsp;» pour un SSD dans un boîtier USB. Branché par USB, Windows n'en dit rien de plus que «&nbsp;en bon état&nbsp;»&nbsp;; avec ta permission (comme pour cloner), Aurora Backup pose la question de santé à la puce du boîtier et montre sa vie restante, ses heures de marche, sa température et ses erreurs, comme pour un disque dans le PC. Rien n'est écrit sur le disque.</span><span class="en">New in the Drives tab: “Read its details” for an SSD in a USB enclosure. Over USB, Windows says nothing more than “in good health”; with your permission (like for cloning), Aurora Backup asks the enclosure's chip for the drive's health and shows its remaining life, power-on hours, temperature and errors, just like a drive inside the PC. Nothing is written to the drive.</span></span></li>
+            <li><span><span class="fr">Les détails lus sont retenus par ce PC et comptent pour la santé&nbsp;: si le disque de tes sauvegardes fatigue, l'accueil et l'avis près de l'horloge te le disent. «&nbsp;Relire&nbsp;» les remet à jour.</span><span class="en">The details read are remembered on this PC and count for health: if your backup drive is wearing out, the home screen and the notice near the clock tell you. “Read again” brings them up to date.</span></span></li>
+            <li><span><span class="fr">Les boîtiers connus sont ceux à puce Realtek, ASMedia ou JMicron les plus courants. Derrière un autre boîtier, la carte le dit simplement.</span><span class="en">The known enclosures are the most common ones with a Realtek, ASMedia or JMicron chip. Behind another enclosure, the card simply says so.</span></span></li>
+          </ul>
+          <p class="garantie"><span class="fr">Moteur de sauvegarde&nbsp;: inchangé.</span><span class="en">Backup engine: unchanged.</span></p>
+          <p class="bas"><a href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/tag/backup-v1.5.0" rel="noopener"><span class="fr">Cette version sur GitHub ↗</span><span class="en">This version on GitHub ↗</span></a></p>
+        </div>
+      </details>
+      <details class="version" id="v-1-4-0">
+        <summary><span class="numero">1.4.0</span><time datetime="2026-12-01"><span class="fr">1er décembre 2026</span><span class="en">December 1, 2026</span></time><h2 class="titre"><span class="fr">Formater une clé ou un disque</span><span class="en">Format a drive</span><small><span class="fr">En exFAT, NTFS ou FAT32, et «&nbsp;Effacer aussi pour de bon&nbsp;» pour donner ou vendre une clé.</span><span class="en">In exFAT, NTFS or FAT32, and “Also erase for good” to give away or sell a drive.</span></small></h2></summary>
+        <div class="dedans">
+          <ul class="puces">
+            <li><span><span class="fr">Nouveau, dans l'onglet Disques&nbsp;: «&nbsp;Formater une clé ou un disque&nbsp;». Tout effacer et repartir à neuf, en exFAT (conseillé pour une clé&nbsp;: Windows, Mac, téléviseurs), en NTFS ou en FAT32 (jusqu'à 32 Go), avec le nom de ton choix. Le disque de Windows et tes disques de sauvegarde ne sont jamais proposés, Windows demande ton autorisation, et la clé est vérifiée à la fin.</span><span class="en">New in the Drives tab: “Format a drive”. Erase everything and start fresh, in exFAT (recommended for a USB drive: Windows, Mac, TVs), NTFS or FAT32 (up to 32 GB), with the name you choose. Your Windows drive and your backup drives are never offered, Windows asks for your permission, and the drive is checked at the end.</span></span></li>
+            <li><span><span class="fr">«&nbsp;Effacer aussi pour de bon&nbsp;», pour donner ou vendre une clé&nbsp;: chaque octet est remplacé par des zéros, pour qu'aucun ancien fichier ne puisse être retrouvé.</span><span class="en">“Also erase for good”, to give away or sell a drive: every byte is replaced with zeros, so no old file can be recovered.</span></span></li>
+            <li><span><span class="fr">Pendant un formatage, un déménagement de Windows ou la remise d'une image, une petite animation montre que le travail avance&nbsp;: le rond de l'étape en cours tourne et, quand il n'y a pas de pourcentage à donner, une lueur glisse dans la barre.</span><span class="en">While formatting, moving Windows or restoring an image, a small animation shows the work is moving along: the current step's circle spins and, when there is no percentage to give, a glow slides along the bar.</span></span></li>
+          </ul>
+          <p class="garantie"><span class="fr">Moteur de sauvegarde&nbsp;: inchangé.</span><span class="en">Backup engine: unchanged.</span></p>
+          <p class="bas"><a href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/tag/backup-v1.4.0" rel="noopener"><span class="fr">Cette version sur GitHub ↗</span><span class="en">This version on GitHub ↗</span></a></p>
+        </div>
+      </details>
+      <details class="version" id="v-1-3-1">
+        <summary><span class="numero">1.3.1</span><time datetime="2026-12-01"><span class="fr">1er décembre 2026</span><span class="en">December 1, 2026</span></time><h2 class="titre"><span class="fr">Une image rangée au bon endroit</span><span class="en">An image saved in the right place</span><small><span class="fr">Jamais dans tes Documents ni sur OneDrive&nbsp;: sur un autre disque qui a la place.</span><span class="en">Never in your Documents or on OneDrive: on another drive with room for it.</span></small></h2></summary>
+        <div class="dedans">
+          <ul class="puces">
+            <li><span><span class="fr">«&nbsp;Clé vers une image&nbsp;» et «&nbsp;Un disque qui lâche&nbsp;» proposent maintenant de ranger l'image sur un autre disque qui a la place pour elle et qui accepte un fichier de cette taille, jamais dans un dossier que tu protèges&nbsp;: une image ne tombe plus dans tes Documents, ni sur OneDrive. Tu peux toujours choisir un autre endroit.</span><span class="en">“Drive to an image” and “A failing drive” now suggest saving the image on another drive that has room for it and accepts a file that size, never inside a folder you protect: an image no longer lands in your Documents, or on OneDrive. You can still choose another place.</span></span></li>
+          </ul>
+          <p class="garantie"><span class="fr">Moteur de sauvegarde&nbsp;: inchangé.</span><span class="en">Backup engine: unchanged.</span></p>
+          <p class="bas"><a href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/tag/backup-v1.3.1" rel="noopener"><span class="fr">Cette version sur GitHub ↗</span><span class="en">This version on GitHub ↗</span></a></p>
+        </div>
+      </details>
+      <details class="version" id="v-1-3-0">
+        <summary><span class="numero">1.3.0</span><time datetime="2026-11-30"><span class="fr">30 novembre 2026</span><span class="en">November 30, 2026</span></time><h2 class="titre"><span class="fr">Repartir d'une clé neuve</span><span class="en">Start over with a new key</span><small><span class="fr">Ta copie protégée rechiffrée avec une clé neuve, et Windows Hello pour confirmer que c'est toi.</span><span class="en">Your protected copy re-encrypted with a new key, and Windows Hello to confirm it's you.</span></small></h2></summary>
+        <div class="dedans">
+          <ul class="puces">
+            <li><span><span class="fr">Nouveau, dans le coin Avancé&nbsp;: «&nbsp;Repartir d'une clé neuve&nbsp;». Si quelqu'un a pu voir ton mot de passe ou ta clé de secours et avoir ton disque en main, toute ta copie protégée est rechiffrée sur place avec une clé neuve, un nouveau mot de passe et une nouvelle clé de secours&nbsp;; ensuite, les anciens n'ouvrent plus rien sur tes disques.</span><span class="en">New, in the Advanced corner: “Start over with a new key”. If someone may have seen your password or recovery key and had your drive in hand, your whole protected copy is re-encrypted in place with a new key, a new password and a new recovery key; after that, the old ones no longer open anything on your drives.</span></span></li>
+            <li><span><span class="fr">«&nbsp;Je l'ai oublié&nbsp;», «&nbsp;Une nouvelle clé de secours&nbsp;» et «&nbsp;Repartir d'une clé neuve&nbsp;» demandent d'abord à Windows de confirmer que c'est bien toi&nbsp;: Windows Hello (ton NIP, ton visage ou ton doigt), sinon le mot de passe de ta session Windows.</span><span class="en">“I forgot it”, “A new recovery key” and “Start over with a new key” first ask Windows to confirm it's really you: Windows Hello (your PIN, face or fingerprint), otherwise your Windows session password.</span></span></li>
+            <li><span><span class="fr">Une copie protégée par un mot de passe est mieux scellée&nbsp;: chaque fichier ne s'ouvre qu'à sa place (un fichier déplacé ou échangé sur le disque est vu, anciennes versions comprises), et ton PC remarque un carnet plus vieux remis sur le disque.</span><span class="en">A password-protected copy is sealed better: each file only opens in its own place (a file moved or swapped on the drive is caught, older versions included), and your PC notices an older record put back on the drive.</span></span></li>
+            <li><span><span class="fr">Ce qui est déjà sur tes disques se lit toujours. Mets à jour tous les PC de la famille&nbsp;: une version d'avant n'ouvre pas une copie protégée écrite par celle-ci (elle refuse, sans rien y toucher).</span><span class="en">What's already on your drives still reads. Update every PC in the family: an earlier version doesn't open a protected copy written by this one (it refuses, without touching anything).</span></span></li>
+          </ul>
+          <p class="garantie"><span class="fr">Moteur de sauvegarde&nbsp;: inchangé pour une copie sans mot de passe&nbsp;; une copie protégée passe au nouveau format au fil des sauvegardes.</span><span class="en">Backup engine: unchanged for a copy without a password; a protected copy moves to the new format as backups go.</span></p>
+          <p class="bas"><a href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/tag/backup-v1.3.0" rel="noopener"><span class="fr">Cette version sur GitHub ↗</span><span class="en">This version on GitHub ↗</span></a></p>
+        </div>
+      </details>
+      <details class="version" id="v-1-2-0">
+        <summary><span class="numero">1.2.0</span><time datetime="2026-11-29"><span class="fr">29 novembre 2026</span><span class="en">November 29, 2026</span></time><h2 class="titre"><span class="fr">Plusieurs comptes, un même disque</span><span class="en">Several accounts, one drive</span><small><span class="fr">Chaque personne a son propre dossier, à son prénom, sous le nom du PC.</span><span class="en">Each person has their own folder, under their first name, inside the PC's folder.</span></small></h2></summary>
+        <div class="dedans">
+          <ul class="puces">
+            <li><span><span class="fr">Plusieurs comptes Windows sur le même PC partagent maintenant un même disque sans rien mélanger&nbsp;: chaque personne a son propre dossier, à son prénom, sous le nom du PC.</span><span class="en">Several Windows accounts on the same PC can now share one drive without mixing anything up: each person has their own folder, under their first name, inside the PC's folder.</span></span></li>
+            <li><span><span class="fr">Tes sauvegardes déjà faites se rangent toutes seules à ton prénom, sans être recopiées&nbsp;; si un fichier est ouvert, elles continuent à leur place d'avant et déménagent la fois suivante.</span><span class="en">Your existing backups move to your first name on their own, without being copied again; if a file is open, they keep their old place and move the next time.</span></span></li>
+            <li><span><span class="fr">Un PC renommé garde sa sauvegarde, au lieu de tout recommencer.</span><span class="en">A renamed PC keeps its backup instead of starting over.</span></span></li>
+            <li><span><span class="fr">Après une réinstallation de Windows, ou quand un autre PC porte le même nom, Aurora Backup te demande une seule fois si la sauvegarde trouvée est la tienne, et ne sauvegarde rien là avant ta réponse.</span><span class="en">After reinstalling Windows, or when another PC has the same name, Aurora Backup asks you once whether the backup it found is yours, and backs up nothing there until you answer.</span></span></li>
+            <li><span><span class="fr">«&nbsp;Retrouver un fichier&nbsp;» et les Réglages disent à qui est chaque sauvegarde, et la clé de secours imprimée aussi.</span><span class="en">“Find a file” and Settings say whose each backup is, and so does the printed recovery key.</span></span></li>
+            <li><span><span class="fr">Le code a été rangé&nbsp;: rien de visible ne change.</span><span class="en">The code was tidied up: nothing visible changes.</span></span></li>
+          </ul>
+          <p class="garantie"><span class="fr">Moteur de sauvegarde&nbsp;: inchangé&nbsp;; tes sauvegardes se rangent maintenant à ton prénom sur leur disque.</span><span class="en">Backup engine: unchanged; your backups are now filed under your first name on their drive.</span></p>
+          <p class="bas"><a href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/tag/backup-v1.2.0" rel="noopener"><span class="fr">Cette version sur GitHub ↗</span><span class="en">This version on GitHub ↗</span></a></p>
+        </div>
+      </details>
+      <details class="version" id="v-1-1-0">
+        <summary><span class="numero">1.1.0</span><time datetime="2026-11-29"><span class="fr">29 novembre 2026</span><span class="en">November 29, 2026</span></time><h2 class="titre"><span class="fr">Rien ne se croise, rien ne se perd</span><span class="en">Nothing overlaps, nothing gets lost</span><small><span class="fr">Une sauvegarde, un clonage et une mise à jour s'attendent&nbsp;; une coupure de courant ne fait plus rien oublier.</span><span class="en">A backup, a clone and an update wait for each other; a power cut no longer makes it forget anything.</span></small></h2></summary>
+        <div class="dedans">
+          <ul class="puces">
+            <li><span><span class="fr">Une sauvegarde, un clonage, un sauvetage et une mise à jour ne se croisent plus jamais&nbsp;: chacun attend la fin de l'autre, et la fenêtre ne se ferme qu'une fois tout fini.</span><span class="en">A backup, a clone, a rescue and an update never overlap anymore: each one waits for the other to finish, and the window only closes once everything is done.</span></span></li>
+            <li><span><span class="fr">«&nbsp;Tout remettre&nbsp;» et une sauvegarde partie toute seule ne se nuisent plus.</span><span class="en">“Put everything back” and a backup that started on its own no longer get in each other's way.</span></span></li>
+            <li><span><span class="fr">Réduite dans la barre des tâches, Aurora Backup sauvegarde toute seule et rappelle comme si sa fenêtre était cachée.</span><span class="en">Minimized to the taskbar, Aurora Backup backs up on its own and reminds you as if its window were hidden.</span></span></li>
+            <li><span><span class="fr">«&nbsp;Sauvegarder quand même&nbsp;» ne passe que le garde-fou qui a arrêté chaque dossier.</span><span class="en">“Back up anyway” only lifts the safeguard that stopped each folder.</span></span></li>
+            <li><span><span class="fr">Un travail qui plante ou qui ne répond plus ne bloque plus les sauvegardes toutes seules, et une trace est gardée pour comprendre ce qui s'est passé.</span><span class="en">A job that crashes or stops answering no longer blocks automatic backups, and a trace is kept to understand what happened.</span></span></li>
+            <li><span><span class="fr">L'horloge du PC qui recule ou qui avance ne bloque plus la sauvegarde toute seule, et ne rend jamais des anciennes versions récentes effaçables.</span><span class="en">A PC clock that goes back or ahead no longer blocks the automatic backup, and never makes recent old versions erasable.</span></span></li>
+            <li><span><span class="fr">Une coupure de courant ne fait plus oublier tes réglages&nbsp;; moins d'écritures sur une clé USB pendant une grosse sauvegarde.</span><span class="en">A power cut no longer makes it forget your settings; fewer writes to a USB drive during a large backup.</span></span></li>
+            <li><span><span class="fr">«&nbsp;Tout remettre&nbsp;» ne télécharge plus tes fichiers OneDrive pour les comparer&nbsp;; «&nbsp;Ouvrir&nbsp;» un programme gardé dans la sauvegarde fait avertir Windows avant de le lancer.</span><span class="en">“Put everything back” no longer downloads your OneDrive files to compare them; “Open” on a program kept in the backup makes Windows warn before running it.</span></span></li>
+            <li><span><span class="fr">Les mises à jour en ligne sont vérifiées plus serré&nbsp;; si l'installation échoue, Aurora Backup se rouvre et le dit.</span><span class="en">Online updates are checked more strictly; if the installation fails, Aurora Backup reopens and says so.</span></span></li>
+          </ul>
+          <p class="garantie"><span class="fr">Moteur de sauvegarde&nbsp;: renforcé&nbsp;; tes sauvegardes restent les mêmes.</span><span class="en">Backup engine: strengthened; your backups stay the same.</span></p>
+          <p class="bas"><a href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/tag/backup-v1.1.0" rel="noopener"><span class="fr">Cette version sur GitHub ↗</span><span class="en">This version on GitHub ↗</span></a></p>
+        </div>
+      </details>
+      <details class="version" id="v-1-0-0">
+        <summary><span class="numero">1.0.0</span><time datetime="2026-11-28"><span class="fr">28 novembre 2026</span><span class="en">November 28, 2026</span></time><h2 class="titre"><span class="fr">La 1.0&nbsp;: un tour de sécurité complet</span><span class="en">Version 1.0: a complete security review</span><small><span class="fr">Ce qui est posé sur un disque ne décide plus rien à sa place, et chaque travail sur un disque est mieux gardé.</span><span class="en">What sits on a drive no longer decides anything for it, and every job on a drive is better guarded.</span></small></h2></summary>
+        <div class="dedans">
+          <p class="recit"><span class="fr">La 1.0&nbsp;: un tour de sécurité complet de tout le programme.</span><span class="en">Version 1.0: a complete security review of the whole program.</span></p>
+          <ul class="puces">
+            <li><span><span class="fr">Ce qui est posé sur un disque de sauvegarde (une clé, le NAS de la famille) ne décide plus jamais à la place d'Aurora Backup&nbsp;: une copie protégée par mot de passe le reste.</span><span class="en">What sits on a backup drive (a USB drive, the family NAS) never decides for Aurora Backup anymore: a password-protected copy stays protected.</span></span></li>
+            <li><span><span class="fr">«&nbsp;Remettre à sa place&nbsp;» n'écrit que dans les dossiers que ce PC protège.</span><span class="en">“Put it back” only writes into folders this PC protects.</span></span></li>
+            <li><span><span class="fr">La clé de secours copiée ne va ni dans l'historique du presse-papiers ni dans le nuage, et s'efface après une minute.</span><span class="en">A copied recovery key stays out of the clipboard history and the cloud, and is cleared after one minute.</span></span></li>
+            <li><span><span class="fr">Cloner, sauver un disque, déménager Windows et remettre une image sont mieux gardés&nbsp;: la demande est scellée avant l'autorisation de Windows, les fichiers de passage sont fermés aux autres comptes, et le disque est revérifié juste avant d'écrire.</span><span class="en">Cloning, rescuing a drive, moving Windows and restoring an image are better guarded: the request is sealed before Windows asks for permission, the temporary files are closed to other accounts, and the drive is checked again right before writing.</span></span></li>
+            <li><span><span class="fr">Un disque qui se débranche pendant un sauvetage arrête le travail au lieu de le finir&nbsp;: il reprend où il s'était arrêté.</span><span class="en">A drive that gets unplugged during a rescue stops the job instead of finishing it: it resumes where it left off.</span></span></li>
+          </ul>
+          <p class="garantie"><span class="fr">Moteur de sauvegarde&nbsp;: renforcé&nbsp;; tes sauvegardes restent les mêmes.</span><span class="en">Backup engine: strengthened; your backups stay the same.</span></p>
+          <p class="bas"><a href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/tag/backup-v1.0.0" rel="noopener"><span class="fr">Cette version sur GitHub ↗</span><span class="en">This version on GitHub ↗</span></a></p>
+        </div>
+      </details>
+    </div>
+    <p class="apres-versions"><span class="fr">Pas encore Aurora Backup&nbsp;? <a class="lien-suite" href="/backup/#installer">Elle s'installe depuis sa page →</a></span><span class="en">No Aurora Backup yet? <a class="lien-suite" href="/backup/#installer">It installs from its page →</a></span></p>
+  </div>
+</main>
+
+<div class="site-note">
+  <div class="site-cadre">
+    <p><span class="fr">Aurora est un projet personnel, gratuit, offert tel quel et sans garantie (voir sa <a href="/licence/">licence</a>). Il a été mis au point sur quelques PC seulement&nbsp;: sur du matériel très différent, il peut afficher moins de choses.</span><span class="en">Aurora is a personal project, free, offered as is, with no warranty (see its <a href="/licence/">licence</a>). It was put together on a handful of PCs only: on very different hardware, it may show fewer things.</span></p>
+    <p><span class="fr">Une question&nbsp;? La réponse est peut-être dans les <a href="/faq/">questions fréquentes</a>. Un bogue, une carte mère qu'Aurora lit mal, une idée&nbsp;? Écris-moi depuis Aurora (Réglages → Support) ou à <a href="mailto:contact@auroraapp.ca">contact@auroraapp.ca</a>. Dis ce que tu vois et sur quel matériel&nbsp;; s'il y a eu un plantage, le fichier <code>%APPDATA%\Aurora\crash.log</code> aide beaucoup.</span><span class="en">A question? The answer may be in the <a href="/faq/">FAQ</a>. A bug, a motherboard Aurora reads badly, an idea? Write to me from Aurora (Settings → Support) or at <a href="mailto:contact@auroraapp.ca">contact@auroraapp.ca</a>. Say what you see and on what hardware; if there was a crash, the file <code>%APPDATA%\Aurora\crash.log</code> helps a lot.</span></p>
+    <p><span class="fr">On la trouve aussi sur AlternativeTo, le répertoire des logiciels et de leurs équivalents.</span><span class="en">You can also find it on AlternativeTo, the directory of apps and their alternatives.</span></p>
+    <a class="alternativeto" href="https://alternativeto.net/software/aurora-hardware-monitor/about/?utm_source=badge&amp;utm_medium=referral" rel="noopener"><img src="/img/alternativeto.svg" alt="Aurora Hardware Monitor | AlternativeTo" width="244" height="83" loading="lazy"></a>
+    <p><span class="fr">Bibliothèques libres employées&nbsp;: LibreHardwareMonitor, HidSharp, PresentMon, et les polices Orbitron, Rajdhani, Teko, Chakra Petch et Exo 2. Leurs licences accompagnent l'installation.</span><span class="en">Open-source libraries used: LibreHardwareMonitor, HidSharp, PresentMon, and the Orbitron, Rajdhani, Teko, Chakra Petch and Exo 2&nbsp;fonts. Their licences ship with the installation.</span></p>
+  </div>
+</div>
+<!-- gabarit : bas de page (fabriqué par _outils/langues.py, ne pas modifier ici) -->
+<footer class="site-pied">
+  <div class="site-cadre site-colonnes">
+    <div class="site-qui">
+      <a class="site-marque" href="/"><img src="/favicon.svg" alt="" width="32" height="32"><span>AURORA</span></a>
+      <p><span class="fr">Des logiciels gratuits pour Windows, en mots simples. Faits par Denis, au Québec, sans compte ni publicité.</span><span class="en">Free software for Windows, in plain words. Made by Denis, in Québec, with no account and no ads.</span></p>
+      <a class="site-kofi" href="https://ko-fi.com/auroraapp" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9z"/></svg><span class="fr">Offrir un café</span><span class="en">Buy a coffee</span></a>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">Les applications</span><span class="en">The apps</span></p>
+      <ul>
+        <li><a href="/aurora/">Aurora</a></li>
+        <li><a href="/backup/">Aurora Backup</a></li>
+        <li><a href="/files/">Aurora Files</a></li>
+        <li><a href="/skins/"><span class="fr">Les skins</span><span class="en">The skins</span></a></li>
+        <li><a href="/aurora/#stream-deck"><span class="fr">Le module Stream Deck</span><span class="en">The Stream Deck plugin</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">Aide</span><span class="en">Help</span></p>
+      <ul>
+        <li><a href="/faq/"><span class="fr">Questions fréquentes</span><span class="en">FAQ</span></a></li>
+        <li><span class="fr">Notes de version&nbsp;:</span><span class="en">Release notes:</span><br><a href="/aurora/versions/">Aurora</a> · <a href="/backup/versions/">Backup</a> · <a href="/files/versions/">Files</a></li>
+        <li><a href="mailto:contact@auroraapp.ca"><span class="fr">Écrire à Denis</span><span class="en">Write to Denis</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">À propos</span><span class="en">About</span></p>
+      <ul>
+        <li><a href="/presse/"><span class="fr">Trousse de presse</span><span class="en">Press kit</span></a></li>
+        <li>Licences&nbsp;:<br><a href="/licence/">Aurora</a> · <a href="/backup/licence/">Backup</a> · <a href="/files/licence/">Files</a></li>
+        <li><a href="/conditions/"><span class="fr">Conditions de vente</span><span class="en">Terms of sale</span></a></li>
+        <li><a href="/confidentialite/"><span class="fr">Confidentialité</span><span class="en">Privacy</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">Suivre</span><span class="en">Follow</span></p>
+      <ul>
+        <li><a href="https://discord.gg/fwftAMTeFK" rel="noopener">Discord</a></li>
+        <li><a href="https://www.youtube.com/@Auroraapp-info" rel="noopener">YouTube</a></li>
+        <li><a href="https://www.facebook.com/AuroraMoniteur" rel="noopener">Facebook</a></li>
+        <li><a href="https://alternativeto.net/software/aurora-hardware-monitor/about/" rel="noopener">AlternativeTo</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-cadre site-bas">
+    <span><span class="fr">Des projets personnels, gratuits, offerts tels quels et sans garantie (voir leurs licences).</span><span class="en">Personal projects, free, offered as is, with no warranty (see their licences).</span></span>
+    <span><span class="fr">Ce site compte ses visiteurs avec Cloudflare, sans cookie et sans rien qui identifie personne&nbsp;; les applications, elles, n'en savent rien.</span><span class="en">This site counts its visitors with Cloudflare, with no cookies and nothing that identifies anyone; the apps themselves know nothing about it.</span></span>
+  </div>
+</footer>
+<!-- gabarit : fin du bas de page -->
+
+<script>
+(function () {
+  var racine = document.documentElement;
+  var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var langue = 'fr';
+
+  /* ——— Langue : textes, et images et vidéos de la bonne langue ——— */
+  var boutons = { fr: document.getElementById('btn-fr'), en: document.getElementById('btn-en') };
+  var titres = { fr: "Les versions d'Aurora Backup — notes de version", en: "Aurora Backup versions — release notes" };
+
+  function medias() {
+    document.querySelectorAll('[data-src-' + langue + ']').forEach(function (el) {
+      var src = el.getAttribute('data-src-' + langue);
+      var poster = el.getAttribute('data-poster-' + langue);
+      if (poster && el.getAttribute('poster') !== poster) { el.setAttribute('poster', poster); }
+      if (el.getAttribute('src') !== src) {
+        el.setAttribute('src', src);
+        if (el.tagName === 'VIDEO') { el.load(); if (el.dataset.visible === 'oui' && !calme) { el.play().catch(function () {}); } }
+      }
+    });
+    document.querySelectorAll('[data-alt-' + langue + ']').forEach(function (el) {
+      var texte = el.getAttribute('data-alt-' + langue);
+      if (el.tagName === 'VIDEO') { el.setAttribute('aria-label', texte); } else if (el.getAttribute('alt') !== null) { el.setAttribute('alt', texte); }
+    });
+  }
+
+  function appliquer(choix) {
+    langue = choix;
+    racine.setAttribute('data-lang', choix);
+    racine.lang = choix;
+    document.title = titres[choix];
+    boutons.fr.setAttribute('aria-pressed', String(choix === 'fr'));
+    boutons.en.setAttribute('aria-pressed', String(choix === 'en'));
+    medias();
+  }
+  // Chaque langue a sa propre adresse : le français à la racine, l'anglais sous /en/ (son lien « alternate »). La page
+  // reste dans sa langue, jamais d'après celle du navigateur : les robots des moteurs de recherche lisent en anglais, et
+  // prenaient les pages françaises pour des pages anglaises. Un lien « ?lang=en » (courriels, Readme anglais) ou un choix
+  // déjà fait (FR, EN) mènent à l'autre adresse.
+  var ici = racine.getAttribute('data-langue-page') === 'en' ? 'en' : 'fr';
+  var lienAutre = document.querySelector('link[rel="alternate"][hreflang="' + (ici === 'en' ? 'fr' : 'en') + '"]');
+  var autre = lienAutre ? new URL(lienAutre.getAttribute('href'), location.href).pathname : null;
+  function retenir(choix) {
+    try { localStorage.setItem('aurora-langue', choix); } catch (e) { /* navigation privée */ }
+  }
+  function aller(choix) {
+    retenir(choix);
+    if (choix !== ici && autre) { location.href = autre + location.hash; }
+  }
+  var demandee = new URLSearchParams(location.search).get('lang');
+  var retenue = null;
+  try { retenue = localStorage.getItem('aurora-langue'); } catch (e) { /* idem */ }
+  var voulue = demandee === 'fr' || demandee === 'en' ? demandee : retenue;
+  if (voulue && voulue !== ici && autre) { location.replace(autre + location.hash); }
+  appliquer(ici);
+  boutons.fr.addEventListener('click', function () { aller('fr'); });
+  boutons.en.addEventListener('click', function () { aller('en'); });
+  // Un navigateur dans l'autre langue, sans choix fait : une pastille propose l'autre version.
+  var langueNavigateur = (navigator.language || 'fr').toLowerCase();
+  var autreLangue = ici === 'fr' ? langueNavigateur.indexOf('fr') !== 0 : langueNavigateur.indexOf('fr') === 0;
+  if (!voulue && autre && autreLangue) {
+    var pastille = document.createElement('a');
+    pastille.href = autre + location.hash;
+    pastille.lang = ici === 'fr' ? 'en' : 'fr';
+    pastille.textContent = ici === 'fr' ? 'English version →' : 'Version française →';
+    pastille.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:1000;padding:10px 18px;border-radius:999px;' +
+      'background:var(--accent,#ff2340);color:#fff;font:600 15px/1.2 Rajdhani,system-ui,sans-serif;text-decoration:none;' +
+      'box-shadow:0 8px 24px rgba(0,0,0,.4)';
+    pastille.addEventListener('click', function () { retenir(ici === 'fr' ? 'en' : 'fr'); });
+    document.body.appendChild(pastille);
+  }
+
+  /* ——— Une adresse qui mène à une version la déplie : #v-1-0-0 ——— */
+  function suivreAdresse(e) {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (!id) { return; }
+    var cible = document.getElementById(id);
+    if (!cible) { return; }
+    for (var d = cible.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) { d.open = true; }
+    cible.scrollIntoView({ behavior: e ? 'smooth' : 'instant' });
+  }
+  window.addEventListener('hashchange', suivreAdresse);
+  suivreAdresse();
+
+})();
+</script>
+
+<!-- Compteur de visites de Cloudflare : pas de cookie, pas de profil, rien qui identifie personne.
+     Il n'est pas injecté automatiquement (les enregistrements DNS sont en « DNS only », obligatoire
+     pour le certificat de GitHub Pages), d'où ce script posé à la main. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "2b2e9afa214040b4842912487d06564f"}'></script>
+</body>
+</html>

@@ -29,7 +29,6 @@ ADRESSES = {
     "skins": "/skins/",
     "aide": "/faq/",
 }
-NOTES_DE_VERSION = "/aurora/versions/"
 KOFI = "https://ko-fi.com/auroraapp"
 SUIVRE = [
     ("Discord", "https://discord.gg/fwftAMTeFK"),
@@ -75,6 +74,20 @@ SECTIONS_D_AURORA = [
     ("#questions", "Questions", "Questions"),
     ("/aurora/versions/", "Versions", "Versions"),
 ]
+SECTIONS_DE_BACKUP = [
+    ("#ce-qu-elle-fait", "Ce qu'elle fait", "What it does"),
+    ("#rien-n-est-efface", "Rien n'est effacé", "Nothing is deleted"),
+    ("#installer", "Installer", "Install"),
+    ("#questions", "Questions", "Questions"),
+    ("/backup/versions/", "Versions", "Versions"),
+]
+SECTIONS_DE_FILES = [
+    ("#ce-qu-il-fait", "Ce qu'il fait", "What it does"),
+    ("#tes-fichiers-d-abord", "Tes fichiers d'abord", "Your files first"),
+    ("#installer", "Installer", "Install"),
+    ("#questions", "Questions", "Questions"),
+    ("/files/versions/", "Versions", "Versions"),
+]
 PAGES = {
     "index.html": {"ici": "accueil"},
     "aurora/index.html": {
@@ -93,22 +106,28 @@ PAGES = {
     "backup/index.html": {
         "ici": "backup",
         "application": "backup",
-        "sections": [
-            ("#ce-qu-elle-fait", "Ce qu'elle fait", "What it does"),
-            ("#rien-n-est-efface", "Rien n'est effacé", "Nothing is deleted"),
-            ("#installer", "Installer", "Install"),
-            ("#questions", "Questions", "Questions"),
-        ],
+        "sections": SECTIONS_DE_BACKUP,
+    },
+    "backup/versions/index.html": {
+        "ici": "backup",
+        "application": "backup",
+        "sections": SECTIONS_DE_BACKUP,
+        "page": "/backup/",
+        "courant": "/backup/versions/",
+        "version_depuis": "backup/index.html",
     },
     "files/index.html": {
         "ici": "files",
         "application": "files",
-        "sections": [
-            ("#ce-qu-il-fait", "Ce qu'il fait", "What it does"),
-            ("#tes-fichiers-d-abord", "Tes fichiers d'abord", "Your files first"),
-            ("#installer", "Installer", "Install"),
-            ("#questions", "Questions", "Questions"),
-        ],
+        "sections": SECTIONS_DE_FILES,
+    },
+    "files/versions/index.html": {
+        "ici": "files",
+        "application": "files",
+        "sections": SECTIONS_DE_FILES,
+        "page": "/files/",
+        "courant": "/files/versions/",
+        "version_depuis": "files/index.html",
     },
     "faq/index.html": {"ici": "aide"},
     "skins/index.html": {"ici": "skins"},
@@ -260,7 +279,8 @@ def pied(fin: str) -> str:
     ]
     aide = [
         f'<a href="{ADRESSES["aide"]}">{deux("Questions fréquentes", "FAQ")}</a>',
-        f'<a href="{NOTES_DE_VERSION}">{deux("Notes de version", "Release notes")}</a>',
+        deux("Notes de version&nbsp;:", "Release notes:") + "<br>" + " · ".join(
+            f'<a href="{ADRESSES[cle]}versions/">{app["court"]}</a>' for cle, app in APPLICATIONS.items()),
         f'<a href="mailto:contact@auroraapp.ca">{deux("Écrire à Denis", "Write to Denis")}</a>',
     ]
     a_propos = [
@@ -303,29 +323,15 @@ def pied(fin: str) -> str:
 
 # ——— L'accueil de la famille : ses cartes et « Quoi de neuf » se remplissent tout seuls ———
 # Chaque carte lit sur la page de son application sa version, la taille de son installeur et le lien pour le
-# télécharger ; « Quoi de neuf » lit la dernière version de chaque application sur sa page « Versions ». Une nouvelle
-# version mise sur /aurora/, /backup/ ou /files/ met donc aussi l'accueil à jour, au prochain passage de langues.py.
+# télécharger ; « Quoi de neuf » lit la dernière version de chaque application sur sa page « Versions » (un simple
+# correctif, <details class="version correctif">, laisse la place à la version d'avant). Une nouvelle version mise sur
+# la page de son application et sur sa page « Versions » met donc aussi l'accueil à jour, au prochain passage de
+# langues.py.
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre",
         "décembre"]
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November",
           "December"]
 
-# Tant qu'Aurora Backup et Aurora Files n'ont pas leur page « Versions » (le lot D de la refonte), leur dernière version
-# est écrite ici, d'après leurs notes (docs\versions de chaque projet) et leur date de publication sur GitHub.
-EN_ATTENDANT_LEURS_VERSIONS = {
-    "backup": {
-        "numero": "1.5.1", "date": "2026-12-11",
-        "titre": ("Plus légère, cachée ou ouverte", "Lighter, hidden or open"),
-        "resume": ("La fenêtre est dessinée par le processeur&nbsp;: près de l'horloge, elle ne prend presque plus rien.",
-                   "The window is drawn by the processor: next to the clock, it takes almost nothing."),
-    },
-    "files": {
-        "numero": "1.1", "date": "2026-12-11",
-        "titre": ("Tes dossiers peuvent s'ouvrir avec Aurora Files", "Your folders can open with Aurora Files"),
-        "resume": ("Un dossier double-cliqué, Win + E ou «&nbsp;Ce PC&nbsp;» l'ouvrent, si tu le choisis dans les Réglages.",
-                   "A double-clicked folder, Win + E or “This PC” open it, if you choose so in Settings."),
-    },
-}
 # Le même jour, la plus jeune application d'abord.
 ORDRE_DU_JOUR = {"files": 2, "backup": 1, "aurora": 0}
 
@@ -367,15 +373,11 @@ def telechargement(cle: str, fin: str) -> str:
 
 
 def derniere_version(cle: str) -> dict:
-    """La dernière version d'une application, lue en haut de sa page « Versions » (ou, en attendant, écrite plus haut)."""
+    """La dernière version d'une application qui apporte quelque chose, lue sur sa page « Versions » : la première
+    <details class="version"> (celles marquées « correctif » sont passées)."""
     adresse = ADRESSES[cle] + "versions/"
     source = adresse.strip("/") + "/index.html"
-    chemin = RACINE / source
-    if not chemin.exists():
-        donnees = dict(EN_ATTENDANT_LEURS_VERSIONS[cle])
-        donnees["lien"] = ADRESSES[cle]
-        return donnees
-    page = chemin.read_bytes().decode("utf-8")
+    page = (RACINE / source).read_bytes().decode("utf-8")
     m = re.search(r'<details class="version" id="([^"]+)"[^>]*>\s*<summary><span class="numero">([^<]+)</span>'
                   r'<time datetime="([0-9-]+)">.*?</time><h2 class="titre"><span class="fr">(.*?)</span>'
                   r'<span class="en">(.*?)</span>.*?<small><span class="fr">(.*?)</span><span class="en">(.*?)</span></small>',

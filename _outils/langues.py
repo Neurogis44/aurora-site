@@ -163,6 +163,21 @@ PAGES = [
         ),
     },
     {
+        "source": "backup/versions/index.html",
+        "chemin": "/backup/versions/",
+        "titre": ("Les versions d'Aurora Backup — notes de version", "Aurora Backup versions — release notes"),
+        "description": (
+            "Chaque version d'Aurora Backup, logiciel de sauvegarde gratuit pour Windows : ce qu'elle a apporté et quand, depuis la 1.0.",
+            "Every version of Aurora Backup, the free backup program for Windows: what it brought and when, since 1.0.",
+        ),
+        "partage": ("Aurora Backup — les versions", "Aurora Backup — the versions"),
+        "partage_description": (
+            "Chaque version d'Aurora Backup, ce qu'elle a apporté et quand. Ton Aurora Backup te prévient elle-même quand une "
+            "nouvelle version sort.",
+            "Every version of Aurora Backup, what it brought and when. Your Aurora Backup tells you itself when a new version comes out.",
+        ),
+    },
+    {
         "source": "backup/licence/index.html",
         "chemin": "/backup/licence/",
         "titre": ("Licence et vie privée — Aurora Backup", "Licence and privacy — Aurora Backup"),
@@ -197,6 +212,21 @@ PAGES = [
             "recherche sur tout le PC pendant que tu tapes. Gratuit, sans compte, sans publicité.",
             "A simple, good-looking file explorer: tabs, two sides, a preview of your files and a search of the whole "
             "PC as you type. Free, no account, no ads.",
+        ),
+    },
+    {
+        "source": "files/versions/index.html",
+        "chemin": "/files/versions/",
+        "titre": ("Les versions d'Aurora Files — notes de version", "Aurora Files versions — release notes"),
+        "description": (
+            "Chaque version d'Aurora Files, explorateur de fichiers gratuit pour Windows : ce qu'elle a apporté et quand, depuis la 1.0.",
+            "Every version of Aurora Files, the free file explorer for Windows: what it brought and when, since 1.0.",
+        ),
+        "partage": ("Aurora Files — les versions", "Aurora Files — the versions"),
+        "partage_description": (
+            "Chaque version d'Aurora Files, ce qu'elle a apporté et quand. Ton Aurora Files te prévient lui-même quand une "
+            "nouvelle version sort.",
+            "Every version of Aurora Files, what it brought and when. Your Aurora Files tells you itself when a new version comes out.",
         ),
     },
     {
