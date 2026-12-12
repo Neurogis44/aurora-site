@@ -85,6 +85,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/files/"/>
   </url>
   <url>
+    <loc>https://auroraapp.ca/files/licence/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auroraapp.ca/files/licence/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/files/licence/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/files/licence/"/>
+  </url>
+  <url>
+    <loc>https://auroraapp.ca/en/files/licence/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auroraapp.ca/files/licence/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/files/licence/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/files/licence/"/>
+  </url>
+  <url>
     <loc>https://auroraapp.ca/presse/</loc>
     <lastmod>2026-11-27</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://auroraapp.ca/presse/"/>

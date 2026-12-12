@@ -158,6 +158,24 @@ PAGES = [
         ),
     },
     {
+        "source": "files/licence/index.html",
+        "chemin": "/files/licence/",
+        "titre": ("Licence et vie privée — Aurora Files", "Licence and privacy — Aurora Files"),
+        "description": (
+            "La licence d'Aurora Files, explorateur de fichiers gratuit pour Windows, et tout ce qu'il envoie et garde : "
+            "en mots simples.",
+            "The licence of Aurora Files, the free file explorer for Windows, and everything it sends and keeps: in "
+            "plain words.",
+        ),
+        "partage": ("Aurora Files — licence et vie privée", "Aurora Files — licence and privacy"),
+        "partage_description": (
+            "Gratuit, et tes fichiers restent chez toi : ce que tu peux faire d'Aurora Files, et la seule chose qu'il "
+            "demande à Internet.",
+            "Free, and your files stay with you: what you can do with Aurora Files, and the only thing it asks the "
+            "Internet.",
+        ),
+    },
+    {
         "source": "presse/index.html",
         "chemin": "/presse/",
         "titre": ("Trousse de presse — Aurora, moniteur de PC gratuit", "Press kit — Aurora, the free PC monitor"),

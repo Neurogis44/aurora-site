@@ -1,0 +1,315 @@
+<!doctype html>
+<!-- Page écrite dans les deux langues : sa version anglaise (/en/…) et son référencement se refont avec _outils/langues.py. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Licence et vie privée — Aurora Files</title>
+<meta name="description" content="La licence d'Aurora Files, explorateur de fichiers gratuit pour Windows, et tout ce qu'il envoie et garde : en mots simples.">
+<meta name="theme-color" content="#09090b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aurora Files — licence et vie privée">
+<meta property="og:description" content="Gratuit, et tes fichiers restent chez toi : ce que tu peux faire d'Aurora Files, et la seule chose qu'il demande à Internet.">
+<meta property="og:image" content="https://auroraapp.ca/img/files/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- référencement : début (fabriqué par _outils/langues.py, ne pas modifier ici) -->
+<link rel="canonical" href="https://auroraapp.ca/files/licence/">
+<link rel="alternate" hreflang="fr" href="https://auroraapp.ca/files/licence/">
+<link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/files/licence/">
+<link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/files/licence/">
+<meta property="og:url" content="https://auroraapp.ca/files/licence/">
+<meta property="og:site_name" content="Aurora">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_US">
+<!-- référencement : fin -->
+<link rel="icon" href="../../img/files/logo.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Rajdhani:wght@500;600;700&display=swap">
+<style>
+  /* Les couleurs du site (thème Carbone d'Aurora), comme la page Licence d'Aurora Backup ; l'en-tête comme la page /files/. */
+  :root {
+    --ground: #09090b;
+    --panel: #141619;
+    --panel-2: #1a1d22;
+    --edge: #272a31;
+    --edge-2: #383d46;
+    --accent: #ff2340;
+    --accent-hi: #ff5468;
+    --ink: #f2f4f7;
+    --text: #c3c8d0;
+    --dim: #868d97;
+    --green: #3ddc84;
+    color-scheme: dark;
+  }
+  :root:not([data-lang="en"]) .en { display: none !important; }
+  :root[data-lang="en"] .fr { display: none !important; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(1200px 560px at 50% -260px, rgba(255, 35, 64, .2), transparent 70%),
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, .021) 0 3px, transparent 3px 6px),
+      repeating-linear-gradient(-45deg, rgba(0, 0, 0, .32) 0 3px, transparent 3px 6px),
+      var(--ground);
+    color: var(--text);
+    font: 500 18px/1.6 Rajdhani, "Segoe UI", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  a { color: var(--accent-hi); }
+  strong, b { color: var(--ink); font-weight: 600; }
+  h1, h2, h3 { font-family: "Chakra Petch", "Segoe UI", sans-serif; color: var(--ink); margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(34px, 6vw, 60px); line-height: 1.02; }
+  h2 { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.1; }
+  h3 { font-size: 21px; line-height: 1.2; }
+  p { margin: 0; }
+  p + p { margin-top: 12px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  .texte { max-width: 820px; }
+  .wrap.texte { max-width: 1120px; }
+  .wrap.texte > * { max-width: 820px; }
+
+  .barre { position: sticky; top: 0; z-index: 5; background: rgba(9, 9, 11, .88); backdrop-filter: blur(8px);
+           border-bottom: 1px solid var(--edge); }
+  .barre .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 60px; }
+  .marque { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+  .marque img { width: 34px; height: 34px; }
+  .marque span { font: 700 19px/1 "Chakra Petch", sans-serif; letter-spacing: 1.8px; }
+  .marque small { font: 600 13px/1 "Chakra Petch", sans-serif; letter-spacing: 2.4px; color: var(--dim); padding-left: 10px; margin-left: 2px; border-left: 1px solid var(--edge-2); }
+  .langues { display: flex; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--edge-2); overflow: hidden; }
+  .langues button { background: none; border: 0; color: var(--text); font: 700 14px Rajdhani, sans-serif;
+                    padding: 7px 14px; cursor: pointer; }
+  .langues button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .langues button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .tete { padding: 56px 0 30px; }
+  .tag { display: inline-block; font: 700 13px "Chakra Petch", sans-serif; letter-spacing: 2px; color: #fff;
+         background: var(--accent); padding: 4px 12px; clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+         margin-bottom: 16px; }
+  .lead { max-width: 760px; margin-top: 16px; font-size: 20px; color: var(--ink); }
+  .version { margin-top: 18px; color: var(--dim); font-size: 16px; }
+  .tete .texte { margin-top: 18px; }
+
+  section { padding: 32px 0; border-top: 1px solid var(--edge); }
+  section h2 { margin-bottom: 12px; }
+  section h3 { margin: 22px 0 6px; }
+  .grille { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .grille.quatre { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+  .carte { background: linear-gradient(180deg, var(--panel-2), var(--panel)); box-shadow: inset 0 0 0 1px var(--edge);
+           padding: 18px 20px; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px)); }
+  .carte h3 { margin: 0 0 10px; }
+  .carte.oui h3 { color: var(--green); }
+  .carte.non h3 { color: var(--accent-hi); }
+  .encadre { background: var(--panel); box-shadow: inset 0 0 0 1px var(--edge); border-left: 3px solid var(--accent); padding: 16px 20px; }
+
+  ul.liste { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  ul.liste li { position: relative; padding-left: 26px; }
+  .oui li::before { content: ""; position: absolute; left: 6px; top: .28em; width: 6px; height: 12px;
+                    border: solid var(--green); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+  .non li::before, .non li::after { content: ""; position: absolute; left: 2px; top: .78em; width: 14px; height: 2.5px;
+                                    background: var(--accent-hi); }
+  .non li::before { transform: rotate(45deg); }
+  .non li::after { transform: rotate(-45deg); }
+  ul.points { margin: 10px 0 0; padding-left: 22px; }
+  ul.points li + li { margin-top: 8px; }
+  .encadre ul.points { margin-top: 0; }
+  code { font: 600 16px Consolas, "Cascadia Mono", monospace; color: var(--ink); background: var(--panel-2);
+         padding: 1px 6px; overflow-wrap: anywhere; }
+
+  .pied { padding: 30px 0 46px; color: var(--dim); font-size: 16px; border-top: 1px solid var(--edge); }
+  .pied p + p { margin-top: 8px; }
+  @media (max-width: 560px) {
+    body { font-size: 17px; }
+    .tete { padding-top: 36px; }
+    .lead { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+<header class="barre">
+  <div class="wrap">
+    <a class="marque" href="../" aria-label="Aurora Files"><img src="../../img/files/logo.svg" alt="" width="34" height="34"><span>AURORA</span><small>FILES</small></a>
+    <div class="langues" role="group" aria-label="Langue / Language">
+      <button id="btn-fr" type="button" aria-pressed="true">FR</button>
+      <button id="btn-en" type="button" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="tete">
+    <div class="wrap">
+      <div class="tag"><span class="fr">LICENCE · VIE PRIVÉE</span><span class="en">LICENCE · PRIVACY</span></div>
+      <h1><span class="fr">La licence d'Aurora Files, et ta vie privée</span><span class="en">Aurora Files' licence, and your privacy</span></h1>
+      <p class="lead"><span class="fr">Aurora Files est gratuit, et tes fichiers restent chez toi. Voici ce que tu peux en faire, et tout ce qu'il envoie et garde, en mots simples.</span><span class="en">Aurora Files is free, and your files stay with you. Here's what you can do with it, and everything it sends and keeps, in plain words.</span></p>
+      <div class="texte">
+        <p><span class="fr">Aurora Files © 2026&nbsp;Denis Desbiens. Tous droits réservés, sauf ce que cette licence te permet.</span><span class="en">Aurora Files © 2026&nbsp;Denis Desbiens. All rights reserved, except what this licence allows you.</span></p>
+        <p><span class="fr">En installant ou en utilisant Aurora Files, tu acceptes cette licence. Si tu ne l'acceptes pas, ne l'installe pas.</span><span class="en">By installing or using Aurora Files, you accept this licence. If you don't accept it, don't install it.</span></p>
+      </div>
+      <p class="version"><span class="fr">Version 1 du 12&nbsp;décembre 2026, pour Aurora Files&nbsp;1.1.1. La version française fait foi.</span><span class="en">Version 1, December 12, 2026, for Aurora Files&nbsp;1.1.1. The French version governs.</span></p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="grille">
+        <div class="carte oui">
+          <h3><span class="fr">Ce que tu peux faire</span><span class="en">What you can do</span></h3>
+          <ul class="liste">
+            <li><span class="fr">Utiliser Aurora Files gratuitement, sur autant de PC que tu veux, à la maison comme au travail.</span><span class="en">Use Aurora Files for free, on as many PCs as you like, at home or at work.</span></li>
+            <li><span class="fr">Partager l'installeur tel quel, sans le modifier&nbsp;: le donner à un ami, le copier sur une clé USB, mettre un lien vers auroraapp.ca/files.</span><span class="en">Share the installer as is, unmodified: give it to a friend, copy it to a USB drive, link to auroraapp.ca/files.</span></li>
+            <li><span class="fr">Montrer Aurora Files dans une vidéo, un article ou une diffusion en direct, avec des captures d'écran et son logo.</span><span class="en">Show Aurora Files in a video, an article or a livestream, with screenshots and its logo.</span></li>
+          </ul>
+        </div>
+        <div class="carte non">
+          <h3><span class="fr">Ce que tu ne peux pas faire</span><span class="en">What you can't do</span></h3>
+          <ul class="liste">
+            <li><span class="fr">Vendre Aurora Files ou le faire payer, seul ou avec autre chose (un PC vendu avec Aurora Files déjà installé, un logiciel ou un service payant qui le fournit), sans mon accord écrit.</span><span class="en">Sell Aurora Files or charge for it, alone or with something else (a PC sold with Aurora Files preinstalled, paid software or a paid service that provides it), without my written permission.</span></li>
+            <li><span class="fr">Modifier Aurora Files ou son installeur, ou partager une version modifiée.</span><span class="en">Modify Aurora Files or its installer, or share a modified version.</span></li>
+            <li><span class="fr">Décompiler Aurora Files ou chercher à retrouver son code, sauf si la loi te le permet malgré cette interdiction.</span><span class="en">Decompile Aurora Files or try to recover its code, unless the law allows it despite this restriction.</span></li>
+            <li><span class="fr">Retirer le nom de l'auteur, ou présenter Aurora Files comme ton œuvre.</span><span class="en">Remove the author's name, or present Aurora Files as your own work.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap texte">
+      <h2><span class="fr">Sans garantie</span><span class="en">No warranty</span></h2>
+      <p><span class="fr">Aurora Files est offert tel quel, sans garantie d'aucune sorte, dans toute la mesure permise par la loi. Il a été mis au point et essayé avec soin, mais sur quelques PC seulement. Garde une sauvegarde de ce qui compte vraiment, sur un autre disque.</span><span class="en">Aurora Files is provided as is, without warranty of any kind, to the fullest extent permitted by law. It was developed and tested with care, but on only a handful of PCs. Keep a backup of what really matters, on another drive.</span></p>
+      <p><span class="fr">Supprimer envoie à la corbeille de Windows. Effacer pour de bon vient seulement après une question en rouge, qui dit ce qui sera perdu&nbsp;: avec Maj&nbsp;+&nbsp;Suppr, ou quand la corbeille ne peut pas le garder (une clé USB, un dossier réseau, un fichier trop gros pour elle). Ctrl&nbsp;+&nbsp;Z annule ce que tu as fait dans Aurora Files&nbsp;: un déplacement, un nom changé, une copie, un envoi à la corbeille. Une copie s'écrit à côté, puis prend son nom, et rien n'est écrit par-dessus un fichier sans te le demander.</span><span class="en">Delete sends to the Windows Recycle Bin. Erasing for good only comes after a question in red that says what will be lost: with Shift&nbsp;+&nbsp;Delete, or when the Recycle Bin can't keep it (a USB drive, a network folder, a file too big for it). Ctrl&nbsp;+&nbsp;Z undoes what you did in Aurora Files: a move, a rename, a copy, a trip to the Recycle Bin. A copy is written alongside, then takes its name, and nothing is written over a file without asking you.</span></p>
+      <p><span class="fr">Ce que tu effaces pour de bon après la question, et ce que tu fais avec un autre programme, Aurora Files ne peut pas l'annuler. Ces gestes sont à tes risques.</span><span class="en">What you erase for good after the question, and what you do with another program, Aurora Files can't undo. You take these actions at your own risk.</span></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap texte">
+      <h2><span class="fr">Responsabilité</span><span class="en">Liability</span></h2>
+      <p><span class="fr">Dans toute la mesure permise par la loi, l'auteur n'est pas responsable des dommages liés à l'utilisation d'Aurora Files ou à l'impossibilité de l'utiliser, comme des données perdues, du matériel endommagé, ou du temps ou des revenus perdus.</span><span class="en">To the fullest extent permitted by law, the author isn't liable for any damage arising from using Aurora Files or being unable to use it, such as lost data, damaged hardware, or lost time or income.</span></p>
+      <p><span class="fr">Rien dans cette licence ne t'enlève les droits que la loi te garantit et auxquels on ne peut pas renoncer.</span><span class="en">Nothing in this licence takes away the rights the law guarantees you and that can't be waived.</span></p>
+    </div>
+  </section>
+
+  <section id="vie-privee">
+    <div class="wrap texte">
+      <h2><span class="fr">Vie privée</span><span class="en">Privacy</span></h2>
+      <div class="encadre">
+        <ul class="points">
+          <li><span class="fr">Aurora Files ne parle à Internet que pour une chose&nbsp;: au plus une fois par jour, demander s'il existe une nouvelle version.</span><span class="en">Aurora Files talks to the Internet for one thing only: at most once a day, asking whether there's a new version.</span></li>
+          <li><span class="fr">Jamais envoyés&nbsp;: tes fichiers, leurs noms, tes dossiers, la liste de tes fichiers, tes recherches, le nom de ton PC, ton nom. Pas de compte, pas de publicité, pas de télémétrie, aucun rapport de plantage.</span><span class="en">Never sent: your files, their names, your folders, the list of your files, your searches, your PC name, your name. No account, no ads, no telemetry, no crash report.</span></li>
+          <li><span class="fr">Tes fichiers restent où ils sont&nbsp;: Aurora Files les copie ou les déplace seulement là où tu le lui demandes, sur tes disques ou le réseau de ta maison.</span><span class="en">Your files stay where they are: Aurora Files only copies or moves them where you tell it to, on your drives or your home network.</span></li>
+        </ul>
+      </div>
+
+      <h3><span class="fr">La vérification des mises à jour</span><span class="en">The update check</span></h3>
+      <p><span class="fr">Au plus une fois par jour, et quand tu cliques «&nbsp;Vérifier maintenant&nbsp;» dans les Réglages, Aurora Files demande à GitHub (<code>api.github.com</code>) sa dernière version publiée, dans le dépôt public où sont ses installeurs. Sa demande ne contient rien d'autre que son nom et sa version&nbsp;: comme pour toute page web, GitHub voit seulement l'adresse IP de ta connexion. S'il y a du nouveau, un bandeau te l'annonce. L'installeur ne se télécharge, de GitHub aussi, que quand tu cliques sur «&nbsp;Installer&nbsp;», et il est vérifié avant de se lancer&nbsp;: sa taille, son empreinte, sa signature au nom de Denis Desbiens et son numéro de version.</span><span class="en">At most once a day, and when you click “Check now” in Settings, Aurora Files asks GitHub (<code>api.github.com</code>) for its latest published version, in the public repository that holds its installers. Its request contains nothing but its name and version: as for any web page, GitHub only sees your connection's IP address. If there's something new, a banner tells you. The installer only downloads, from GitHub too, when you click “Install”, and it's checked before it runs: its size, its fingerprint, its signature in Denis Desbiens' name and its version number.</span></p>
+
+      <h3><span class="fr">Ce qui reste chez toi</span><span class="en">What stays with you</span></h3>
+      <ul class="points">
+        <li><span class="fr"><b>Tes réglages</b>, dans <code>%LOCALAPPDATA%\Aurora Files</code>, de petits fichiers texte&nbsp;: tes choix (thème, langue, fichiers cachés), ton accès rapide, l'affichage de chaque dossier, tes onglets à rouvrir, les appareils du réseau que tu as ouverts et la mémoire des mises à jour.</span><span class="en"><b>Your settings</b>, in <code>%LOCALAPPDATA%\Aurora Files</code>, small text files: your choices (theme, language, hidden files), your quick access, each folder's view, your tabs to reopen, the network devices you've opened and the update memory.</span></li>
+        <li><span class="fr"><b>La liste de tes fichiers</b>, dans le même dossier (<code>listes</code>)&nbsp;: le nom, la taille et la date de chaque fichier de tes disques, jamais leur contenu. Elle sert à la recherche instantanée et à la taille des dossiers, ne quitte jamais ton PC, et la désinstallation l'efface.</span><span class="en"><b>The list of your files</b>, in the same folder (<code>listes</code>): the name, size and date of each file on your drives, never their contents. It powers instant search and folder sizes, never leaves your PC, and uninstalling erases it.</span></li>
+        <li><span class="fr"><b>Les copies en cours</b>&nbsp;: pendant une copie, un petit carnet (<code>copies en cours</code>) note ses fichiers provisoires, pour retirer ceux qu'une coupure de courant aurait laissés. Il s'efface à la fin de la copie.</span><span class="en"><b>Copies in progress</b>: during a copy, a small log (<code>copies en cours</code>) notes its temporary files, to remove any a power cut might leave behind. It's erased when the copy ends.</span></li>
+        <li><span class="fr"><b>Ce qu'il lit dans Windows</b>, sans rien en garder&nbsp;: tes fichiers ouverts récemment (ceux que Windows retient), les vignettes et les aperçus (par les lecteurs de Windows). Pour une photo OneDrive en ligne seulement, Windows demande sa vignette à OneDrive, comme dans l'Explorateur, sans télécharger la photo.</span><span class="en"><b>What it reads from Windows</b>, keeping nothing: your recently opened files (the ones Windows remembers), thumbnails and previews (through Windows' own readers). For an online-only OneDrive photo, Windows asks OneDrive for its thumbnail, as in File Explorer, without downloading the photo.</span></li>
+        <li><span class="fr"><b>Dans Windows</b>, seulement si tu choisis, dans les Réglages, que tes dossiers s'ouvrent avec Aurora Files&nbsp;: quelques lignes dans ton compte, jamais pour tout le PC, et jamais celles d'un autre programme. Le même réglage les retire, et la désinstallation aussi.</span><span class="en"><b>In Windows</b>, only if you choose, in Settings, to have your folders open with Aurora Files: a few lines in your account, never for the whole PC, and never another program's. The same setting removes them, and so does uninstalling.</span></li>
+      </ul>
+      <p style="margin-top:12px"><span class="fr">La désinstallation efface la liste de tes fichiers et retire ces lignes. Tes réglages restent&nbsp;: tu peux supprimer le dossier <code>%LOCALAPPDATA%\Aurora Files</code> si tu n'y reviens pas. Tes fichiers, eux, ne bougent jamais.</span><span class="en">Uninstalling erases the list of your files and removes those lines. Your settings stay: you can delete the <code>%LOCALAPPDATA%\Aurora Files</code> folder if you're not coming back. Your files never move.</span></p>
+
+      <h3><span class="fr">Un dossier réseau</span><span class="en">A network folder</span></h3>
+      <p><span class="fr">Quand tu ouvres un NAS ou le partage d'un autre PC, Aurora Files passe par Windows, sur le réseau de ta maison, comme l'Explorateur. Le mot de passe de ce dossier se tape dans la fenêtre de Windows&nbsp;: Aurora Files ne le voit jamais. Il retient seulement le nom des appareils que tu as ouverts, pour te les remontrer.</span><span class="en">When you open a NAS or another PC's share, Aurora Files goes through Windows, over your home network, like File Explorer. That folder's password is typed in Windows' own window: Aurora Files never sees it. It only remembers the names of the devices you've opened, to show them to you again.</span></p>
+
+      <h3><span class="fr">Ce que je reçois, et tes droits</span><span class="en">What I receive, and your rights</span></h3>
+      <p><span class="fr">Aurora Files ne m'envoie rien. Je reçois seulement ce que tu choisis de m'écrire à <a href="mailto:contact@auroraapp.ca">contact@auroraapp.ca</a>&nbsp;: je m'en sers pour te répondre, jamais pour de la publicité, je ne le donne à personne, et je l'efface quand il ne sert plus.</span><span class="en">Aurora Files sends me nothing. I only receive what you choose to write to me at <a href="mailto:contact@auroraapp.ca">contact@auroraapp.ca</a>: I use it to answer you, never for advertising, I don't give it to anyone, and I delete it once it's no longer useful.</span></p>
+      <p><span class="fr">Tu peux me demander en tout temps ce que j'ai à ton sujet, le faire corriger ou l'effacer&nbsp;: écris à la même adresse, je réponds moi-même dans les 30&nbsp;jours. Le responsable de la protection des renseignements personnels, c'est moi&nbsp;: Denis, créateur d'Aurora Files. Si ma réponse ne te satisfait pas, tu peux t'adresser à la <a href="https://www.cai.gouv.qc.ca/">Commission d'accès à l'information du Québec</a>. Le site auroraapp.ca a sa propre <a href="../../confidentialite/">page Confidentialité</a>.</span><span class="en">You can ask me at any time what I have about you, have it corrected or deleted: write to the same address, I answer myself within 30&nbsp;days. The person in charge of protecting personal information is me: Denis, Aurora Files' creator. If my answer doesn't satisfy you, you can turn to Quebec's <a href="https://www.cai.gouv.qc.ca/">Commission d'accès à l'information</a>. The auroraapp.ca website has its own <a href="../../confidentialite/?lang=en">privacy page</a>.</span></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grille quatre">
+        <div class="carte">
+          <h3><span class="fr">Composants d'autres auteurs</span><span class="en">Other authors' components</span></h3>
+          <p><span class="fr">Aurora Files contient des composants d'autres auteurs (des bibliothèques Rust, des polices). Chacun garde sa propre licence, qui l'emporte sur celle-ci pour ce composant. Elles sont dans le dossier «&nbsp;licences&nbsp;», à côté d'Aurora Files (<code>%LOCALAPPDATA%\Programs\Aurora Files\licences</code>), et «&nbsp;Les licences&nbsp;» des Réglages l'ouvre.</span><span class="en">Aurora Files includes components by other authors (Rust libraries, fonts). Each keeps its own licence, which prevails over this one for that component. They're in the “licences” folder next to Aurora Files (<code>%LOCALAPPDATA%\Programs\Aurora Files\licences</code>), and “The licenses” in Settings opens it.</span></p>
+        </div>
+        <div class="carte">
+          <h3><span class="fr">Fin de la licence</span><span class="en">Termination</span></h3>
+          <p><span class="fr">Si tu ne respectes pas cette licence, tu perds le droit d'utiliser Aurora Files et tu dois le désinstaller. Tes fichiers restent à toi.</span><span class="en">If you don't comply with this licence, you lose the right to use Aurora Files and must uninstall it. Your files stay yours.</span></p>
+        </div>
+        <div class="carte">
+          <h3><span class="fr">Changements</span><span class="en">Changes</span></h3>
+          <p><span class="fr">Une nouvelle version d'Aurora Files peut venir avec une nouvelle version de cette page. Si Aurora Files se met un jour à envoyer quelque chose de nouveau, cette page changera avant, et sa date en haut aussi.</span><span class="en">A new version of Aurora Files may come with a new version of this page. If Aurora Files ever starts sending something new, this page will change first, and so will its date at the top.</span></p>
+        </div>
+        <div class="carte">
+          <h3><span class="fr">Loi applicable</span><span class="en">Governing law</span></h3>
+          <p><span class="fr">Cette licence est régie par les lois du Québec et par les lois fédérales du Canada qui s'y appliquent.</span><span class="en">This licence is governed by the laws of Quebec and the federal laws of Canada that apply there.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <p><span class="fr">Une question sur cette page, ou une demande d'accord (vente, distribution)&nbsp;? Écris à <a href="mailto:contact@auroraapp.ca">contact@auroraapp.ca</a>.</span><span class="en">A question about this page, or a permission request (sale, distribution)? Write to <a href="mailto:contact@auroraapp.ca">contact@auroraapp.ca</a>.</span></p>
+    <p><span class="fr">Aurora Files — Explorateur de fichiers · <a href="../">auroraapp.ca/files</a> · <a href="../../">Aurora, le moniteur</a> · <a href="../../confidentialite/">Confidentialité du site</a> · Comme le reste du site, cette page compte ses visiteurs avec Cloudflare, sans cookie et sans rien qui identifie personne.</span><span class="en">Aurora Files — File explorer · <a href="../?lang=en">auroraapp.ca/files</a> · <a href="../../?lang=en">Aurora, the monitor</a> · <a href="../../confidentialite/?lang=en">Site privacy</a> · Like the rest of the site, this page counts its visitors with Cloudflare, with no cookies and nothing that identifies anyone.</span></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var racine = document.documentElement;
+  var boutons = { fr: document.getElementById('btn-fr'), en: document.getElementById('btn-en') };
+  var titres = { fr: "Licence et vie privée — Aurora Files", en: "Licence and privacy — Aurora Files" };
+
+  function appliquer(choix) {
+    racine.setAttribute('data-lang', choix);
+    racine.lang = choix;
+    document.title = titres[choix];
+    boutons.fr.setAttribute('aria-pressed', String(choix === 'fr'));
+    boutons.en.setAttribute('aria-pressed', String(choix === 'en'));
+  }
+
+  // Chaque langue a sa propre adresse : le français à la racine, l'anglais sous /en/ (son lien « alternate »). La page
+  // reste dans sa langue, jamais d'après celle du navigateur : les robots des moteurs de recherche lisent en anglais, et
+  // prenaient les pages françaises pour des pages anglaises. Un lien « ?lang=en » (courriels, Readme anglais) ou un choix
+  // déjà fait (FR, EN) mènent à l'autre adresse.
+  var ici = racine.getAttribute('data-langue-page') === 'en' ? 'en' : 'fr';
+  var lienAutre = document.querySelector('link[rel="alternate"][hreflang="' + (ici === 'en' ? 'fr' : 'en') + '"]');
+  var autre = lienAutre ? new URL(lienAutre.getAttribute('href'), location.href).pathname : null;
+  function retenir(choix) {
+    try { localStorage.setItem('aurora-langue', choix); } catch (e) { /* navigation privée */ }
+  }
+  function aller(choix) {
+    retenir(choix);
+    if (choix !== ici && autre) { location.href = autre + location.hash; }
+  }
+  var demandee = new URLSearchParams(location.search).get('lang');
+  var retenue = null;
+  try { retenue = localStorage.getItem('aurora-langue'); } catch (e) { /* idem */ }
+  var voulue = demandee === 'fr' || demandee === 'en' ? demandee : retenue;
+  if (voulue && voulue !== ici && autre) { location.replace(autre + location.hash); }
+  appliquer(ici);
+  boutons.fr.addEventListener('click', function () { aller('fr'); });
+  boutons.en.addEventListener('click', function () { aller('en'); });
+  // Un navigateur dans l'autre langue, sans choix fait : une pastille propose l'autre version.
+  var langueNavigateur = (navigator.language || 'fr').toLowerCase();
+  var autreLangue = ici === 'fr' ? langueNavigateur.indexOf('fr') !== 0 : langueNavigateur.indexOf('fr') === 0;
+  if (!voulue && autre && autreLangue) {
+    var pastille = document.createElement('a');
+    pastille.href = autre + location.hash;
+    pastille.lang = ici === 'fr' ? 'en' : 'fr';
+    pastille.textContent = ici === 'fr' ? 'English version →' : 'Version française →';
+    pastille.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:1000;padding:10px 18px;border-radius:999px;' +
+      'background:var(--accent,#ff2340);color:#fff;font:600 15px/1.2 Rajdhani,system-ui,sans-serif;text-decoration:none;' +
+      'box-shadow:0 8px 24px rgba(0,0,0,.4)';
+    pastille.addEventListener('click', function () { retenir(ici === 'fr' ? 'en' : 'fr'); });
+    document.body.appendChild(pastille);
+  }
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "2b2e9afa214040b4842912487d06564f"}'></script>
+</body>
+</html>
