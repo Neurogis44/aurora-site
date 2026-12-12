@@ -17,11 +17,28 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { fermer(); } });
   }
 
-  // La barre d'une application : la section où l'on est, soulignée. C'est la dernière dont le haut est passé sous la barre.
-  var liens = Array.prototype.slice.call(document.querySelectorAll('.app-barre nav a[href^="#"]'));
+  // La barre d'une application.
+  var nav = document.querySelector('.app-barre nav');
+  if (!nav) { return; }
+
+  // Des liens cachés au bout de la barre : un fondu du côté où il en reste, pour qu'on devine qu'elle glisse.
+  function bouts() {
+    var reste = nav.scrollWidth - nav.clientWidth - nav.scrollLeft;
+    nav.classList.toggle('site-suite-a-droite', reste > 1);
+    nav.classList.toggle('site-suite-a-gauche', nav.scrollLeft > 1);
+  }
+  nav.addEventListener('scroll', bouts, { passive: true });
+  window.addEventListener('resize', bouts);
+  bouts();
+
+  // Une page à part (les versions) : son lien souligné, glissé à la vue si la barre est trop étroite.
+  var ici = nav.querySelector('a.site-ici');
+  if (ici && nav.scrollWidth > nav.clientWidth) { nav.scrollLeft = ici.offsetLeft + ici.offsetWidth - nav.clientWidth; bouts(); }
+
+  // La section où l'on est, soulignée : la dernière dont le haut est passé sous la barre.
+  var liens = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
   var sections = liens.map(function (lien) { return document.getElementById(lien.getAttribute('href').slice(1)); });
   if (!liens.length) { return; }
-  var nav = liens[0].parentNode;
   var attendu = false;
   var avant = -1;
   function suivre() {
@@ -49,14 +66,4 @@
     if (!attendu) { attendu = true; requestAnimationFrame(suivre); }
   }, { passive: true });
   suivre();
-
-  // Des liens cachés au bout de la barre : un fondu du côté où il en reste, pour qu'on devine qu'elle glisse.
-  function bouts() {
-    var reste = nav.scrollWidth - nav.clientWidth - nav.scrollLeft;
-    nav.classList.toggle('site-suite-a-droite', reste > 1);
-    nav.classList.toggle('site-suite-a-gauche', nav.scrollLeft > 1);
-  }
-  nav.addEventListener('scroll', bouts, { passive: true });
-  window.addEventListener('resize', bouts);
-  bouts();
 })();

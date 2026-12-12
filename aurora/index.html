@@ -1,0 +1,1420 @@
+<!doctype html>
+<!-- Page écrite dans les deux langues : sa version anglaise (/en/…) et son référencement se refont avec _outils/langues.py. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aurora — Moniteur de PC gratuit pour Windows, en mots simples</title>
+<meta name="description" content="Aurora surveille ton PC et te dit en mots simples s'il va bien : températures, ventilateurs, disques, FPS, mises à jour de Windows. Gratuite, sans compte.">
+<meta name="theme-color" content="#09090b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aurora — ton PC, en clair">
+<meta property="og:description" content="Ton PC suivi en direct et jour après jour, expliqué en mots simples : sa santé, ce qui a changé, tes jeux, les mises à jour de Windows. Gratuite, sans compte, sans publicité.">
+<meta property="og:image" content="https://auroraapp.ca/img/v1/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- référencement : début (fabriqué par _outils/langues.py, ne pas modifier ici) -->
+<link rel="canonical" href="https://auroraapp.ca/aurora/">
+<link rel="alternate" hreflang="fr" href="https://auroraapp.ca/aurora/">
+<link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/aurora/">
+<link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/aurora/">
+<meta property="og:url" content="https://auroraapp.ca/aurora/">
+<meta property="og:site_name" content="Aurora">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_US">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aurora","alternateName":"Aurora Moniteur Matériel","description":"Aurora surveille ton PC et te dit en mots simples s'il va bien : températures, ventilateurs, disques, FPS, mises à jour de Windows. Gratuite, sans compte.","url":"https://auroraapp.ca/aurora/","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"2.5.0","fileSize":"42.6 MB","downloadUrl":"https://github.com/Neurogis44/aurora-mises-a-jour/releases/download/v2.5.0/Aurora-Setup-2.5.0.exe","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@type":"Person","name":"Denis"},"image":"https://auroraapp.ca/img/v1/partage.jpg","screenshot":"https://auroraapp.ca/img/v1/vue-fr.webp"}</script>
+<!-- référencement : fin -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Rajdhani:wght@500;600;700&family=Teko:wght@500;600&display=swap">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js" defer></script>
+<style>
+  /* Carbone, le thème d'origine d'Aurora : fibre de carbone, rouge vif, coins coupés. */
+  :root {
+    --theme: #ff2340;
+  }
+  
+  html { scroll-behavior: smooth; }
+  
+  body {
+    background:
+      radial-gradient(1300px 620px at 50% -240px, rgba(255, 35, 64, .22), transparent 70%),
+      radial-gradient(900px 520px at 105% 32%, rgba(255, 35, 64, .07), transparent 70%),
+      radial-gradient(900px 520px at -5% 62%, rgba(255, 35, 64, .05), transparent 70%),
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, .021) 0 3px, transparent 3px 6px),
+      repeating-linear-gradient(-45deg, rgba(0, 0, 0, .32) 0 3px, transparent 3px 6px),
+      var(--ground);
+    color: var(--text);
+    font: 500 18px/1.6 Rajdhani, "Segoe UI", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  img, video { display: block; max-width: 100%; height: auto; }
+  a { color: var(--accent-hi); }
+  strong, b { color: var(--ink); font-weight: 600; }
+  h1, h2, h3 { font-family: "Chakra Petch", "Segoe UI", sans-serif; color: var(--ink); margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(44px, 8.4vw, 92px); line-height: .98; letter-spacing: .5px; font-weight: 700; }
+  h2 { font-size: clamp(28px, 4.6vw, 46px); line-height: 1.08; font-weight: 700; }
+  h3 { font-size: clamp(23px, 3vw, 30px); line-height: 1.12; font-weight: 700; }
+  p { margin: 0; }
+  .wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
+  .centre { text-align: center; margin-inline: auto; }
+  .intro { max-width: 760px; display: grid; gap: 14px; }
+  .intro p { color: var(--dim); font-size: clamp(18px, 2.2vw, 21px); }
+
+  
+  
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  /* Étiquette de section : le rectangle rouge en biais d'Aurora. */
+  .tag { display: inline-block; width: fit-content; transform: skewX(-12deg); background: var(--accent); padding: 4px 14px; }
+  .tag span { display: block; transform: skewX(12deg); color: #fff; font: 700 12.5px/1.5 "Chakra Petch", sans-serif; letter-spacing: 1.8px; }
+
+  /* Boutons aux coins coupés. */
+  .bouton {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; cursor: pointer;
+    background: var(--accent); color: #fff; border: 0;
+    font: 600 18px/1 "Chakra Petch", sans-serif; letter-spacing: .4px; padding: 17px 28px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: filter .2s, transform .2s;
+  }
+  .bouton:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  .bouton:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .bouton svg { width: 20px; height: 20px; flex: none; }
+  .bouton.discret { background: rgba(255, 255, 255, .04); color: var(--ink); box-shadow: inset 0 0 0 1px var(--edge-2); }
+  .bouton.discret:hover { background: rgba(255, 255, 255, .08); }
+
+  /* ——— Haut de page ——— */
+  .hero { padding-block: clamp(46px, 8vw, 96px) 0; text-align: center; }
+  .hero .intro { max-width: 880px; gap: 22px; }
+  .nouveau {
+    display: inline-flex; align-items: center; gap: 10px; margin-inline: auto;
+    padding: 7px 16px 7px 12px; border-radius: 999px; background: rgba(255, 35, 64, .1);
+    box-shadow: inset 0 0 0 1px rgba(255, 35, 64, .35); color: var(--ink);
+    font: 600 14px/1 "Chakra Petch", sans-serif; letter-spacing: 1.4px; text-decoration: none;
+  }
+  .point { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(255, 35, 64, .7); animation: pouls 2s infinite; }
+  @keyframes pouls {
+    0% { box-shadow: 0 0 0 0 rgba(255, 35, 64, .65); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 35, 64, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 35, 64, 0); }
+  }
+  .hero h1 .rouge { color: var(--accent); text-shadow: 0 0 40px rgba(255, 35, 64, .45); }
+  .hero p.lead { font-size: clamp(19px, 2.4vw, 23px); color: var(--text); max-width: 720px; margin-inline: auto; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+  .meta { color: var(--dim); font-size: 15.5px; letter-spacing: .2px; }
+  .meta b { font: 600 21px/1 Teko, sans-serif; color: var(--ink); letter-spacing: .6px; }
+  .faits { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; color: var(--dim); font-size: 16px; }
+  .faits span::before { content: "◆"; color: var(--accent); margin-right: 8px; font-size: 10px; vertical-align: 2px; }
+
+  /* L'écran : la vraie Aurora, filmée en démonstration. */
+  .ecran { position: relative; margin: clamp(40px, 6vw, 70px) auto 0; perspective: 1900px; }
+  .ecran .cadre {
+    /* Pas de « preserve-3d » : il ferait passer le liseré (z-index négatif) devant la vidéo. */
+    position: relative; border-radius: 12px; background: #000;
+    transform: rotateX(var(--montee, 0deg)) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 50px 140px -30px rgba(255, 35, 64, .45), 0 36px 90px rgba(0, 0, 0, .7);
+    transition: transform .25s ease-out;
+  }
+  .ecran .vitre { position: relative; border-radius: 12px; overflow: hidden; }
+  .ecran .cadre video, .ecran .cadre img { width: 100%; border-radius: 12px; }
+  /* Liseré lumineux qui tourne autour de l'écran. */
+  @property --angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  .ecran .cadre::before {
+    content: ""; position: absolute; inset: -1.5px; border-radius: 13px; z-index: -1;
+    background: conic-gradient(from var(--angle), transparent 0 58%, rgba(255, 35, 64, .9) 72%, transparent 86%);
+    animation: tourne 7s linear infinite;
+  }
+  @keyframes tourne { to { --angle: 360deg; } }
+  /* Balayage discret, comme un écran de contrôle (enfermé dans la vitre : il ne déborde pas du cadre). */
+  .ecran .vitre::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 140px; border-radius: 12px; pointer-events: none;
+    background: linear-gradient(180deg, transparent, rgba(255, 35, 64, .07) 70%, rgba(255, 35, 64, .22) 99%, transparent);
+    animation: balaye 6.5s ease-in-out infinite; opacity: .7;
+  }
+  @keyframes balaye { 0% { transform: translateY(-140px); } 60%, 100% { transform: translateY(calc(var(--hauteur, 700px) + 10px)); } }
+  .direct {
+    position: absolute; top: 14px; right: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px; border-radius: 999px; background: rgba(9, 9, 11, .78); backdrop-filter: blur(6px);
+    color: var(--ink); font: 600 12.5px/1 "Chakra Petch", sans-serif; letter-spacing: 1.3px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
+  }
+  @media (max-width: 600px) {
+    .direct { top: 8px; right: 8px; padding: 4px 8px; font-size: 9.5px; letter-spacing: .8px; gap: 6px; }
+    .direct .point { width: 6px; height: 6px; }
+  }
+  .legende { color: var(--dim); font-size: 15px; margin-top: 16px; text-align: center; }
+
+  /* Bande de chiffres. */
+  .chiffres {
+    margin-top: clamp(56px, 8vw, 96px); display: grid; grid-template-columns: repeat(4, 1fr);
+    border-block: 1px solid var(--edge); background: linear-gradient(90deg, transparent, rgba(255, 35, 64, .05), transparent);
+  }
+  .chiffres div { padding: 26px 12px; text-align: center; }
+  .chiffres div + div { border-left: 1px solid var(--edge); }
+  .chiffres .nombre { display: block; font: 600 clamp(46px, 6vw, 66px)/.9 Teko, sans-serif; color: var(--ink); letter-spacing: 1px; }
+  .chiffres .nombre small { font-size: .5em; color: var(--accent); margin-left: 4px; }
+  .chiffres .quoi { color: var(--dim); font-size: 16px; letter-spacing: .3px; }
+  @media (max-width: 720px) {
+    .chiffres { grid-template-columns: repeat(2, 1fr); }
+    .chiffres div:nth-child(3) { border-left: 0; }
+    .chiffres div:nth-child(n + 3) { border-top: 1px solid var(--edge); }
+  }
+
+  section { padding-top: clamp(80px, 11vw, 136px); }
+  .entete { display: grid; gap: 16px; justify-items: center; text-align: center; margin-bottom: clamp(36px, 5vw, 56px); }
+  .entete p { color: var(--dim); font-size: clamp(18px, 2.2vw, 21px); max-width: 700px; }
+
+  .puces { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+  .puces li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; }
+  .puces li::before {
+    content: ""; width: 10px; height: 10px; margin-top: 9px; background: var(--accent); transform: rotate(45deg);
+    box-shadow: 0 0 12px rgba(255, 35, 64, .6);
+  }
+  .temoin {
+    border-left: 3px solid var(--accent); padding: 12px 18px; background: linear-gradient(90deg, rgba(255, 35, 64, .1), transparent);
+    color: var(--ink); font-size: 18px; font-style: italic;
+  }
+  .temoin cite { display: block; margin-top: 6px; font-style: normal; color: var(--dim); font-size: 15px; }
+
+  /* ——— Visite guidée : les onglets comme dans l'application ——— */
+  .onglets { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 26px; }
+  .onglets button {
+    position: relative; cursor: pointer; border: 0; background: transparent; color: var(--text);
+    font: 600 17px/1 Rajdhani, sans-serif; letter-spacing: .3px; padding: 11px 20px;
+  }
+  .onglets button::before {
+    content: ""; position: absolute; inset: 0; transform: skewX(-12deg); z-index: -1;
+    background: rgba(255, 255, 255, .03); box-shadow: inset 0 0 0 1px var(--edge-2); transition: background .25s;
+  }
+  .onglets button:hover::before { background: rgba(255, 255, 255, .07); }
+  .onglets button[aria-selected="true"] { color: #fff; }
+  .onglets button[aria-selected="true"]::before { background: var(--accent); box-shadow: 0 0 24px rgba(255, 35, 64, .45); }
+  .onglets button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .pile { position: relative; border-radius: 12px; overflow: hidden; background: #000;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 40px 110px -30px rgba(255, 35, 64, .35), 0 30px 70px rgba(0, 0, 0, .6); }
+  .pile img { width: 100%; aspect-ratio: 1500 / 845; object-fit: cover; }
+  .pile img + img { position: absolute; inset: 0; }
+  .pile img { opacity: 0; transition: opacity .6s ease; cursor: zoom-in; }
+  .pile img.actif { opacity: 1; position: relative; }
+  .pile img.actif ~ img:not(.actif), .pile img:not(.actif) { position: absolute; inset: 0; }
+
+  /* ——— Radiographie ——— */
+  .radio { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 60px); align-items: center; }
+  @media (max-width: 900px) { .radio { grid-template-columns: 1fr; } }
+  .radio .film { border-radius: 12px; overflow: hidden; background: #0c0d10;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 30px 90px -20px rgba(255, 35, 64, .3); }
+  .radio .film video { width: 100%; }
+  .radio .texte { display: grid; gap: 18px; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 520px) { .duo { grid-template-columns: 1fr; } }
+
+  /* ——— Stream Deck : les touches telles que le module les dessine, sur un pavé ——— */
+  .deck { display: grid; gap: 16px; justify-items: center; }
+  .pave {
+    width: min(100%, 540px); display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(10px, 1.8vw, 16px);
+    padding: clamp(14px, 2.4vw, 24px); border-radius: 24px; background: linear-gradient(#17191d, #0c0d10);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 0 0 1px rgba(255, 255, 255, .07), 0 30px 90px -20px rgba(255, 35, 64, .3);
+  }
+  .pave img, .pave .libre { width: 100%; aspect-ratio: 1; border-radius: 12.5%;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 6px 14px -6px rgba(0, 0, 0, .9); }
+  .pave .libre { background: #06070a; }
+  .deck .legende { margin-top: 0; }
+  .radio .texte .actions, .rangee .texte .actions { justify-content: flex-start; }
+
+  /* Panneaux aux coins coupés, lueur qui suit la souris. */
+  .carte {
+    position: relative; padding: 22px 22px 24px; background: var(--panel);
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+    display: grid; gap: 10px; align-content: start;
+  }
+  .carte::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 35, 64, .16), transparent 60%);
+  }
+  .carte:hover::before { opacity: 1; }
+  .carte::after { content: ""; position: absolute; left: 0; top: 0; width: 46px; height: 2px; background: var(--accent); }
+  .carte h4 { margin: 0; color: var(--ink); font: 700 19px/1.2 "Chakra Petch", sans-serif; }
+  .carte p { color: var(--dim); font-size: 16.5px; line-height: 1.5; }
+  .carte .icone { width: 38px; height: 38px; color: var(--accent); }
+  .carte .icone svg { width: 38px; height: 38px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .grille { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+
+  /* ——— Thèmes ——— */
+  .themes { display: grid; gap: 22px; }
+  .pastilles { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .pastilles button {
+    display: inline-flex; align-items: center; gap: 10px; cursor: pointer; border: 0; border-radius: 999px;
+    padding: 9px 16px 9px 10px; background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px var(--edge-2);
+    color: var(--text); font: 600 16px/1 Rajdhani, sans-serif; transition: box-shadow .25s, background .25s;
+  }
+  .pastilles button i { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .15); }
+  .pastilles button[aria-pressed="true"] { color: var(--ink); background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 2px var(--theme); }
+  .pastilles button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .themes .pile { box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 40px 110px -30px color-mix(in srgb, var(--theme) 55%, transparent), 0 30px 70px rgba(0, 0, 0, .6); transition: box-shadow .6s; }
+  .themes .pile img { aspect-ratio: 1200 / 676; }
+  .theme-texte { text-align: center; color: var(--dim); min-height: 1.6em; }
+
+
+  /* ——— Confiance et installation ——— */
+  .trois { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+  .installer { display: grid; gap: 26px; }
+  .etapes { counter-reset: etape; list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .etapes li { counter-increment: etape; position: relative; padding: 22px 20px 20px 72px; background: var(--panel); min-height: 110px;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }
+  .etapes li::before {
+    content: counter(etape); position: absolute; left: 20px; top: 20px; width: 38px; height: 38px; display: grid; place-items: center;
+    font: 600 26px/1 Teko, sans-serif; color: #fff; background: var(--accent);
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+  .etapes p { font-size: 17px; }
+  /* La marche à suivre en images (captures d'Edge faites par Denis) : la grande capture de l'étape 3 à droite des deux
+     premières, les deux dernières étapes dessous ; une seule colonne sur un écran étroit. */
+  .etapes.guide { grid-template-columns: 1fr 1fr; grid-template-areas: "e1 e3" "e2 e3" "e4 e5"; }
+  .etapes.guide > li { display: grid; gap: 12px; align-content: start; }
+  .etapes.guide > li:nth-child(1) { grid-area: e1; }
+  .etapes.guide > li:nth-child(2) { grid-area: e2; }
+  .etapes.guide > li:nth-child(3) { grid-area: e3; }
+  .etapes.guide > li:nth-child(4) { grid-area: e4; }
+  .etapes.guide > li:nth-child(5) { grid-area: e5; }
+  .etapes.guide h4 { margin: 0; font: 700 19px/1.25 "Chakra Petch", sans-serif; color: var(--ink); }
+  .etapes.guide img { display: block; max-width: 100%; height: auto; box-shadow: 0 0 0 1px var(--edge-2); }
+  .guide-note { color: var(--dim); font-size: 15px; }
+  @media (max-width: 860px) {
+    .etapes.guide { grid-template-columns: 1fr; grid-template-areas: "e1" "e2" "e3" "e4" "e5"; }
+  }
+  .avertissement { border-left: 3px solid var(--warm); padding: 14px 18px; background: linear-gradient(90deg, rgba(255, 176, 32, .09), transparent); display: grid; gap: 6px; }
+  .avertissement h4 { margin: 0; color: var(--warm); font: 700 18px/1.2 "Chakra Petch", sans-serif; }
+  .empreinte { display: grid; gap: 10px; }
+  .empreinte .ligne { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
+  code {
+    font: 500 14px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--ink);
+    background: rgba(255, 255, 255, .05); padding: 2px 7px; overflow-wrap: anywhere;
+  }
+  .empreinte code#empreinte { flex: 1 1 520px; padding: 12px 14px; box-shadow: inset 0 0 0 1px var(--edge); word-break: break-all; }
+  .empreinte code#commande-winget { flex: 1 1 320px; padding: 12px 14px; box-shadow: inset 0 0 0 1px var(--edge); }
+  .copier {
+    cursor: pointer; border: 0; padding: 0 18px; min-height: 46px; background: rgba(255, 255, 255, .05); color: var(--ink);
+    font: 600 15px/1 Rajdhani, sans-serif; letter-spacing: .5px; box-shadow: inset 0 0 0 1px var(--edge-2);
+  }
+  .copier:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+  .copier.fait { color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+
+
+  
+  
+  
+  /* Le badge d'AlternativeTo : leur image, gardée ici (aucune requête vers eux avant un clic). */
+  .site-note .alternativeto { justify-self: start; margin-top: 2px; }
+  .site-note .alternativeto img { width: 183px; height: auto; }
+
+  /* Apparition au défilement (seulement si le script tourne : sans lui, tout reste visible). */
+  .js .revele { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .8, .2, 1); }
+  .js .revele.vu { opacity: 1; transform: none; }
+  .js .revele.d1 { transition-delay: .08s; } .js .revele.d2 { transition-delay: .16s; } .js .revele.d3 { transition-delay: .24s; }
+
+  /* Loupe : un clic sur une capture l'agrandit. */
+  .loupe { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; padding: clamp(12px, 3vw, 40px); background: rgba(0, 0, 0, .93); cursor: zoom-out; }
+  .loupe[open] { display: grid; }
+  .loupe img { max-width: 100%; max-height: 100%; width: auto; height: auto; box-shadow: 0 0 0 1px var(--edge-2); }
+  .loupe .fermer {
+    position: absolute; top: 14px; right: 16px; width: 42px; height: 42px; cursor: pointer; border-radius: 50%;
+    background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .35); font: 600 22px/1 "Chakra Petch", sans-serif;
+  }
+  .loupe .fermer:hover { border-color: var(--accent); color: var(--accent); }
+  .loupe .texte-loupe { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: #b9c0c9; font-size: 14px; padding-inline: 20px; }
+
+  /* ——— La refonte (12/12/2026) : la page d'Aurora, d'après la maquette approuvée ——— */
+  .lien-suite { display: inline-flex; align-items: center; gap: 6px; font: 600 16px/1.2 "Chakra Petch", sans-serif; color: var(--accent-hi); text-decoration: none; letter-spacing: .3px; }
+  .lien-suite:hover { text-decoration: underline; }
+  .capture { cursor: zoom-in; }
+  .capture:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+  /* La dernière version, en bref. */
+  .bande-neuf { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(24px, 4vw, 48px); align-items: center; padding: clamp(22px, 3vw, 32px);
+    background: linear-gradient(135deg, rgba(255, 35, 64, .1), transparent 55%), var(--panel); box-shadow: inset 0 0 0 1px rgba(255, 35, 64, .28); }
+  @media (max-width: 900px) { .bande-neuf { grid-template-columns: 1fr; } }
+  .bande-neuf .capture { border-radius: 8px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 20px 50px rgba(0, 0, 0, .55); }
+  .bande-neuf .texte { display: grid; gap: 14px; }
+  .bande-neuf .suite { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; margin-top: 4px; }
+
+  /* Ce qu'elle fait : un panneau par onglet, l'image d'un côté, le texte de l'autre. */
+  .tour .panneau { display: grid; grid-template-columns: 1.65fr 1fr; gap: clamp(24px, 3.5vw, 44px); align-items: start; }
+  /* L'image reste en vue pendant qu'on lit un long texte (la Santé). */
+  @media (min-width: 961px) { .tour .panneau > .capture, .tour .panneau > video { position: sticky; top: 96px; } }
+  .tour .panneau[hidden] { display: none; }
+  @media (max-width: 960px) { .tour .panneau { grid-template-columns: 1fr; } }
+  .js .tour .panneau { animation: apparait .45s ease; }
+  @keyframes apparait { from { opacity: 0; } to { opacity: 1; } }
+  .tour .capture, .tour video { width: 100%; border-radius: 10px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 30px 80px -20px rgba(255, 35, 64, .3), 0 24px 60px rgba(0, 0, 0, .6); }
+  .tour video { background: #0c0d10; }
+  .tour .texte { display: grid; gap: 14px; align-content: start; }
+  .tour .texte > p { font-size: 18.5px; }
+
+  /* Les accessoires : trois cartes, puis ce qui se déplie (les thèmes en images, le module Stream Deck). */
+  .accessoires { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 980px) { .accessoires { grid-template-columns: 1fr; max-width: 640px; margin-inline: auto; } }
+  .accessoire { display: grid; grid-template-rows: auto 1fr; background: var(--panel); box-shadow: inset 0 0 0 1px var(--edge); text-decoration: none; color: inherit; transition: box-shadow .25s; }
+  .accessoire:hover { box-shadow: inset 0 0 0 1px rgba(255, 35, 64, .55); }
+  .accessoire:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .accessoire .image { aspect-ratio: 16 / 9; overflow: hidden; background: #050506; display: grid; place-items: center; border-bottom: 1px solid var(--edge); }
+  .accessoire .image img.couvre { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .accessoire .touches { display: grid; grid-template-columns: repeat(3, 72px); gap: 10px; }
+  .accessoire .touches img { width: 72px; height: 72px; border-radius: 12px; box-shadow: 0 0 0 2px #2a2d33, 0 10px 24px rgba(0, 0, 0, .6); }
+  .accessoire .texte { padding: 18px 20px 22px; display: grid; gap: 8px; align-content: start; }
+  .accessoire .prix { color: var(--ink); font: 600 14px/1 "Chakra Petch", sans-serif; letter-spacing: 1px; }
+  .accessoire .titre { color: var(--ink); font: 700 19px/1.2 "Chakra Petch", sans-serif; }
+  .accessoire .phrase { color: var(--dim); font-size: 16.5px; line-height: 1.5; }
+  .depliant { margin-top: 14px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--edge); }
+  .depliant summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 12px; padding: 16px 20px; color: var(--ink); font: 600 17px/1.3 "Chakra Petch", sans-serif; }
+  .depliant summary::-webkit-details-marker { display: none; }
+  .depliant summary::after { content: "+"; margin-left: auto; color: var(--accent); font-size: 24px; line-height: 1; }
+  .depliant[open] summary::after { content: "–"; }
+  .depliant summary:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .depliant > .dedans { padding: 6px clamp(16px, 3vw, 28px) clamp(20px, 3vw, 28px); }
+  .depliant.avert { box-shadow: inset 3px 0 0 var(--warm), inset 0 0 0 1px var(--edge); }
+  .depliant.avert summary { color: var(--warm); }
+  .accessoires + .depliant { margin-top: 26px; }
+  .depliant .radio .texte .actions { justify-content: flex-start; }
+  .depliant .themes .pile { width: 100%; max-width: 980px; margin-inline: auto; }
+
+  /* L'installation en trois étapes ; les vraies fenêtres, winget et l'empreinte se déplient. */
+  .installer .etapes:not(.guide) { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 900px) { .installer .etapes:not(.guide) { grid-template-columns: 1fr; } }
+  .depliants { display: grid; }
+  .depliants .depliant .dedans { display: grid; gap: 18px; }
+  .depliants .depliant .dedans > p { color: var(--text); }
+
+  /* Les questions courtes. */
+  .questions { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 760px) { .questions { grid-template-columns: 1fr; } }
+  .questions > div { background: linear-gradient(180deg, var(--panel-2), var(--panel)); box-shadow: inset 0 0 0 1px var(--edge); padding: 18px 20px; }
+  .questions h4 { margin: 0 0 6px; color: var(--ink); font: 700 18px/1.3 "Chakra Petch", sans-serif; }
+  .questions p { font-size: 17px; }
+  .apres-questions { margin-top: 22px; text-align: center; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .revele { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- gabarit : barre du haut (fabriquée par _outils/langues.py, ne pas modifier ici) -->
+<header class="site-barre site-part">
+  <div class="site-cadre">
+    <a class="site-marque" href="/" aria-label="Aurora, l'accueil"><img src="/favicon.svg" alt="" width="32" height="32"><span>AURORA</span></a>
+    <nav class="site-famille" aria-label="Les applications">
+      <a href="/aurora/" class="site-ici" aria-current="page"><img src="/favicon.svg" alt="" width="22" height="22"><span class="site-nom"><b>Aurora</b><small><span class="fr">Moniteur de PC</span><span class="en">PC monitor</span></small></span></a>
+      <a href="/backup/"><img src="/img/backup/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Backup</b><small><span class="fr">Sauvegarde</span><span class="en">File backup</span></small></span></a>
+      <a href="/files/"><img src="/img/files/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Files</b><small><span class="fr">Explorateur</span><span class="en">File explorer</span></small></span></a>
+      <span class="site-sep" aria-hidden="true"></span>
+      <a class="site-simple" href="/skins/">Skins</a>
+      <a class="site-simple" href="/faq/"><span class="fr">Aide</span><span class="en">Help</span></a>
+    </nav>
+    <div class="site-vide"></div>
+    <a class="site-kofi" href="https://ko-fi.com/auroraapp" rel="noopener" aria-label="Offrir un café"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9z"/></svg><span class="site-libelle"><span class="fr">Offrir un café</span><span class="en">Buy a coffee</span></span></a>
+    <div class="site-langues" role="group" aria-label="Langue / Language">
+      <button id="btn-fr" type="button" aria-pressed="true">FR</button>
+      <button id="btn-en" type="button" aria-pressed="false">EN</button>
+    </div>
+    <button class="site-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-tiroir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="site-tiroir" id="site-tiroir" aria-label="Menu">
+    <a href="/aurora/" class="site-ici" aria-current="page"><img src="/favicon.svg" alt="" width="28" height="28"><span>Aurora<small><span class="fr">Moniteur de PC</span><span class="en">PC monitor</span></small></span></a>
+    <a href="/backup/"><img src="/img/backup/logo.svg" alt="" width="28" height="28"><span>Aurora Backup<small><span class="fr">Sauvegarde de tes fichiers</span><span class="en">Backs up your files</span></small></span></a>
+    <a href="/files/"><img src="/img/files/logo.svg" alt="" width="28" height="28"><span>Aurora Files<small><span class="fr">Explorateur de fichiers</span><span class="en">File explorer</span></small></span></a>
+    <hr>
+    <a href="/skins/">Skins</a>
+    <a href="/faq/"><span class="fr">Aide et questions</span><span class="en">Help and FAQ</span></a>
+    <a href="https://ko-fi.com/auroraapp" rel="noopener"><span class="fr">♥ Offrir un café</span><span class="en">♥ Buy a coffee</span></a>
+  </nav>
+</header>
+<div class="app-barre">
+  <div class="site-cadre">
+    <a class="app-nom" href="#haut"><img src="/favicon.svg" alt="" width="26" height="26">Aurora <small>2.5.0</small></a>
+    <nav aria-label="Sur cette page">
+      <a href="#ce-qu-elle-fait"><span class="fr">Ce qu'elle fait</span><span class="en">What it does</span></a>
+      <a href="#accessoires"><span class="fr">Accessoires</span><span class="en">Add-ons</span></a>
+      <a href="#installer"><span class="fr">Installer</span><span class="en">Install</span></a>
+      <a href="#questions">Questions</a>
+      <a href="/aurora/versions/">Versions</a>
+    </nav>
+    <div class="site-vide"></div>
+    <a class="app-telecharger" href="#installer" aria-label="Télécharger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg><span class="site-libelle"><span class="fr">Télécharger</span><span class="en">Download</span></span></a>
+  </div>
+</div>
+<!-- gabarit : fin de la barre du haut -->
+
+<main id="haut">
+  <div class="hero">
+    <div class="wrap">
+      <div class="intro centre">
+        <a class="nouveau revele" href="#nouveautes"><i class="point"></i><span class="fr">NOUVEAU · VERSION 2.5.0</span><span class="en">NEW · VERSION 2.5.0</span></a>
+        <h1 class="revele d1"><span class="fr">Ton PC, <span class="rouge">en clair.</span></span><span class="en">Your PC, <span class="rouge">in&nbsp;plain&nbsp;sight.</span></span></h1>
+        <p class="lead revele d2">
+          <span class="fr">Aurora surveille ton PC en direct et jour après jour, et te dit <b>en mots simples s'il va bien, quoi faire et ce qui a changé</b> — jusqu'aux mises à jour de Windows. Gratuite, sans compte, et elle n'envoie rien sans que tu le demandes.</span>
+          <span class="en">Aurora watches your PC live and day after day, and tells you <b>in plain words whether it's doing well, what to do and what changed</b> — right down to Windows updates. Free, no account, and it sends nothing unless you ask.</span>
+        </p>
+        <div class="actions revele d3">
+          <a class="bouton" id="telecharger-haut" href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/download/v2.5.0/Aurora-Setup-2.5.0.exe">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+            <span class="fr">Télécharger pour Windows</span><span class="en">Download for Windows</span>
+          </a>
+          <a class="bouton discret" href="#ce-qu-elle-fait"><span class="fr">Voir ce qu'elle fait</span><span class="en">See what it does</span></a>
+        </div>
+        <p class="meta revele d3">
+          <span class="fr">Version <b>2.5.0</b> · 42,6&nbsp;Mo · signée · Windows 10&nbsp;et 11, 64&nbsp;bits</span>
+          <span class="en">Version <b>2.5.0</b> · 42.6&nbsp;MB · signed · Windows 10&nbsp;and 11, 64-bit</span>
+        </p>
+        <div class="faits revele d3">
+          <span class="fr">Gratuite</span><span class="en">Free</span>
+          <span class="fr">Aucun compte</span><span class="en">No account</span>
+          <span class="fr">Aucune mesure envoyée</span><span class="en">No data sent</span>
+          <span class="fr">Français et anglais</span><span class="en">French and English</span>
+          <span class="fr">Pour tout le monde</span><span class="en">For everyone</span>
+        </div>
+      </div>
+
+      <div class="ecran revele" id="ecran">
+        <div class="cadre" id="cadre"><div class="vitre">
+          <span class="direct"><i class="point"></i><span class="fr">EN DIRECT · DÉMONSTRATION</span><span class="en">LIVE · DEMO MODE</span></span>
+          <video id="film-vue" autoplay muted loop playsinline preload="metadata" width="1500" height="844"
+                 src="/img/v1/vue-fr.mp4" poster="/img/v1/vue-fr-debut.webp"
+                 data-src-fr="/img/v1/vue-fr.mp4" data-src-en="/img/v1/vue-en.mp4"
+                 data-poster-fr="/img/v1/vue-fr-debut.webp" data-poster-en="/img/v1/vue-en-debut.webp"
+                 aria-label="Le tableau de bord d'Aurora en mouvement"
+                 data-alt-fr="Le tableau de bord d'Aurora en mouvement : jeu en cours, multimédia, processeur, carte graphique, ventilateurs, mémoire, réseau, disques et écrans."
+                 data-alt-en="Aurora's dashboard in motion: game in progress, media, processor, graphics card, fans, memory, network, drives and displays."></video>
+        </div></div>
+        <p class="legende">
+          <span class="fr">La vraie Aurora, filmée en démonstration&nbsp;: rien n'est monté, rien n'est dessiné pour l'occasion.</span>
+          <span class="en">The real Aurora, filmed in demo mode: nothing staged, nothing drawn for the occasion.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="chiffres revele">
+        <div><span class="nombre"><span class="compteur" data-cible="1">1</span><small>/s</small></span>
+          <span class="quoi"><span class="fr">lecture de tes capteurs</span><span class="en">sensor reading</span></span></div>
+        <div><span class="nombre"><span class="compteur" data-cible="400">400</span></span>
+          <span class="quoi"><span class="fr">jours de mémoire</span><span class="en">days of memory</span></span></div>
+        <div><span class="nombre"><span class="compteur" data-cible="5">5</span></span>
+          <span class="quoi"><span class="fr">thèmes au choix</span><span class="en">themes to pick from</span></span></div>
+        <div><span class="nombre"><span class="compteur" data-cible="0" data-depart="100">0</span></span>
+          <span class="quoi"><span class="fr">donnée envoyée</span><span class="en">data sent</span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ——— La dernière version, en bref : le détail est dans la page Versions ——— -->
+  <section id="nouveautes">
+    <div class="wrap">
+      <div class="bande-neuf revele">
+        <img class="capture" tabindex="0" loading="lazy" width="948" height="560"
+             src="/img/v1/aurora-backup-fr.webp" data-src-fr="/img/v1/aurora-backup-fr.webp" data-src-en="/img/v1/aurora-backup-en.webp"
+             data-alt-fr="L'onglet Santé d'Aurora, « Es-tu protégé ? » : « Tes fichiers sont à l'abri », et la ligne d'Aurora Backup éclairée par le tour des nouveautés : Bureau, Documents, Images et Vidéos, dernière sauvegarde aujourd'hui à 7 h 30, sur WD Elements (G:)."
+             data-alt-en="Aurora's Health tab, “Are you protected?”: “Your files are safe”, and the Aurora Backup line lit up by the tour of what's new: Desktop, Documents, Pictures and Videos, last backup today at 7:30, to WD Elements (G:)."
+             alt="L'onglet Santé d'Aurora, « Es-tu protégé ? » : « Tes fichiers sont à l'abri », et la ligne d'Aurora Backup éclairée par le tour des nouveautés : Bureau, Documents, Images et Vidéos, dernière sauvegarde aujourd'hui à 7 h 30, sur WD Elements (G:).">
+        <div class="texte">
+          <div class="tag"><span class="fr">NOUVEAU DANS LA 2.5.0</span><span class="en">NEW IN 2.5.0</span></div>
+          <h3><span class="fr">Aurora voit maintenant Aurora Backup.</span><span class="en">Aurora now sees Aurora Backup.</span></h3>
+          <ul class="puces">
+            <li><span><span class="fr">«&nbsp;Es-tu protégé&nbsp;?&nbsp;» la reconnaît&nbsp;: ta dernière sauvegarde, sur quel disque, et si elle est en retard, dans l'onglet Santé.</span><span class="en">“Are you protected?” recognizes it: your last backup, to which drive, and whether it's late, in the Health tab.</span></span></li>
+            <li><span><span class="fr">Le texte à 150&nbsp;% tient partout.</span><span class="en">Text at 150% fits everywhere.</span></span></li>
+            <li><span><span class="fr">Les moteurs qui lisent tes capteurs et les bibliothèques d'Aurora sont à jour.</span><span class="en">The engines that read your sensors and Aurora's libraries are up to date.</span></span></li>
+          </ul>
+          <div class="suite">
+            <a class="lien-suite" href="/aurora/versions/"><span class="fr">Toutes les versions d'Aurora →</span><span class="en">Every version of Aurora →</span></a>
+            <a class="lien-suite" href="/backup/"><span class="fr">Découvrir Aurora Backup →</span><span class="en">Discover Aurora Backup →</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ——— Ce qu'elle fait : ses huit onglets, comme dans Aurora ——— -->
+  <section id="ce-qu-elle-fait">
+    <div class="wrap">
+      <div class="entete revele">
+        <div class="tag"><span class="fr">CE QU'ELLE FAIT</span><span class="en">WHAT IT DOES</span></div>
+        <h2><span class="fr">Elle ne fait plus que mesurer&nbsp;: elle comprend.</span><span class="en">It no longer just measures: it understands.</span></h2>
+        <p>
+          <span class="fr">Ses onglets transforment les chiffres en réponses&nbsp;: est-ce que mon PC va bien, qu'est-ce qui a changé, pourquoi mon jeu rame — et quelle mise à jour de Windows installer.</span>
+          <span class="en">Its tabs turn numbers into answers: is my PC doing well, what changed, why is my game struggling — and which Windows update to install.</span>
+        </p>
+      </div>
+      <div class="revele">
+        <div class="onglets" role="tablist" id="onglets" aria-label="Onglets d'Aurora">
+          <button role="tab" type="button" id="onglet-vue" aria-controls="panneau-vue" aria-selected="true" data-onglet="vue"><span class="fr">Vue d'ensemble</span><span class="en">Overview</span></button>
+          <button role="tab" type="button" id="onglet-sante" aria-controls="panneau-sante" aria-selected="false" tabindex="-1" data-onglet="sante"><span class="fr">Santé</span><span class="en">Health</span></button>
+          <button role="tab" type="button" id="onglet-changements" aria-controls="panneau-changements" aria-selected="false" tabindex="-1" data-onglet="changements"><span class="fr">Changements</span><span class="en">Changes</span></button>
+          <button role="tab" type="button" id="onglet-jeux" aria-controls="panneau-jeux" aria-selected="false" tabindex="-1" data-onglet="jeux"><span class="fr">Jeux</span><span class="en">Games</span></button>
+          <button role="tab" type="button" id="onglet-windows" aria-controls="panneau-windows" aria-selected="false" tabindex="-1" data-onglet="windows"><span class="fr">Windows</span><span class="en">Windows</span></button>
+          <button role="tab" type="button" id="onglet-radiographie" aria-controls="panneau-radiographie" aria-selected="false" tabindex="-1" data-onglet="radiographie"><span class="fr">Radiographie</span><span class="en">X-ray</span></button>
+          <button role="tab" type="button" id="onglet-mespc" aria-controls="panneau-mespc" aria-selected="false" tabindex="-1" data-onglet="mespc"><span class="fr">Mes PC</span><span class="en">My PCs</span></button>
+          <button role="tab" type="button" id="onglet-reglages" aria-controls="panneau-reglages" aria-selected="false" tabindex="-1" data-onglet="reglages"><span class="fr">Réglages</span><span class="en">Settings</span></button>
+        </div>
+        <div class="tour">
+          <div class="panneau" id="panneau-vue" role="tabpanel" aria-labelledby="onglet-vue" data-onglet="vue">
+            <img class="capture" tabindex="0" loading="lazy" width="1500" height="845" src="/img/v1/vue-fr.webp" data-src-fr="/img/v1/vue-fr.webp" data-src-en="/img/v1/vue-en.webp" alt="La vue d'ensemble d'Aurora." data-alt-fr="La vue d'ensemble d'Aurora." data-alt-en="Aurora's overview.">
+            <div class="texte">
+              <div class="tag"><span class="fr">VUE D'ENSEMBLE</span><span class="en">OVERVIEW</span></div>
+              <h3><span class="fr">Tout ton PC sur un écran</span><span class="en">Your whole PC on one screen</span></h3>
+              <p><span class="fr">Processeur, carte graphique, mémoire, ventilateurs, disques, réseau, écrans, musique et jeu en cours.</span><span class="en">Processor, graphics card, memory, fans, drives, network, displays, music and the game in progress.</span></p>
+              <ul class="puces">
+                <li><span><span class="fr">Tes capteurs relus chaque seconde, et 400&nbsp;jours de mémoire.</span><span class="en">Your sensors read every second, and 400&nbsp;days of memory.</span></span></li>
+                <li><span><span class="fr">Un tableau de bord qui bouge en continu, et qui se met au repos pendant tes parties.</span><span class="en">A dashboard that moves all the time, and rests while you play.</span></span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="panneau" id="panneau-sante" role="tabpanel" aria-labelledby="onglet-sante" data-onglet="sante" hidden>
+            <img class="capture" tabindex="0" loading="lazy" width="1500" height="845"
+                 src="/img/v1/sante-fr.webp" data-src-fr="/img/v1/sante-fr.webp" data-src-en="/img/v1/sante-en.webp"
+                 data-alt-fr="L'onglet Santé : « Rien d'inquiétant », puis cinq remarques du plus grave au moins grave."
+                 data-alt-en="The Health tab: “Nothing to worry about”, then five notes, most serious first."
+                 alt="L'onglet Santé : « Rien d'inquiétant », puis cinq remarques du plus grave au moins grave.">
+            <div class="texte">
+              <div class="tag"><span class="fr">SANTÉ</span><span class="en">HEALTH</span></div>
+              <h3><span class="fr">Ton PC va bien&nbsp;? Aurora te le dit.</span><span class="en">Is your PC OK? Aurora tells you.</span></h3>
+              <p>
+                <span class="fr">Un bilan refait chaque seconde, qui ne parle que de ce qui cloche, du plus grave au moins grave — et qui te dit aussi quand tout va bien.</span>
+                <span class="en">A check-up redone every second that only talks about what is wrong, most serious first — and also tells you when all is well.</span>
+              </p>
+              <ul class="puces">
+                <li><span><span class="fr">Ton montage&nbsp;: l'écran branché sur la carte mère ou réglé trop bas, une carte graphique dans le mauvais port.</span><span class="en">Your build: a display plugged into the motherboard or set too low, a graphics card in the wrong slot.</span></span></li>
+                <li><span><span class="fr">Disques&nbsp;: usure SMART, place qui manque, chaleur.</span><span class="en">Drives: SMART wear, running out of space, heat.</span></span></li>
+                <li><span><span class="fr">Un ventilateur ou la pompe qui lâche, la pile du BIOS qui faiblit.</span><span class="en">A fan or the pump giving up, a BIOS battery getting weak.</span></span></li>
+                <li><span><span class="fr">Le bloc d'alimentation qui fléchit&nbsp;: son 12&nbsp;V suivi sous la charge, si ta carte mère le mesure.</span><span class="en">A power supply starting to sag: its 12&nbsp;V tracked under load, if your motherboard measures it.</span></span></li>
+                <li><span><span class="fr">Ce que Windows note sans rien dire&nbsp;: erreurs matérielles, écrans bleus, arrêts brutaux.</span><span class="en">What Windows logs without a word: hardware errors, blue screens, sudden shutdowns.</span></span></li>
+                <li><span><span class="fr">La chaleur qui monte au fil des mois&nbsp;: la poussière se voit avant de coûter cher.</span><span class="en">Heat creeping up over the months: dust shows before it costs you.</span></span></li>
+                <li><span><span class="fr">Un rapport complet pour qui t'aide à distance, prêt à envoyer.</span><span class="en">A full report for whoever helps you remotely, ready to send.</span></span></li>
+                <li><span><span class="fr">Une notification — et une alarme si tu veux — quand c'est urgent.</span><span class="en">A notification — and an alarm if you want — when it is urgent.</span></span></li>
+              </ul>
+              <p class="temoin">
+                <span class="fr">«&nbsp;Elle m'a appris que ma carte graphique tire 50&nbsp;W à ne rien faire&nbsp;: mes trois écrans l'empêchent de ralentir.&nbsp;»</span>
+                <span class="en">“It taught me that my graphics card draws 50&nbsp;W while doing nothing: my three displays keep it from slowing down.”</span>
+                <cite>— Denis</cite>
+              </p>
+            </div>
+          </div>
+          <div class="panneau" id="panneau-changements" role="tabpanel" aria-labelledby="onglet-changements" data-onglet="changements" hidden>
+            <img class="capture" tabindex="0" loading="lazy" width="1500" height="845"
+                 src="/img/v1/changements-fr.webp" data-src-fr="/img/v1/changements-fr.webp" data-src-en="/img/v1/changements-en.webp"
+                 data-alt-fr="L'onglet Changements : le démarrage de Windows chronométré, puis ce qui a changé sur le PC, jour après jour."
+                 data-alt-en="The Changes tab: Windows startup timed, then what changed on the PC, day after day."
+                 alt="L'onglet Changements : le démarrage de Windows chronométré, puis ce qui a changé sur le PC, jour après jour.">
+            <div class="texte">
+              <div class="tag"><span class="fr">CHANGEMENTS</span><span class="en">CHANGES</span></div>
+              <h3><span class="fr">La machine à remonter le temps</span><span class="en">The time machine</span></h3>
+              <p>
+                <span class="fr">Ton PC est lent depuis mardi&nbsp;? Aurora le photographie toutes les dix minutes et note ce qui change&nbsp;: logiciels, pilotes, services, programmes au démarrage, mises à jour de Windows, BIOS.</span>
+                <span class="en">Your PC has been slow since Tuesday? Aurora takes a snapshot of it every ten minutes and notes what changes: software, drivers, services, startup programs, Windows updates, BIOS.</span>
+              </p>
+              <ul class="puces">
+                <li><span><span class="fr">Dans l'onglet Santé, un problème vient avec ce qui a changé juste avant.</span><span class="en">In the Health tab, a problem comes with what changed just before it.</span></span></li>
+                <li><span><span class="fr">L'effet de chaque changement, mesuré avant et après&nbsp;: tes jeux, tes températures, ton démarrage.</span><span class="en">The effect of every change, measured before and after: your games, your temperatures, your startup.</span></span></li>
+                <li><span><span class="fr">Le démarrage de Windows chronométré — jusqu'au bureau, prêt, arrêt — et qui le ralentit.</span><span class="en">Windows startup timed — to the desktop, ready, shutdown — and who slows it down.</span></span></li>
+                <li><span><span class="fr">Le bruit filtré&nbsp;: les pilotes qui vont et viennent, les mises à jour de Defender.</span><span class="en">The noise filtered out: drivers that come and go, Defender updates.</span></span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="panneau" id="panneau-jeux" role="tabpanel" aria-labelledby="onglet-jeux" data-onglet="jeux" hidden>
+            <img class="capture" tabindex="0" loading="lazy" width="1500" height="845"
+                 src="/img/v1/jeux-fr.webp" data-src-fr="/img/v1/jeux-fr.webp" data-src-en="/img/v1/jeux-en.webp"
+                 data-alt-fr="L'onglet Jeux : la partie en cours avec ses FPS, puis tous les jeux avec leur tendance et leurs plantages."
+                 data-alt-en="The Games tab: the session in progress with its FPS, then every game with its trend and crashes."
+                 alt="L'onglet Jeux : la partie en cours avec ses FPS, puis tous les jeux avec leur tendance et leurs plantages.">
+            <div class="texte">
+              <div class="tag"><span class="fr">JEUX</span><span class="en">GAMES</span></div>
+              <h3><span class="fr">Tes jeux, au fil du temps</span><span class="en">Your games, over time</span></h3>
+              <p>
+                <span class="fr">Chaque partie est gardée&nbsp;: FPS moyens, 1&nbsp;% bas, durée. Aurora voit quand un jeu tourne moins vite qu'à ses débuts.</span>
+                <span class="en">Every session is kept: average FPS, 1&nbsp;% low, duration. Aurora notices when a game runs slower than it used to.</span>
+              </p>
+              <ul class="puces">
+                <li><span><span class="fr">Un jeu qui gèle ou plante&nbsp;: l'état du PC juste avant — chaleur, mémoire vidéo, pilote graphique.</span><span class="en">A game that freezes or crashes: the state of the PC just before — heat, video memory, graphics driver.</span></span></li>
+                <li><span><span class="fr">Ce qui limite tes FPS, en direct dans l'overlay&nbsp;: la carte graphique, le processeur qui la freine, ou un bridage — et ce qu'il faudrait changer en premier.</span><span class="en">What limits your FPS, live in the overlay: the graphics card, the processor holding it back, or an FPS cap — and what to upgrade first.</span></span></li>
+                <li><span><span class="fr">Un overlay par-dessus tes parties, dans sa propre petite fenêtre, sans rien toucher au jeu.</span><span class="en">An overlay on top of your games, in its own small window, without touching the game.</span></span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="panneau" id="panneau-windows" role="tabpanel" aria-labelledby="onglet-windows" data-onglet="windows" hidden>
+            <img class="capture" tabindex="0" loading="lazy" width="1500" height="625"
+                 src="/img/v1/mises-a-jour-fr.webp" data-src-fr="/img/v1/mises-a-jour-fr.webp" data-src-en="/img/v1/mises-a-jour-en.webp"
+                 data-alt-fr="Le panneau « Mises à jour de Windows » de l'onglet Windows, en démonstration : trois mises à jour attendent, la sécurité d'octobre pour Windows et pour .NET Framework (conseillées) et un pilote AMD plus vieux que celui installé (à laisser) ; puis la version de Windows et ce qui s'est installé."
+                 data-alt-en="The “Windows updates” panel of the Windows tab, in demo mode: three updates are waiting, the October security updates for Windows and .NET Framework (recommended) and an AMD driver older than the installed one (leave it); then the Windows version and what got installed."
+                 alt="Le panneau « Mises à jour de Windows » de l'onglet Windows, en démonstration : trois mises à jour attendent, la sécurité d'octobre pour Windows et pour .NET Framework (conseillées) et un pilote AMD plus vieux que celui installé (à laisser) ; puis la version de Windows et ce qui s'est installé.">
+            <div class="texte">
+              <div class="tag"><span class="fr">MISES À JOUR DE WINDOWS</span><span class="en">WINDOWS UPDATES</span></div>
+              <h3><span class="fr">Savoir quoi installer, et quand</span><span class="en">Know what to install, and when</span></h3>
+              <p>
+                <span class="fr">Aurora lit ce que Windows Update sait déjà, sans Internet, et te le dit en clair. Elle n'installe rien&nbsp;: «&nbsp;Ouvrir Windows Update&nbsp;» t'amène au bon endroit.</span>
+                <span class="en">Aurora reads what Windows Update already knows, offline, and tells you plainly. It installs nothing: “Open Windows Update” takes you to the right place.</span>
+              </p>
+              <ul class="puces">
+                <li><span><span class="fr">Chaque mise à jour en mots simples, avec l'avis d'Aurora&nbsp;: conseillée, facultative, à ton rythme, à laisser.</span><span class="en">Each update in plain words, with Aurora's advice: recommended, optional, at your own pace, leave it.</span></span></li>
+                <li><span><span class="fr">La page de Microsoft qui l'explique, dans la langue de ton Windows, et les problèmes connus de ta version.</span><span class="en">Microsoft's page explaining it, in your Windows language, and the known issues of your version.</span></span></li>
+                <li><span><span class="fr">L'onglet Santé t'avertit seulement si c'est sérieux&nbsp;: une mise à jour de sécurité qui échoue à répétition, un redémarrage qui traîne.</span><span class="en">The Health tab only warns you when it matters: a security update that keeps failing, a restart that drags on.</span></span></li>
+                <li><span><span class="fr">Windows lu en entier, et réglé seulement si tu le coches&nbsp;: chaque réglage se remet d'un clic, et l'entretien se fait avec les outils de Microsoft.</span><span class="en">Windows read in full, and tuned only if you check it: each setting goes back in one click, and maintenance uses Microsoft's own tools.</span></span></li>
+              </ul>
+              <p class="temoin">
+                <span class="fr">«&nbsp;Je voulais savoir s'il y a une mise à jour de Windows, et surtout si elle est conseillée.&nbsp;»</span>
+                <span class="en">“I wanted to know whether there's a Windows update, and above all whether it's recommended.”</span>
+                <cite>— Denis</cite>
+              </p>
+            </div>
+          </div>
+          <div class="panneau" id="panneau-radiographie" role="tabpanel" aria-labelledby="onglet-radiographie" data-onglet="radiographie" hidden>
+            <video id="film-radio" autoplay muted loop playsinline preload="metadata" width="896" height="730"
+                   src="/img/v1/radio-fr.mp4" poster="/img/v1/radio-fr-debut.webp"
+                   data-src-fr="/img/v1/radio-fr.mp4" data-src-en="/img/v1/radio-en.mp4"
+                   data-poster-fr="/img/v1/radio-fr-debut.webp" data-poster-en="/img/v1/radio-en-debut.webp"
+                   aria-label="La radiographie animée"
+                   data-alt-fr="La radiographie animée : les ventilateurs tournent, l'air traverse la tour et se réchauffe sur les pièces chaudes."
+                   data-alt-en="The animated X-ray: fans spin, air crosses the rig and warms up over the hot parts."></video>
+            <div class="texte">
+              <div class="tag"><span class="fr">RADIOGRAPHIE</span><span class="en">X-RAY</span></div>
+              <h3><span class="fr">Ta tour, vue par la vitre</span><span class="en">Your rig, seen through the window</span></h3>
+              <p>
+                <span class="fr">Dis une fois à Aurora combien de ventilateurs il y a à chaque endroit de ton boîtier. Elle dessine ta tour, et calcule la pression dedans&nbsp;: positive, l'air passe par les filtres et la poussière reste dehors. Un portable, lui, est dessiné ouvert, vu du dessus, avec sa batterie.</span>
+                <span class="en">Tell Aurora once how many fans sit at each spot in your case. It draws your rig, and works out the pressure inside: positive means air comes in through the filters and dust stays out. A laptop is drawn open, seen from above, with its battery.</span>
+              </p>
+              <ul class="puces">
+                <li><span><span class="fr">Ton ordi dessiné d'après le vrai, tour ou portable&nbsp;: les pièces s'allument selon leur chaleur, l'air circule, les ventilateurs tournent à leur vraie vitesse.</span><span class="en">Your PC drawn from the real one, tower or laptop: parts light up with their heat, the air flows, the fans spin at their real speed.</span></span></li>
+                <li><span><span class="fr"><b>Ventilateurs commandés.</b> Silencieux, Équilibré, Performance, ou Automatique&nbsp;: Performance en jeu, Silencieux pendant la musique. À 100&nbsp;% au-dessus de 85&nbsp;°C, rendus à ta carte mère dès qu'Aurora se ferme.</span><span class="en"><b>Fans under control.</b> Quiet, Balanced, Performance, or Automatic: Performance while gaming, Quiet during music. 100&nbsp;% above 85&nbsp;°C, handed back to your motherboard the moment Aurora closes.</span></span></li>
+                <li><span><span class="fr"><b>Test de refroidissement.</b> Trois minutes, une note sur 100. Répété au fil des mois, il devient un détecteur de poussière.</span><span class="en"><b>Cooling test.</b> Three minutes, a score out of 100. Repeated over the months, it becomes a dust detector.</span></span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="panneau" id="panneau-mespc" role="tabpanel" aria-labelledby="onglet-mespc" data-onglet="mespc" hidden>
+            <img class="capture" tabindex="0" loading="lazy" width="1500" height="845" src="/img/v1/mespc-fr.webp" data-src-fr="/img/v1/mespc-fr.webp" data-src-en="/img/v1/mespc-en.webp" alt="L'onglet Mes PC." data-alt-fr="L'onglet Mes PC." data-alt-en="The My PCs tab.">
+            <div class="texte">
+              <div class="tag"><span class="fr">MES PC</span><span class="en">MY PCS</span></div>
+              <h3><span class="fr">Les PC de la maison</span><span class="en">The PCs at home</span></h3>
+              <p><span class="fr">Les autres PC de la maison en tuiles, un fichier ou un dossier envoyé de l'un à l'autre, et la même vue sur ton téléphone grâce à un code QR.</span><span class="en">The other PCs at home as tiles, a file or a folder sent from one to another, and the same view on your phone through a QR code.</span></p>
+              <ul class="puces">
+                <li><span><span class="fr"><b>Mes PC et ton téléphone.</b> Les Aurora de la maison se trouvent toutes seules et s'envoient des fichiers. Un code QR ouvre la même vue sur ton téléphone, sans rien installer.</span><span class="en"><b>My PCs and your phone.</b> The Auroras at home find each other and send each other files. A QR code opens the same view on your phone, with nothing to install.</span></span></li>
+                <li><span><span class="fr"><b>Mises à jour vérifiées.</b> Les PC de la maison se passent la nouvelle version, et chacun vérifie sa signature avant de l'installer.</span><span class="en"><b>Verified updates.</b> The PCs at home hand each other the new version, and each one checks its signature before installing it.</span></span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="panneau" id="panneau-reglages" role="tabpanel" aria-labelledby="onglet-reglages" data-onglet="reglages" hidden>
+            <img class="capture" tabindex="0" loading="lazy" width="1500" height="845" src="/img/v1/reglages-fr.webp" data-src-fr="/img/v1/reglages-fr.webp" data-src-en="/img/v1/reglages-en.webp" alt="L'onglet Réglages." data-alt-fr="L'onglet Réglages." data-alt-en="The Settings tab.">
+            <div class="texte">
+              <div class="tag"><span class="fr">RÉGLAGES</span><span class="en">SETTINGS</span></div>
+              <h3><span class="fr">À ta façon</span><span class="en">Your way</span></h3>
+              <p><span class="fr">Langue, thème, démarrage avec Windows, partage et seuils d'alerte, degré par degré.</span><span class="en">Language, theme, start with Windows, sharing and alert limits, degree by degree.</span></p>
+              <ul class="puces">
+                <li><span><span class="fr"><b>Le texte plus gros.</b> Pour les personnes qui voient moins bien&nbsp;: tout Aurora plus gros, à 125, 150 ou 200&nbsp;%, les fenêtres à part avec elle.</span><span class="en"><b>Bigger text.</b> For people who don't see as well: all of Aurora bigger, at 125, 150 or 200%, the separate windows with it.</span></span></li>
+                <li><span><span class="fr"><b>Français et anglais.</b> Toute l'application, jusqu'aux unités et aux notifications. La langue suit Windows, ou se choisit.</span><span class="en"><b>French and English.</b> The whole app, right down to units and notifications. The language follows Windows, or you pick it.</span></span></li>
+                <li><span><span class="fr"><b>Plusieurs comptes.</b> Chaque compte choisit s'il démarre avec Windows. Deux sessions ouvertes&nbsp;: une seule Aurora commande les ventilateurs, celle de la personne devant l'écran.</span><span class="en"><b>Several accounts.</b> Each account decides whether it starts with Windows. Two sessions open: only one Aurora controls the fans, the one of the person in front of the screen.</span></span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ——— Et aussi ——— -->
+  <section>
+    <div class="wrap">
+      <div class="entete revele">
+        <div class="tag"><span class="fr">ET AUSSI</span><span class="en">AND ALSO</span></div>
+        <h2><span class="fr">Tout ce qu'un PC a à dire</span><span class="en">Everything a PC has to say</span></h2>
+      </div>
+      <div class="grille">
+        <div class="carte revele">
+          <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="3"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="13.8" r="1"/></svg></span>
+          <h4><span class="fr">Overlay en jeu</span><span class="en">In-game overlay</span></h4>
+          <p><span class="fr">FPS, températures et charge par-dessus tes parties, en trois dispositions, avec un raccourci même en plein jeu.</span><span class="en">FPS, temperatures and load on top of your games, in three layouts, with a shortcut that works mid-game.</span></p>
+        </div>
+        <div class="carte revele d1">
+          <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2.2"/></svg></span>
+          <h4><span class="fr">Applications</span><span class="en">Applications</span></h4>
+          <p><span class="fr">Les vingt plus gourmandes, en direct, et un bouton pour en arrêter une. Ce qui fait tourner Windows n'en a pas.</span><span class="en">The twenty hungriest, live, and a button to stop one. What keeps Windows running has none.</span></p>
+        </div>
+        <div class="carte revele d2">
+          <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M12 7v4M12 11l-6 5M12 11l6 5"/></svg></span>
+          <h4><span class="fr">Appareils du réseau</span><span class="en">Network devices</span></h4>
+          <p><span class="fr">Ce qui est branché chez toi, avec le fabricant deviné — sans envoyer quoi que ce soit sur ton réseau.</span><span class="en">What is plugged in at your place, with the maker guessed — without sending anything over your network.</span></p>
+        </div>
+        <div class="carte revele d3">
+          <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4.5-6"/></svg></span>
+          <h4><span class="fr">Test de vitesse</span><span class="en">Speed test</span></h4>
+          <p><span class="fr">Latence, descente et montée sur quatre connexions à la fois, gardées dans un carnet pour voir si ta connexion faiblit.</span><span class="en">Latency, download and upload over four connections at once, kept in a log to see whether your connection is getting weaker.</span></p>
+        </div>
+        <div class="carte revele">
+          <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+          <h4><span class="fr">Alimentation automatique</span><span class="en">Automatic power</span></h4>
+          <p><span class="fr">Performances en jeu, économie au repos&nbsp;: le mode d'alimentation de Windows change tout seul, et revient à ton habitude en quittant.</span><span class="en">Performance while gaming, savings at rest: the Windows power plan switches by itself, and returns to your usual one when you quit.</span></p>
+        </div>
+        <div class="carte revele d1">
+          <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2.5" width="8" height="5.5" rx="1"/><rect x="6" y="8" width="12" height="13.5" rx="2"/><path d="M10.5 4.8h.01M13.5 4.8h.01"/></svg></span>
+          <h4><span class="fr">Clés USB et cartes SD</span><span class="en">USB drives and SD cards</span></h4>
+          <p><span class="fr">Ta clé apparaît avec sa place libre, ses vitesses et sa liaison USB — Aurora te dit si elle est bridée en USB 2. Un bouton l'éjecte en toute sécurité.</span><span class="en">Your drive shows up with its free space, speeds and USB link — Aurora tells you if it is stuck at USB 2. One button ejects it safely.</span></p>
+        </div>
+        <div class="carte revele d2">
+          <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span>
+          <h4><span class="fr">Multimédia</span><span class="en">Media</span></h4>
+          <p><span class="fr">Ce qui joue, de Spotify à YouTube&nbsp;: lecture, pause, volume et sortie audio. Et la télécommande sur ton téléphone.</span><span class="en">Whatever is playing, from Spotify to YouTube: play, pause, volume and audio output. And a remote on your phone.</span></p>
+        </div>
+        <div class="carte revele d3">
+          <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></span>
+          <h4><span class="fr">Écris-moi</span><span class="en">Write to me</span></h4>
+          <p><span class="fr">Un bogue, une question, une idée&nbsp;: la section Support des Réglages m'envoie ton message, avec la fiche de ton matériel si tu veux.</span><span class="en">A bug, a question, an idea: the Support section in Settings sends me your message, with your hardware summary if you want.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ——— Les accessoires : les thèmes et les skins, le module Stream Deck, Aura ——— -->
+  <section id="accessoires">
+    <div class="wrap">
+      <div class="entete revele">
+        <div class="tag"><span class="fr">À TON GOÛT</span><span class="en">YOUR WAY</span></div>
+        <h2><span class="fr">Thèmes, skins, Stream Deck et Aura</span><span class="en">Themes, skins, Stream Deck and Aura</span></h2>
+        <p><span class="fr">Cinq thèmes gratuits dans les Réglages&nbsp;; le reste, si tu en veux plus.</span><span class="en">Five free themes in Settings; the rest, if you want more.</span></p>
+      </div>
+      <div class="accessoires">
+        <a class="accessoire revele" href="/skins/">
+          <span class="image"><img class="couvre" loading="lazy" width="1200" height="676" src="/img/v1/theme-glace-fr.webp" data-src-fr="/img/v1/theme-glace-fr.webp" data-src-en="/img/v1/theme-glace-en.webp" alt="Le thème Glace." data-alt-fr="Le thème Glace." data-alt-en="The Ice theme."></span>
+          <span class="texte">
+            <span class="prix"><span class="fr">5 THÈMES GRATUITS · 9 SKINS À 3&nbsp;$</span><span class="en">5 FREE THEMES · 9 SKINS AT CA$3</span></span>
+            <span class="titre"><span class="fr">Thèmes et skins</span><span class="en">Themes and skins</span></span>
+            <span class="phrase"><span class="fr">Carbone, Clair, Glace, Forge et Néon, et neuf skins dans l'ambiance d'autant de genres de jeux.</span><span class="en">Carbon, Light, Ice, Forge and Neon, and nine skins in the mood of as many game genres.</span></span>
+            <span class="lien-suite"><span class="fr">Voir les skins →</span><span class="en">See the skins →</span></span>
+          </span>
+        </a>
+        <a class="accessoire revele d1" href="#stream-deck">
+          <span class="image"><span class="touches"><img width="72" height="72" loading="lazy" src="/img/deck/cpu-temperature-fr.svg" data-src-fr="/img/deck/cpu-temperature-fr.svg" data-src-en="/img/deck/cpu-temperature-en.svg"  alt=""><img width="72" height="72" loading="lazy" src="/img/deck/fps-fr.svg" data-src-fr="/img/deck/fps-fr.svg" data-src-en="/img/deck/fps-en.svg"  alt=""><img width="72" height="72" loading="lazy" src="/img/deck/gpu-load-fr.svg" data-src-fr="/img/deck/gpu-load-fr.svg" data-src-en="/img/deck/gpu-load-en.svg"  alt=""></span></span>
+          <span class="texte">
+            <span class="prix"><span class="fr">GRATUIT</span><span class="en">FREE</span></span>
+            <span class="titre"><span class="fr">Le module Stream Deck</span><span class="en">The Stream Deck plugin</span></span>
+            <span class="phrase"><span class="fr">Tes mesures sur tes touches, relues toutes les deux secondes, aux couleurs des alertes d'Aurora&nbsp;; une touche enfoncée ouvre Aurora.</span><span class="en">Your readings on your keys, refreshed every two seconds, in Aurora's alert colours; press a key and Aurora opens.</span></span>
+            <span class="lien-suite"><span class="fr">L'installer →</span><span class="en">Install it →</span></span>
+          </span>
+        </a>
+        <a class="accessoire revele d2" href="/aurora/versions/#v-2-3-0">
+          <span class="image"><img class="couvre" loading="lazy" width="860" height="636" src="/img/v1/aura-gardienne-fr.webp" data-src-fr="/img/v1/aura-gardienne-fr.webp" data-src-en="/img/v1/aura-gardienne-en.webp" alt="Aura, sur le bureau, fait signe." data-alt-fr="Aura, sur le bureau, fait signe." data-alt-en="Aura, on the desktop, waving."></span>
+          <span class="texte">
+            <span class="prix"><span class="fr">INCLUSE</span><span class="en">INCLUDED</span></span>
+            <span class="titre"><span class="fr">Aura, sur ton bureau</span><span class="en">Aura, on your desktop</span></span>
+            <span class="phrase"><span class="fr">Si tu le veux, elle fait signe quand ça chauffe, danse sur ta musique et fait le bilan de tes parties.</span><span class="en">If you want, she waves when things run hot, dances to your music and recaps your games.</span></span>
+            <span class="lien-suite"><span class="fr">En savoir plus →</span><span class="en">Learn more →</span></span>
+          </span>
+        </a>
+      </div>
+      <details class="depliant" id="themes">
+        <summary><span class="fr">Les cinq thèmes gratuits, en images</span><span class="en">The five free themes, in pictures</span></summary>
+        <div class="dedans themes">
+          <div class="pastilles" id="pastilles" role="group" aria-label="Thèmes">
+            <button type="button" aria-pressed="true" data-theme="carbone" data-couleur="#ff2340"><i style="background: linear-gradient(135deg, #0a0a0b 50%, #ff2340 50%)"></i><span class="fr">Carbone</span><span class="en">Carbon</span></button>
+            <button type="button" aria-pressed="false" data-theme="neon" data-couleur="#22d3ee"><i style="background: linear-gradient(135deg, #04070d 50%, #22d3ee 50%)"></i><span class="fr">Néon</span><span class="en">Neon</span></button>
+            <button type="button" aria-pressed="false" data-theme="glace" data-couleur="#6fd3ff"><i style="background: linear-gradient(135deg, #050b14 50%, #6fd3ff 50%)"></i><span class="fr">Glace</span><span class="en">Ice</span></button>
+            <button type="button" aria-pressed="false" data-theme="clair" data-couleur="#0f6fd1"><i style="background: linear-gradient(135deg, #ffffff 50%, #0f6fd1 50%)"></i><span class="fr">Clair</span><span class="en">Light</span></button>
+            <button type="button" aria-pressed="false" data-theme="forge" data-couleur="#ff6a1f"><i style="background: linear-gradient(135deg, #16120f 50%, #ff6a1f 50%)"></i>Forge</button>
+          </div>
+          <div class="pile" id="pile-themes">
+            <img class="actif" data-theme="carbone" loading="lazy" width="1500" height="845" src="/img/v1/vue-fr.webp" data-src-fr="/img/v1/vue-fr.webp" data-src-en="/img/v1/vue-en.webp" alt="Le thème Carbone." data-alt-fr="Le thème Carbone." data-alt-en="The Carbon theme.">
+            <img data-theme="neon" loading="lazy" width="1200" height="676" src="/img/v1/theme-neon-fr.webp" data-src-fr="/img/v1/theme-neon-fr.webp" data-src-en="/img/v1/theme-neon-en.webp" alt="Le thème Néon." data-alt-fr="Le thème Néon." data-alt-en="The Neon theme.">
+            <img data-theme="glace" loading="lazy" width="1200" height="676" src="/img/v1/theme-glace-fr.webp" data-src-fr="/img/v1/theme-glace-fr.webp" data-src-en="/img/v1/theme-glace-en.webp" alt="Le thème Glace." data-alt-fr="Le thème Glace." data-alt-en="The Ice theme.">
+            <img data-theme="clair" loading="lazy" width="1200" height="676" src="/img/v1/theme-clair-fr.webp" data-src-fr="/img/v1/theme-clair-fr.webp" data-src-en="/img/v1/theme-clair-en.webp" alt="Le thème Clair." data-alt-fr="Le thème Clair." data-alt-en="The Light theme.">
+            <img data-theme="forge" loading="lazy" width="1200" height="676" src="/img/v1/theme-forge-fr.webp" data-src-fr="/img/v1/theme-forge-fr.webp" data-src-en="/img/v1/theme-forge-en.webp" alt="Le thème Forge." data-alt-fr="Le thème Forge." data-alt-en="The Forge theme.">
+          </div>
+          <p class="theme-texte" id="theme-texte">
+            <span data-theme="carbone"><span class="fr">Carbone, celui d'origine&nbsp;: fibre de carbone et rouge vif.</span><span class="en">Carbon, the original: carbon fibre and vivid red.</span></span>
+            <span data-theme="neon" hidden><span class="fr">Néon&nbsp;: science-fiction bleu et orange.</span><span class="en">Neon: blue-and-orange science fiction.</span></span>
+            <span data-theme="glace" hidden><span class="fr">Glace&nbsp;: nuit polaire et verre givré.</span><span class="en">Ice: polar night and frosted glass.</span></span>
+            <span data-theme="clair" hidden><span class="fr">Clair&nbsp;: le seul sur fond blanc, pour une pièce ensoleillée.</span><span class="en">Light: the only one on white, for a sunlit room.</span></span>
+            <span data-theme="forge" hidden><span class="fr">Forge&nbsp;: acier brossé, rivets et braise sous les panneaux.</span><span class="en">Forge: brushed steel, rivets and embers under the panels.</span></span>
+          </p>
+        </div>
+      </details>
+      <details class="depliant" id="stream-deck">
+        <summary><span class="fr">Le module Stream Deck&nbsp;: ses touches, et comment l'installer</span><span class="en">The Stream Deck plugin: its keys, and how to install it</span></summary>
+        <div class="dedans radio">
+          <div class="deck">
+            <div class="pave">
+              <img width="144" height="144" src="/img/deck/cpu-temperature-fr.svg" data-src-fr="/img/deck/cpu-temperature-fr.svg" data-src-en="/img/deck/cpu-temperature-en.svg"
+                   data-alt-fr="Touche Processeur : 58 degrés" data-alt-en="Processor key: 58 degrees" alt="Touche Processeur : 58 degrés">
+              <img width="144" height="144" src="/img/deck/gpu-temperature-fr.svg" data-src-fr="/img/deck/gpu-temperature-fr.svg" data-src-en="/img/deck/gpu-temperature-en.svg"
+                   data-alt-fr="Touche Carte graphique : 61 degrés" data-alt-en="Graphics card key: 61 degrees" alt="Touche Carte graphique : 61 degrés">
+              <img width="144" height="144" src="/img/deck/hotspot-fr.svg" data-src-fr="/img/deck/hotspot-fr.svg" data-src-en="/img/deck/hotspot-en.svg"
+                   data-alt-fr="Touche Point chaud : 79 degrés" data-alt-en="Hotspot key: 79 degrees" alt="Touche Point chaud : 79 degrés">
+              <img width="144" height="144" src="/img/deck/fps-fr.svg" data-src-fr="/img/deck/fps-fr.svg" data-src-en="/img/deck/fps-en.svg"
+                   data-alt-fr="Touche FPS : 141 images par seconde dans Metro Exodus" data-alt-en="FPS key: 141 frames per second in Metro Exodus" alt="Touche FPS : 141 images par seconde dans Metro Exodus">
+              <img width="144" height="144" src="/img/deck/cpu-load-fr.svg" data-src-fr="/img/deck/cpu-load-fr.svg" data-src-en="/img/deck/cpu-load-en.svg"
+                   data-alt-fr="Touche Charge du processeur : 23 %" data-alt-en="CPU load key: 23%" alt="Touche Charge du processeur : 23 %">
+              <img width="144" height="144" src="/img/deck/gpu-load-fr.svg" data-src-fr="/img/deck/gpu-load-fr.svg" data-src-en="/img/deck/gpu-load-en.svg"
+                   data-alt-fr="Touche Charge de la carte graphique : 88 %" data-alt-en="GPU load key: 88%" alt="Touche Charge de la carte graphique : 88 %">
+              <img width="144" height="144" src="/img/deck/memory-fr.svg" data-src-fr="/img/deck/memory-fr.svg" data-src-en="/img/deck/memory-en.svg"
+                   data-alt-fr="Touche Mémoire : 41 %" data-alt-en="Memory key: 41%" alt="Touche Mémoire : 41 %">
+              <span class="libre" aria-hidden="true"></span>
+            </div>
+            <p class="legende">
+              <span class="fr">Les touches telles que le module les dessine, avec les mesures de la démonstration d'Aurora.</span>
+              <span class="en">The keys exactly as the plugin draws them, with Aurora's demo readings.</span>
+            </p>
+          </div>
+          <div class="texte">
+            <div class="tag"><span class="fr">STREAM DECK</span><span class="en">STREAM DECK</span></div>
+            <h3><span class="fr">Tes mesures sous les doigts</span><span class="en">Your readings at your fingertips</span></h3>
+            <p>
+              <span class="fr">Tu as un Stream Deck d'Elgato&nbsp;? Le module Aurora met ses mesures sur tes touches&nbsp;: températures, point chaud, charges, mémoire vive, et les FPS du jeu en cours avec son nom. Relues toutes les deux secondes, aux couleurs des alertes d'Aurora&nbsp;; une touche enfoncée ouvre Aurora.</span>
+              <span class="en">Got an Elgato Stream Deck? The Aurora plugin puts its readings on your keys: temperatures, hotspot, loads, memory, and the FPS of the game you are playing, with its name. Refreshed every two seconds, in Aurora's alert colours; press a key and Aurora opens.</span>
+            </p>
+            <div class="duo">
+              <div class="carte">
+                <h4><span class="fr">Ce qu'il faut</span><span class="en">What you need</span></h4>
+                <p><span class="fr">Aurora 1.0.4&nbsp;ou plus, ouverte, et le logiciel Stream Deck 6.5&nbsp;ou plus&nbsp;: rien à cocher. Le module lit Aurora sur ton PC, sans Internet ni réseau.</span><span class="en">Aurora 1.0.4&nbsp;or later, running, and the Stream Deck software 6.5&nbsp;or later: nothing to check. The plugin reads Aurora on your PC, no Internet or network needed.</span></p>
+              </div>
+              <div class="carte">
+                <h4><span class="fr">Installer</span><span class="en">Install</span></h4>
+                <p><span class="fr">Double-clique sur le fichier&nbsp;: le logiciel Stream Deck l'ajoute, ou met à jour l'ancien. Glisse ensuite les touches voulues depuis la catégorie «&nbsp;Aurora&nbsp;».</span><span class="en">Double-click the file: the Stream Deck software adds it, or updates the old one. Then drag the keys you want from the “Aurora” category.</span></p>
+              </div>
+            </div>
+            <div class="actions">
+              <a class="bouton" href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/download/streamdeck-v1.1.0/Aurora.streamDeckPlugin">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+                <span class="fr">Télécharger le module</span><span class="en">Download the plugin</span>
+              </a>
+              <span class="meta"><span class="fr">Version <b>1.1.0</b> · 99&nbsp;Ko · gratuit, comme Aurora</span><span class="en">Version <b>1.1.0</b> · 99&nbsp;KB · free, like Aurora</span></span>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="entete revele">
+        <div class="tag"><span class="fr">SANS SURPRISE</span><span class="en">NO SURPRISES</span></div>
+        <h2><span class="fr">Ce qu'Aurora ne fait pas</span><span class="en">What Aurora does not do</span></h2>
+      </div>
+      <div class="trois">
+        <div class="carte revele">
+          <h4><span class="fr">Vie privée</span><span class="en">Privacy</span></h4>
+          <p><span class="fr">Pas de compte, pas de publicité, aucune mesure envoyée, personne suivi. Elle demande trois choses à Internet, et seulement trois&nbsp;: une fois par jour, le numéro de la dernière version&nbsp;; le test de vitesse, quand tu cliques dessus&nbsp;; et ton message, quand tu écris au support depuis les Réglages — avec la fiche de ton matériel seulement si tu coches la case (modèles, versions, capteurs&nbsp;; jamais ton nom, ton adresse, tes jeux ni tes logiciels). La première se coupe dans les Réglages&nbsp;; les deux autres ne partent jamais toutes seules.</span><span class="en">No account, no ads, no readings sent, nobody tracked. It asks the Internet three things, and only three: once a day, the latest version number; the speed test, when you click it; and your message, when you write to support from Settings — with your hardware summary only if you tick the box (models, versions, sensors; never your name, address, games or software). The first can be turned off in Settings; the other two never go out on their own.</span></p>
+        </div>
+        <div class="carte revele d1">
+          <h4><span class="fr">Signée, écrite en Rust</span><span class="en">Signed, written in Rust</span></h4>
+          <p><span class="fr">Aurora et son installeur sont signés électroniquement au nom de <strong>Denis Desbiens</strong>&nbsp;: Windows sait d'où vient le fichier, et t'avertirait si quelqu'un le modifiait en chemin. Et Aurora est écrite en Rust, un langage moderne conçu pour la sécurité&nbsp;: il empêche les erreurs de mémoire, la cause de la plupart des failles. Ça compte pour un logiciel qui tourne en administrateur.</span><span class="en">Aurora and its installer are digitally signed in the name of <strong>Denis Desbiens</strong>: Windows knows where the file comes from, and would warn you if anyone altered it along the way. And Aurora is written in Rust, a modern language built for safety: it prevents memory errors, the cause of most security holes. That matters for a program that runs as administrator.</span></p>
+        </div>
+        <div class="carte revele d2">
+          <h4><span class="fr">Ce qu'il faut</span><span class="en">What you need</span></h4>
+          <p><span class="fr">Windows 10&nbsp;(1809&nbsp;ou plus récent) ou 11, en 64&nbsp;bits. Les droits administrateur, demandés au démarrage&nbsp;: c'est la seule façon de lire les capteurs de température. L'installeur ajoute au besoin .NET 10&nbsp;et le pilote PawnIO.</span><span class="en">Windows 10&nbsp;(1809&nbsp;or newer) or 11, 64-bit. Administrator rights, asked for at startup: that is the only way to read temperature sensors. The installer adds .NET 10&nbsp;and the PawnIO driver if needed.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ——— Installer ——— -->
+  <section id="installer">
+    <div class="wrap installer">
+      <div class="entete revele">
+        <div class="tag"><span class="fr">INSTALLATION</span><span class="en">INSTALLATION</span></div>
+        <h2><span class="fr">Trois minutes, et c'est fait</span><span class="en">Three minutes, and you're done</span></h2>
+      </div>
+      <ol class="etapes">
+        <li class="revele"><p><span class="fr"><b>Télécharge l'installeur</b> (42,6&nbsp;Mo). Edge peut s'en méfier les premiers jours d'une version&nbsp;: «&nbsp;Conserver&nbsp;».</span><span class="en"><b>Download the installer</b> (42.6&nbsp;MB). Edge may be wary of it in a version's first days: “Keep”.</span></p></li>
+        <li class="revele d1"><p><span class="fr"><b>Ouvre-le.</b> Windows affiche «&nbsp;Éditeur vérifié&nbsp;: Denis Desbiens&nbsp;»&nbsp;: c'est bien le mien.</span><span class="en"><b>Open it.</b> Windows shows “Verified publisher: Denis Desbiens”: that's me.</span></p></li>
+        <li class="revele d2"><p><span class="fr"><b>Laisse-le travailler.</b> Il ajoute au besoin .NET&nbsp;10 et PawnIO, la barre parfois figée quelques minutes. Aurora s'ouvre ensuite, et te préviendra elle-même quand une nouvelle version sortira.</span><span class="en"><b>Let it work.</b> It adds .NET&nbsp;10 and PawnIO if needed, the bar sometimes frozen for a few minutes. Then Aurora opens, and will tell you itself when a new version comes out.</span></p></li>
+      </ol>
+      <div class="actions revele">
+        <a class="bouton" href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/download/v2.5.0/Aurora-Setup-2.5.0.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+          <span class="fr">Télécharger Aurora 2.5.0</span><span class="en">Download Aurora 2.5.0</span>
+        </a>
+        <a class="bouton discret" href="/aurora/versions/"><span class="fr">Toutes les versions</span><span class="en">All versions</span></a>
+      </div>
+      <div class="depliants">
+        <details class="depliant avert">
+          <summary><span class="fr">Windows ou Edge t'avertit&nbsp;? Les vraies fenêtres, pas à pas</span><span class="en">Windows or Edge warns you? The real windows, step by step</span></summary>
+          <div class="dedans">
+            <p>
+              <span class="fr">Une nouvelle version n'a pas encore de réputation auprès de Microsoft&nbsp;: les premiers jours, Edge peut s'en méfier, même signée. Voici quoi faire, avec les vraies fenêtres.</span>
+<span class="en">A new version has no reputation with Microsoft yet: for the first few days, Edge may be wary of it, even though it's signed. Here's what to do, with the real windows.</span>
+            </p>
+            <ol class="etapes guide">
+              <li>
+                <h4><span class="fr">Télécharge le fichier</span><span class="en">Download the file</span></h4>
+                <p><span class="fr">Si Edge dit qu'il «&nbsp;n'est pas fréquemment téléchargé&nbsp;», c'est seulement qu'il est encore récent.</span><span class="en">If Edge says it “isn't commonly downloaded”, that just means it's still new.</span></p>
+                <img loading="lazy" width="362" height="204" src="/img/v1/installation-1.webp"
+                     data-alt-fr="Le panneau des téléchargements d'Edge : « Aurora-Setup-1.0.9 (1).exe n'est pas fréquemment téléchargé. Assurez-vous que vous faites confiance à Aurora-Setup-1.0.9 (1).exe avant de l'ouvrir. »"
+                     data-alt-en="Edge's downloads panel, in French: the file isn't commonly downloaded; make sure you trust it before opening it."
+                     alt="Le panneau des téléchargements d'Edge : « Aurora-Setup-1.0.9 (1).exe n'est pas fréquemment téléchargé. Assurez-vous que vous faites confiance à Aurora-Setup-1.0.9 (1).exe avant de l'ouvrir. »">
+              </li>
+              <li>
+                <h4><span class="fr">Garde-le</span><span class="en">Keep it</span></h4>
+                <p><span class="fr">Passe la souris sur le fichier, clique les trois points «&nbsp;…&nbsp;», puis «&nbsp;Conserver&nbsp;».</span><span class="en">Hover over the file, click the three dots “…”, then “Keep”.</span></p>
+                <img loading="lazy" width="258" height="214" src="/img/v1/installation-2.webp"
+                     data-alt-fr="Le menu « … » du téléchargement : Supprimer, Conserver, Signaler ce fichier comme fiable, En savoir plus, Copier le lien de téléchargement."
+                     data-alt-en="The download's “…” menu, in French: Delete, Keep, Report this file as safe, Learn more, Copy download link."
+                     alt="Le menu « … » du téléchargement : Supprimer, Conserver, Signaler ce fichier comme fiable, En savoir plus, Copier le lien de téléchargement.">
+              </li>
+              <li>
+                <h4><span class="fr">Vérifie l'éditeur</span><span class="en">Check the publisher</span></h4>
+                <p><span class="fr">Edge te demande de confirmer. L'éditeur doit être <b>Denis Desbiens</b>&nbsp;: clique la flèche à côté de «&nbsp;Supprimer&nbsp;», puis «&nbsp;Conserver quand même&nbsp;».</span><span class="en">Edge asks you to confirm. The publisher should be <b>Denis Desbiens</b>: click the arrow next to “Delete”, then “Keep anyway”.</span></p>
+                <img loading="lazy" width="367" height="552" src="/img/v1/installation-3.webp"
+                     data-alt-fr="Edge demande de vérifier qu'on fait confiance à Aurora-Setup-1.0.9 (1).exe avant de l'ouvrir : l'éditeur est Denis Desbiens ; sous la flèche de « Supprimer », « Conserver quand même »."
+                     data-alt-en="Edge asks you to make sure you trust the file before opening it, in French: the publisher is Denis Desbiens; under the “Delete” arrow, “Keep anyway”."
+                     alt="Edge demande de vérifier qu'on fait confiance à Aurora-Setup-1.0.9 (1).exe avant de l'ouvrir : l'éditeur est Denis Desbiens ; sous la flèche de « Supprimer », « Conserver quand même ».">
+              </li>
+              <li>
+                <h4><span class="fr">Ouvre-le</span><span class="en">Open it</span></h4>
+                <p><span class="fr">Windows demande les droits administrateur. La fenêtre affiche «&nbsp;Éditeur vérifié&nbsp;: Denis Desbiens&nbsp;»&nbsp;: clique «&nbsp;Oui&nbsp;».</span><span class="en">Windows asks for administrator rights. The window shows “Verified publisher: Denis Desbiens”: click “Yes”.</span></p>
+              </li>
+              <li>
+                <h4><span class="fr">Laisse-le travailler</span><span class="en">Let it work</span></h4>
+                <p><span class="fr">L'installation ajoute .NET 10&nbsp;et PawnIO s'ils manquent&nbsp;: ça peut prendre quelques minutes, barre figée. C'est normal. Aurora s'ouvre quand tu cliques «&nbsp;Terminer&nbsp;».</span><span class="en">The installation adds .NET 10&nbsp;and PawnIO if they are missing: that can take a few minutes, bar frozen. This is normal. Aurora opens when you click “Finish”.</span></p>
+              </li>
+            </ol>
+            <p class="guide-note"><span class="fr">Un autre navigateur peut afficher un avertissement semblable&nbsp;: choisis de garder le fichier.</span><span class="en">Screenshots of Edge in French. Another browser may show a similar warning: choose to keep the file.</span></p>
+            <div class="avertissement">
+              <h4><span class="fr">Si Windows t'avertit en l'ouvrant</span><span class="en">If Windows warns you when you open it</span></h4>
+              <p><span class="fr">«&nbsp;Windows a protégé votre ordinateur&nbsp;»&nbsp;: c'est la même réputation qui se bâtit. Clique «&nbsp;Informations complémentaires&nbsp;»&nbsp;: si l'éditeur est Denis Desbiens, «&nbsp;Exécuter quand même&nbsp;» installe Aurora.</span><span class="en">“Windows protected your PC”: it's the same reputation still building up. Click “More info”: if the publisher is Denis Desbiens, “Run anyway” installs Aurora.</span></p>
+            </div>
+          </div>
+        </details>
+        <details class="depliant">
+          <summary><span class="fr">Par winget, en une ligne</span><span class="en">With winget, in one line</span></summary>
+          <div class="dedans">
+            <div class="empreinte">
+              <p><span class="fr">Aussi dans <b>winget</b>, le catalogue officiel de Windows&nbsp;: dans le Terminal, tape</span><span class="en">Also in <b>winget</b>, Windows' official catalog: in the Terminal, type</span></p>
+              <div class="ligne">
+                <code id="commande-winget">winget install Neurogis44.Aurora</code>
+                <button class="copier" type="button" id="copier-winget"><span class="fr">Copier</span><span class="en">Copy</span></button>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="depliant">
+          <summary><span class="fr">Vérifier l'empreinte du fichier</span><span class="en">Check the file's fingerprint</span></summary>
+          <div class="dedans">
+            <div class="empreinte">
+              <p><span class="fr">Pour vérifier le fichier toi-même&nbsp;: clic droit → Propriétés → «&nbsp;Signatures numériques&nbsp;». Ou compare son empreinte, dans PowerShell&nbsp;: <code>Get-FileHash .\Aurora-Setup-2.5.0.exe -Algorithm SHA256</code></span><span class="en">To check the file yourself: right-click → Properties → “Digital Signatures”. Or compare its fingerprint, in PowerShell: <code>Get-FileHash .\Aurora-Setup-2.5.0.exe -Algorithm SHA256</code></span></p>
+              <div class="ligne">
+                <code id="empreinte">809DE7242315C078C90E86A339E2419ED4F878B188BEE882C473C1226CFDDF28</code>
+                <button class="copier" type="button" id="copier"><span class="fr">Copier</span><span class="en">Copy</span></button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ——— Les questions courtes ; toutes les autres sont dans l'aide ——— -->
+  <section id="questions">
+    <div class="wrap">
+      <div class="entete revele">
+        <div class="tag"><span class="fr">QUESTIONS</span><span class="en">QUESTIONS</span></div>
+        <h2><span class="fr">Les réponses courtes</span><span class="en">The short answers</span></h2>
+      </div>
+      <div class="questions">
+        <div class="revele">
+          <h4><span class="fr">C'est vraiment gratuit&nbsp;?</span><span class="en">Is it really free?</span></h4>
+          <p><span class="fr">Oui, et ça le restera. Seuls les skins sont payants, et ils ne changent que l'allure.</span><span class="en">Yes, and it will stay that way. Only the skins cost money, and they only change the look.</span></p>
+        </div>
+        <div class="revele d1">
+          <h4><span class="fr">Pourquoi les droits administrateur&nbsp;?</span><span class="en">Why administrator rights?</span></h4>
+          <p><span class="fr">C'est la seule façon de lire les capteurs de température.</span><span class="en">It's the only way to read the temperature sensors.</span></p>
+        </div>
+        <div class="revele d2">
+          <h4><span class="fr">Mon antivirus se méfie. Est-ce un virus&nbsp;?</span><span class="en">My antivirus is wary. Is it a virus?</span></h4>
+          <p><span class="fr">Non&nbsp;: elle est signée à mon nom, et <a href="/faq/#antivirus">son rapport VirusTotal</a> est public.</span><span class="en">No: it is signed in my name, and <a href="/faq/#antivirus">its VirusTotal report</a> is public.</span></p>
+        </div>
+        <div class="revele d3">
+          <h4><span class="fr">Elle ralentit mes jeux&nbsp;?</span><span class="en">Does it slow my games down?</span></h4>
+          <p><span class="fr">Non&nbsp;: pendant une partie, elle se met au repos.</span><span class="en">No: during a game, it goes to rest.</span></p>
+        </div>
+      </div>
+      <p class="apres-questions revele"><a class="lien-suite" href="/faq/"><span class="fr">Toutes les questions →</span><span class="en">All the questions →</span></a></p>
+    </div>
+  </section>
+</main>
+
+<div class="site-note">
+  <div class="site-cadre">
+    <p><span class="fr">Aurora est un projet personnel, gratuit, offert tel quel et sans garantie (voir sa <a href="/licence/">licence</a>). Il a été mis au point sur quelques PC seulement&nbsp;: sur du matériel très différent, il peut afficher moins de choses.</span><span class="en">Aurora is a personal project, free, offered as is, with no warranty (see its <a href="/licence/">licence</a>). It was put together on a handful of PCs only: on very different hardware, it may show fewer things.</span></p>
+    <p><span class="fr">Une question&nbsp;? La réponse est peut-être dans les <a href="/faq/">questions fréquentes</a>. Un bogue, une carte mère qu'Aurora lit mal, une idée&nbsp;? Écris-moi depuis Aurora (Réglages → Support) ou à <a href="mailto:contact@auroraapp.ca">contact@auroraapp.ca</a>. Dis ce que tu vois et sur quel matériel&nbsp;; s'il y a eu un plantage, le fichier <code>%APPDATA%\Aurora\crash.log</code> aide beaucoup.</span><span class="en">A question? The answer may be in the <a href="/faq/">FAQ</a>. A bug, a motherboard Aurora reads badly, an idea? Write to me from Aurora (Settings → Support) or at <a href="mailto:contact@auroraapp.ca">contact@auroraapp.ca</a>. Say what you see and on what hardware; if there was a crash, the file <code>%APPDATA%\Aurora\crash.log</code> helps a lot.</span></p>
+    <p><span class="fr">On la trouve aussi sur AlternativeTo, le répertoire des logiciels et de leurs équivalents.</span><span class="en">You can also find it on AlternativeTo, the directory of apps and their alternatives.</span></p>
+    <a class="alternativeto" href="https://alternativeto.net/software/aurora-hardware-monitor/about/?utm_source=badge&amp;utm_medium=referral" rel="noopener"><img src="/img/alternativeto.svg" alt="Aurora Hardware Monitor | AlternativeTo" width="244" height="83" loading="lazy"></a>
+    <p><span class="fr">Bibliothèques libres employées&nbsp;: LibreHardwareMonitor, HidSharp, PresentMon, et les polices Orbitron, Rajdhani, Teko, Chakra Petch et Exo 2. Leurs licences accompagnent l'installation.</span><span class="en">Open-source libraries used: LibreHardwareMonitor, HidSharp, PresentMon, and the Orbitron, Rajdhani, Teko, Chakra Petch and Exo 2&nbsp;fonts. Their licences ship with the installation.</span></p>
+  </div>
+</div>
+<!-- gabarit : bas de page (fabriqué par _outils/langues.py, ne pas modifier ici) -->
+<footer class="site-pied">
+  <div class="site-cadre site-colonnes">
+    <div class="site-qui">
+      <a class="site-marque" href="/"><img src="/favicon.svg" alt="" width="32" height="32"><span>AURORA</span></a>
+      <p><span class="fr">Des logiciels gratuits pour Windows, en mots simples. Faits par Denis, au Québec, sans compte ni publicité.</span><span class="en">Free software for Windows, in plain words. Made by Denis, in Québec, with no account and no ads.</span></p>
+      <a class="site-kofi" href="https://ko-fi.com/auroraapp" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9z"/></svg><span class="fr">Offrir un café</span><span class="en">Buy a coffee</span></a>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">Les applications</span><span class="en">The apps</span></p>
+      <ul>
+        <li><a href="/aurora/">Aurora</a></li>
+        <li><a href="/backup/">Aurora Backup</a></li>
+        <li><a href="/files/">Aurora Files</a></li>
+        <li><a href="/skins/"><span class="fr">Les skins</span><span class="en">The skins</span></a></li>
+        <li><a href="/aurora/#stream-deck"><span class="fr">Le module Stream Deck</span><span class="en">The Stream Deck plugin</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">Aide</span><span class="en">Help</span></p>
+      <ul>
+        <li><a href="/faq/"><span class="fr">Questions fréquentes</span><span class="en">FAQ</span></a></li>
+        <li><a href="/aurora/versions/"><span class="fr">Notes de version</span><span class="en">Release notes</span></a></li>
+        <li><a href="mailto:contact@auroraapp.ca"><span class="fr">Écrire à Denis</span><span class="en">Write to Denis</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">À propos</span><span class="en">About</span></p>
+      <ul>
+        <li><a href="/presse/"><span class="fr">Trousse de presse</span><span class="en">Press kit</span></a></li>
+        <li>Licences&nbsp;:<br><a href="/licence/">Aurora</a> · <a href="/backup/licence/">Backup</a> · <a href="/files/licence/">Files</a></li>
+        <li><a href="/conditions/"><span class="fr">Conditions de vente</span><span class="en">Terms of sale</span></a></li>
+        <li><a href="/confidentialite/"><span class="fr">Confidentialité</span><span class="en">Privacy</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">Suivre</span><span class="en">Follow</span></p>
+      <ul>
+        <li><a href="https://discord.gg/fwftAMTeFK" rel="noopener">Discord</a></li>
+        <li><a href="https://www.youtube.com/@Auroraapp-info" rel="noopener">YouTube</a></li>
+        <li><a href="https://www.facebook.com/AuroraMoniteur" rel="noopener">Facebook</a></li>
+        <li><a href="https://alternativeto.net/software/aurora-hardware-monitor/about/" rel="noopener">AlternativeTo</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-cadre site-bas">
+    <span><span class="fr">Des projets personnels, gratuits, offerts tels quels et sans garantie (voir leurs licences).</span><span class="en">Personal projects, free, offered as is, with no warranty (see their licences).</span></span>
+    <span><span class="fr">Ce site compte ses visiteurs avec Cloudflare, sans cookie et sans rien qui identifie personne&nbsp;; les applications, elles, n'en savent rien.</span><span class="en">This site counts its visitors with Cloudflare, with no cookies and nothing that identifies anyone; the apps themselves know nothing about it.</span></span>
+  </div>
+</footer>
+<!-- gabarit : fin du bas de page -->
+
+<div class="loupe" id="loupe" role="dialog" aria-modal="true" aria-label="Image agrandie / Enlarged image">
+  <button class="fermer" type="button" id="loupe-fermer" aria-label="Fermer / Close">&times;</button>
+  <img id="loupe-image" alt="">
+  <div class="texte-loupe" id="loupe-texte"></div>
+</div>
+
+<script>
+(function () {
+  var racine = document.documentElement;
+  var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var langue = 'fr';
+
+  /* ——— Langue : textes, et images et vidéos de la bonne langue ——— */
+  var boutons = { fr: document.getElementById('btn-fr'), en: document.getElementById('btn-en') };
+  var titres = { fr: "Aurora — Moniteur de PC gratuit pour Windows, en mots simples", en: "Aurora — Free PC Monitor for Windows, in Plain Words" };
+
+  function medias() {
+    document.querySelectorAll('[data-src-' + langue + ']').forEach(function (el) {
+      var src = el.getAttribute('data-src-' + langue);
+      var poster = el.getAttribute('data-poster-' + langue);
+      if (poster && el.getAttribute('poster') !== poster) { el.setAttribute('poster', poster); }
+      if (el.getAttribute('src') !== src) {
+        el.setAttribute('src', src);
+        if (el.tagName === 'VIDEO') { el.load(); if (el.dataset.visible === 'oui' && !calme) { el.play().catch(function () {}); } }
+      }
+    });
+    document.querySelectorAll('[data-alt-' + langue + ']').forEach(function (el) {
+      var texte = el.getAttribute('data-alt-' + langue);
+      if (el.tagName === 'VIDEO') { el.setAttribute('aria-label', texte); } else if (el.getAttribute('alt') !== null) { el.setAttribute('alt', texte); }
+    });
+  }
+
+  function appliquer(choix) {
+    langue = choix;
+    racine.setAttribute('data-lang', choix);
+    racine.lang = choix;
+    document.title = titres[choix];
+    boutons.fr.setAttribute('aria-pressed', String(choix === 'fr'));
+    boutons.en.setAttribute('aria-pressed', String(choix === 'en'));
+    medias();
+  }
+  // Chaque langue a sa propre adresse : le français à la racine, l'anglais sous /en/ (son lien « alternate »). La page
+  // reste dans sa langue, jamais d'après celle du navigateur : les robots des moteurs de recherche lisent en anglais, et
+  // prenaient les pages françaises pour des pages anglaises. Un lien « ?lang=en » (courriels, Readme anglais) ou un choix
+  // déjà fait (FR, EN) mènent à l'autre adresse.
+  var ici = racine.getAttribute('data-langue-page') === 'en' ? 'en' : 'fr';
+  var lienAutre = document.querySelector('link[rel="alternate"][hreflang="' + (ici === 'en' ? 'fr' : 'en') + '"]');
+  var autre = lienAutre ? new URL(lienAutre.getAttribute('href'), location.href).pathname : null;
+  function retenir(choix) {
+    try { localStorage.setItem('aurora-langue', choix); } catch (e) { /* navigation privée */ }
+  }
+  function aller(choix) {
+    retenir(choix);
+    if (choix !== ici && autre) { location.href = autre + location.hash; }
+  }
+  var demandee = new URLSearchParams(location.search).get('lang');
+  var retenue = null;
+  try { retenue = localStorage.getItem('aurora-langue'); } catch (e) { /* idem */ }
+  var voulue = demandee === 'fr' || demandee === 'en' ? demandee : retenue;
+  if (voulue && voulue !== ici && autre) { location.replace(autre + location.hash); }
+  appliquer(ici);
+  boutons.fr.addEventListener('click', function () { aller('fr'); });
+  boutons.en.addEventListener('click', function () { aller('en'); });
+  // Un navigateur dans l'autre langue, sans choix fait : une pastille propose l'autre version.
+  var langueNavigateur = (navigator.language || 'fr').toLowerCase();
+  var autreLangue = ici === 'fr' ? langueNavigateur.indexOf('fr') !== 0 : langueNavigateur.indexOf('fr') === 0;
+  if (!voulue && autre && autreLangue) {
+    var pastille = document.createElement('a');
+    pastille.href = autre + location.hash;
+    pastille.lang = ici === 'fr' ? 'en' : 'fr';
+    pastille.textContent = ici === 'fr' ? 'English version →' : 'Version française →';
+    pastille.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:1000;padding:10px 18px;border-radius:999px;' +
+      'background:var(--accent,#ff2340);color:#fff;font:600 15px/1.2 Rajdhani,system-ui,sans-serif;text-decoration:none;' +
+      'box-shadow:0 8px 24px rgba(0,0,0,.4)';
+    pastille.addEventListener('click', function () { retenir(ici === 'fr' ? 'en' : 'fr'); });
+    document.body.appendChild(pastille);
+  }
+
+  /* ——— Apparition au défilement, compteurs, vidéos jouées seulement quand elles se voient ——— */
+  var compteurs = [];
+  function compter(el) {
+    if (el.dataset.fait) { return; }
+    el.dataset.fait = '1';
+    var cible = Number(el.dataset.cible), depart = Number(el.dataset.depart || 0);
+    if (calme || cible === depart) { el.textContent = String(cible); return; }
+    var debut = null, duree = 1500;
+    function image(t) {
+      if (debut === null) { debut = t; }
+      var p = Math.min(1, (t - debut) / duree), doux = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(depart + (cible - depart) * doux));
+      if (p < 1) { requestAnimationFrame(image); }
+    }
+    requestAnimationFrame(image);
+  }
+  if ('IntersectionObserver' in window) {
+    var voir = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (entree) {
+        if (!entree.isIntersecting) { return; }
+        entree.target.classList.add('vu');
+        entree.target.querySelectorAll('.compteur').forEach(compter);
+        voir.unobserve(entree.target);
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.revele').forEach(function (el) {
+      // Ce qui se voit déjà dans le haut de la page se montre tout de suite : avec la barre de l'application sous celle
+      // du site (la refonte du 12/12/2026), l'écran du haut ne dépassait plus assez, sous un écran de 900 px de haut,
+      // pour apparaître seul.
+      if (el.closest('.hero') && el.getBoundingClientRect().top < window.innerHeight) {
+        el.classList.add('vu');
+        el.querySelectorAll('.compteur').forEach(compter);
+        return;
+      }
+      voir.observe(el);
+    });
+
+    var films = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (entree) {
+        var film = entree.target;
+        film.dataset.visible = entree.isIntersecting ? 'oui' : 'non';
+        if (entree.isIntersecting && !calme) { film.play().catch(function () {}); } else { film.pause(); }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('video').forEach(function (film) {
+      if (calme) { film.removeAttribute('autoplay'); film.pause(); }
+      films.observe(film);
+    });
+  } else {
+    document.querySelectorAll('.revele').forEach(function (el) { el.classList.add('vu'); });
+    document.querySelectorAll('.compteur').forEach(compter);
+  }
+
+  /* ——— L'écran du haut : se redresse en montant, s'incline un peu sous la souris ——— */
+  var ecran = document.getElementById('ecran'), cadre = document.getElementById('cadre');
+  if (!calme && ecran && cadre) {
+    function montee() {
+      var r = ecran.getBoundingClientRect(), vh = window.innerHeight;
+      var p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.85)));
+      cadre.style.setProperty('--montee', ((1 - p) * 16).toFixed(2) + 'deg');
+      cadre.style.setProperty('--hauteur', r.height + 'px');
+    }
+    window.addEventListener('scroll', montee, { passive: true });
+    window.addEventListener('resize', montee);
+    montee();
+    ecran.addEventListener('mousemove', function (e) {
+      var r = cadre.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      cadre.style.setProperty('--ty', (x * 5).toFixed(2) + 'deg');
+      cadre.style.setProperty('--tx', (-y * 4).toFixed(2) + 'deg');
+    });
+    ecran.addEventListener('mouseleave', function () {
+      cadre.style.setProperty('--ty', '0deg');
+      cadre.style.setProperty('--tx', '0deg');
+    });
+  }
+
+  /* ——— Lueur des cartes qui suit la souris ——— */
+  document.querySelectorAll('.carte').forEach(function (carte) {
+    carte.addEventListener('mousemove', function (e) {
+      var r = carte.getBoundingClientRect();
+      carte.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      carte.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  /* ——— Ce qu'elle fait : les huit onglets, comme dans Aurora (un clic, ou les flèches du clavier) ——— */
+  var onglets = Array.prototype.slice.call(document.querySelectorAll('#onglets [role="tab"]'));
+  var panneaux = document.querySelectorAll('.tour [role="tabpanel"]');
+  var courant = 0;
+  function montrer(index, focus) {
+    courant = (index + onglets.length) % onglets.length;
+    var nom = onglets[courant].dataset.onglet;
+    onglets.forEach(function (o, i) {
+      o.setAttribute('aria-selected', String(i === courant));
+      o.tabIndex = i === courant ? 0 : -1;
+    });
+    panneaux.forEach(function (p) { p.hidden = p.dataset.onglet !== nom; });
+    if (focus) { onglets[courant].focus(); }
+  }
+  onglets.forEach(function (o, i) {
+    o.addEventListener('click', function () { montrer(i, false); });
+    o.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        montrer(courant + (e.key === 'ArrowRight' ? 1 : -1), true);
+      }
+    });
+  });
+
+  /* ——— Thèmes : la pastille change l'image et la couleur de la lueur ——— */
+  var pastilles = Array.prototype.slice.call(document.querySelectorAll('#pastilles button'));
+  var pileThemes = document.getElementById('pile-themes');
+  pastilles.forEach(function (p) {
+    p.addEventListener('click', function () {
+      var nom = p.dataset.theme;
+      pastilles.forEach(function (autre) { autre.setAttribute('aria-pressed', String(autre === p)); });
+      pileThemes.querySelectorAll('img').forEach(function (img) { img.classList.toggle('actif', img.dataset.theme === nom); });
+      document.querySelectorAll('#theme-texte [data-theme]').forEach(function (t) { t.hidden = t.dataset.theme !== nom; });
+      document.getElementById('themes').style.setProperty('--theme', p.dataset.couleur);
+    });
+  });
+
+  /* ——— Copier l'empreinte, et la commande de winget ——— */
+  [['copier', 'empreinte'], ['copier-winget', 'commande-winget']].forEach(function (paire) {
+    var copier = document.getElementById(paire[0]);
+    copier.addEventListener('click', function () {
+      var texte = document.getElementById(paire[1]).textContent.trim();
+      var fini = function () {
+        copier.classList.add('fait');
+        copier.innerHTML = '<span class="fr">Copiée ✓</span><span class="en">Copied ✓</span>';
+        setTimeout(function () { copier.classList.remove('fait'); copier.innerHTML = '<span class="fr">Copier</span><span class="en">Copy</span>'; }, 2200);
+      };
+      if (navigator.clipboard) { navigator.clipboard.writeText(texte).then(fini, function () {}); }
+    });
+  });
+
+  /* ——— Télécharger : le lien mène droit à l'installeur (sur GitHub, signé), le téléchargement part tout de suite
+     et la page reste ici. Depuis le haut de la page, on descend ensuite aux instructions d'installation. ——— */
+  document.getElementById('telecharger-haut').addEventListener('click', function () {
+    setTimeout(function () {
+      document.getElementById('installer').scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'start' });
+    }, 400);
+  });
+
+  /* ——— Loupe : un clic sur une capture l'agrandit ——— */
+  var loupe = document.getElementById('loupe'), image = document.getElementById('loupe-image');
+  var legende = document.getElementById('loupe-texte'), revenir = null;
+  function ouvrir(source) {
+    image.src = source.currentSrc || source.src;
+    image.alt = source.alt || '';
+    legende.textContent = source.alt || '';
+    loupe.setAttribute('open', '');
+    document.body.style.overflow = 'hidden';
+    revenir = source;
+    document.getElementById('loupe-fermer').focus();
+  }
+  function fermer() {
+    loupe.removeAttribute('open');
+    document.body.style.overflow = '';
+    if (revenir) { revenir.focus(); revenir = null; }
+  }
+  document.querySelectorAll('.capture, .pile img').forEach(function (img) {
+    img.addEventListener('click', function () { ouvrir(img); });
+    img.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrir(img); }
+    });
+  });
+  loupe.addEventListener('click', fermer);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && loupe.hasAttribute('open')) { fermer(); } });
+
+  /* ——— Les adresses : un lien vers ce qui est replié (le module Stream Deck, les thèmes) le déplie, et celles de
+     l'ancienne page d'accueil (auroraapp.ca/#…) mènent au bon endroit, ou à la page Versions. ——— */
+  function deplier(cible) {
+    for (var d = cible.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) { d.open = true; }
+  }
+  var ANCIENNES = { essentiel: 'sante', visite: 'vue', radiographie: 'radiographie' };
+  function suivreAdresse(e) {
+    var comment = { behavior: e ? 'smooth' : 'instant' };
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (!id) { return; }
+    if (/^depuis-|^semaines$|^versions-precedentes$/.test(id)) {
+      location.replace(new URL('versions/' + location.hash, location.href).href);
+      return;
+    }
+    if (ANCIENNES[id]) {
+      onglets.forEach(function (o, i) { if (o.dataset.onglet === ANCIENNES[id]) { montrer(i, false); } });
+      history.replaceState(null, '', '#ce-qu-elle-fait');
+      document.getElementById('ce-qu-elle-fait').scrollIntoView(comment);
+      return;
+    }
+    var cible = document.getElementById(id);
+    if (cible) { deplier(cible); cible.scrollIntoView(comment); }
+  }
+  document.addEventListener('click', function (e) {
+    var lien = e.target.closest && e.target.closest('a[href^="#"]');
+    var cible = lien && document.getElementById(decodeURIComponent(lien.getAttribute('href').slice(1)));
+    if (cible) { deplier(cible); }
+  });
+  window.addEventListener('hashchange', suivreAdresse);
+  suivreAdresse();
+})();
+</script>
+
+<!-- Compteur de visites de Cloudflare : pas de cookie, pas de profil, rien qui identifie personne.
+     Il n'est pas injecté automatiquement (les enregistrements DNS sont en « DNS only », obligatoire
+     pour le certificat de GitHub Pages), d'où ce script posé à la main. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "2b2e9afa214040b4842912487d06564f"}'></script>
+</body>
+</html>

@@ -9,7 +9,10 @@ Les textes sont écrits dans les deux langues (<span class="fr"> et <span class=
 commencent par « / » : langues.py les mène aux pages anglaises (« /faq/ » devient « /en/faq/ »).
 """
 import html
+import pathlib
 import re
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
 
 DEBUT_BARRE = "<!-- gabarit : barre du haut (fabriquée par _outils/langues.py, ne pas modifier ici) -->"
 FIN_BARRE = "<!-- gabarit : fin de la barre du haut -->"
@@ -20,13 +23,13 @@ CODE = '<script src="/js/site.js" defer></script>'
 
 # Les pages de la famille.
 ADRESSES = {
-    "aurora": "/",
+    "aurora": "/aurora/",
     "backup": "/backup/",
     "files": "/files/",
     "skins": "/skins/",
     "aide": "/faq/",
 }
-NOTES_DE_VERSION = "/#versions-precedentes"
+NOTES_DE_VERSION = "/aurora/versions/"
 KOFI = "https://ko-fi.com/auroraapp"
 SUIVRE = [
     ("Discord", "https://discord.gg/fwftAMTeFK"),
@@ -62,7 +65,16 @@ APPLICATIONS = {
 }
 
 # Chaque page : l'endroit de la famille où elle est (souligné dans la barre), et, pour la page d'une application, les
-# sections de sa barre (l'endroit de la page, le français, l'anglais).
+# sections de sa barre (l'endroit de la page, le français, l'anglais). Une page à part d'une application (ses versions)
+# reprend sa barre : « page » mène ses sections à la page de l'application, « courant » souligne la sienne, et
+# « version_depuis » dit où lire le numéro de la version.
+SECTIONS_D_AURORA = [
+    ("#ce-qu-elle-fait", "Ce qu'elle fait", "What it does"),
+    ("#accessoires", "Accessoires", "Add-ons"),
+    ("#installer", "Installer", "Install"),
+    ("#questions", "Questions", "Questions"),
+    ("/aurora/versions/", "Versions", "Versions"),
+]
 PAGES = {
     "index.html": {
         "ici": "aurora",
@@ -76,6 +88,19 @@ PAGES = {
             ("#installer", "Installer", "Install"),
             ("#versions-precedentes", "Versions", "Versions"),
         ],
+    },
+    "aurora/index.html": {
+        "ici": "aurora",
+        "application": "aurora",
+        "sections": SECTIONS_D_AURORA,
+    },
+    "aurora/versions/index.html": {
+        "ici": "aurora",
+        "application": "aurora",
+        "sections": SECTIONS_D_AURORA,
+        "page": "/aurora/",
+        "courant": "/aurora/versions/",
+        "version_depuis": "aurora/index.html",
     },
     "backup/index.html": {
         "ici": "backup",
@@ -185,18 +210,29 @@ def barre(reglage: dict, page_fr: str, source: str, fin: str) -> str:
     ]
     if application:
         app = APPLICATIONS[application]
-        version = version_de(page_fr, source)
-        sections = [f'<a href="{ancre}">{deux(fr, en)}</a>' for ancre, fr, en in reglage["sections"]]
+        depuis = reglage.get("version_depuis")
+        if depuis:
+            version = version_de((RACINE / depuis).read_bytes().decode("utf-8"), depuis)
+        else:
+            version = version_de(page_fr, source)
+        page = reglage.get("page", "")
+
+        def section(ancre: str, fr: str, en: str) -> str:
+            adresse = page + ancre if ancre.startswith("#") else ancre
+            courant = ' class="site-ici" aria-current="page"' if ancre == reglage.get("courant") else ""
+            return f'<a href="{adresse}"{courant}>{deux(fr, en)}</a>'
+
+        sections = [section(*s) for s in reglage["sections"]]
         lignes += [
             '<div class="app-barre">',
             '  <div class="site-cadre">',
-            f'    <a class="app-nom" href="#haut"><img src="{app["logo"]}" alt="" width="26" height="26">{app["nom"]} '
-            f"<small>{html.escape(version)}</small></a>",
+            f'    <a class="app-nom" href="{page or "#haut"}"><img src="{app["logo"]}" alt="" width="26" height="26">'
+            f'{app["nom"]} <small>{html.escape(version)}</small></a>',
             f'    <nav aria-label="Sur cette page">',
             *[f"      {lien}" for lien in sections],
             "    </nav>",
             '    <div class="site-vide"></div>',
-            f'    <a class="app-telecharger" href="#installer" aria-label="Télécharger">{FLECHE}<span class="site-libelle">'
+            f'    <a class="app-telecharger" href="{page}#installer" aria-label="Télécharger">{FLECHE}<span class="site-libelle">'
             f'{deux("Télécharger", "Download")}</span></a>',
             "  </div>",
             "</div>",

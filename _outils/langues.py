@@ -71,6 +71,43 @@ PAGES = [
         ),
     },
     {
+        "source": "aurora/index.html",
+        "chemin": "/aurora/",
+        "titre": ("Aurora — Moniteur de PC gratuit pour Windows, en mots simples",
+                  "Aurora — Free PC Monitor for Windows, in Plain Words"),
+        "description": (
+            "Aurora surveille ton PC et te dit en mots simples s'il va bien : températures, ventilateurs, disques, FPS, "
+            "mises à jour de Windows. Gratuite, sans compte.",
+            "Aurora watches your PC and tells you in plain words whether it's doing well: temperatures, fans, drives, FPS, "
+            "Windows updates. Free, no account.",
+        ),
+        "partage": ("Aurora — ton PC, en clair", "Aurora — your PC, in plain sight"),
+        "partage_description": (
+            "Ton PC suivi en direct et jour après jour, expliqué en mots simples : sa santé, ce qui a changé, tes jeux, les "
+            "mises à jour de Windows. Gratuite, sans compte, sans publicité.",
+            "Your PC followed live and day after day, explained in plain words: its health, what changed, your games, "
+            "Windows updates. Free, no account, no ads.",
+        ),
+    },
+    {
+        "source": "aurora/versions/index.html",
+        "chemin": "/aurora/versions/",
+        "titre": ("Les versions d'Aurora — notes de version du moniteur de PC",
+                  "Aurora versions — release notes of the PC monitor"),
+        "description": (
+            "Chaque version d'Aurora, moniteur de PC gratuit pour Windows : ce qu'elle a apporté et quand, de la toute "
+            "première à aujourd'hui.",
+            "Every version of Aurora, the free PC monitor for Windows: what it brought and when, from the very first one "
+            "to today.",
+        ),
+        "partage": ("Aurora — les versions", "Aurora — the versions"),
+        "partage_description": (
+            "Chaque version d'Aurora, ce qu'elle a apporté et quand. Ton Aurora te prévient elle-même quand une nouvelle "
+            "version sort.",
+            "Every version of Aurora, what it brought and when. Your Aurora tells you itself when a new version comes out.",
+        ),
+    },
+    {
         "source": "faq/index.html",
         "chemin": "/faq/",
         "titre": ("Questions fréquentes — Aurora, moniteur de PC gratuit", "FAQ — Aurora, the free PC monitor for Windows"),
@@ -314,7 +351,7 @@ def adresse(chemin: str, langue: str) -> str:
 
 
 def fiche_du_logiciel(page_fr: str, page: dict, langue: str) -> list[dict]:
-    """La fiche du logiciel et du site pour la page d'accueil, lue dans la page : sa version, son installeur, sa taille."""
+    """La fiche d'Aurora pour sa page (/aurora/), lue dans la page : sa version, son installeur, sa taille."""
     version = re.search(r"Version <b>([0-9.]+)</b>", page_fr)
     installeur = re.search(r'href="(https://github\.com/Neurogis44/aurora-mises-a-jour/releases/[^"]*\.exe)"', page_fr)
     taille = re.search(r"([0-9]+),([0-9]+)&nbsp;Mo", page_fr)
@@ -341,6 +378,13 @@ def fiche_du_logiciel(page_fr: str, page: dict, langue: str) -> list[dict]:
             "image": f"{SITE}/img/v1/partage.jpg",
             "screenshot": f"{SITE}/img/v1/vue-{langue}.webp",
         },
+    ]
+
+
+def fiche_du_site(langue: str) -> list[dict]:
+    """La fiche du site lui-même, pour sa page d'accueil."""
+    i = 0 if langue == "fr" else 1
+    return [
         {
             "@context": "https://schema.org",
             "@type": "WebSite",
@@ -448,6 +492,9 @@ def bloc_de_referencement(page: dict, page_fr: str, langue: str, fin: str) -> st
     ]
     fiches = []
     if chemin == "/":
+        # Jusqu'au lot C de la refonte, l'accueil est encore la page d'Aurora : il garde sa fiche.
+        fiches = fiche_du_logiciel(page_fr, page, langue) + fiche_du_site(langue)
+    elif chemin == "/aurora/":
         fiches = fiche_du_logiciel(page_fr, page, langue)
     elif chemin == "/faq/":
         fiches = fiche_de_la_faq(page_fr, langue)

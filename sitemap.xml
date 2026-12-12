@@ -15,6 +15,34 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/"/>
   </url>
   <url>
+    <loc>https://auroraapp.ca/aurora/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auroraapp.ca/aurora/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/aurora/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/aurora/"/>
+  </url>
+  <url>
+    <loc>https://auroraapp.ca/en/aurora/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auroraapp.ca/aurora/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/aurora/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/aurora/"/>
+  </url>
+  <url>
+    <loc>https://auroraapp.ca/aurora/versions/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auroraapp.ca/aurora/versions/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/aurora/versions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/aurora/versions/"/>
+  </url>
+  <url>
+    <loc>https://auroraapp.ca/en/aurora/versions/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auroraapp.ca/aurora/versions/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/aurora/versions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/aurora/versions/"/>
+  </url>
+  <url>
     <loc>https://auroraapp.ca/faq/</loc>
     <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://auroraapp.ca/faq/"/>
