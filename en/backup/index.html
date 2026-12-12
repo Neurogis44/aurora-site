@@ -148,9 +148,12 @@
   .copier.fait { color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
 
   /* Les questions (comme la page des skins). */
-  .questions { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
+  .questions { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
   .questions div { background: linear-gradient(180deg, var(--panel-2), var(--panel)); box-shadow: inset 0 0 0 1px var(--edge); padding: 18px 20px; }
   .questions h3 { font-size: 19px; margin-bottom: 6px; }
+  .apres-questions { margin-top: 22px; text-align: center; }
+  .lien-suite { display: inline-flex; align-items: center; gap: 6px; font: 600 16px/1.2 "Chakra Petch", sans-serif; color: var(--accent-hi); text-decoration: none; letter-spacing: .3px; }
+  .lien-suite:hover { text-decoration: underline; }
 
 </style>
 </head>
@@ -399,11 +402,8 @@
           <p><span class="en">No. They're from the same family, but each installs on its own.</span></p></div>
         <div><h3><span class="en">Which drive should I use?</span></h3>
           <p><span class="en">A big enough USB or external drive. Your PC's drive is never offered: a copy on it would be lost with it.</span></p></div>
-        <div><h3><span class="en">What if my drive fills up?</span></h3>
-          <p><span class="en">It asks you first. Only the oldest older versions, never your up-to-date copy or anything less than 3&nbsp;months old.</span></p></div>
-        <div><h3><span class="en">What if I uninstall it?</span></h3>
-          <p><span class="en">Your backups stay on your drive, plain files you can open anywhere.</span></p></div>
       </div>
+      <p class="apres-questions"><a class="lien-suite" href="/en/faq/#questions-backup"><span class="en">All the questions →</span></a></p>
     </div>
   </section>
 </main>

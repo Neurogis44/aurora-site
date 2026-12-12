@@ -110,17 +110,18 @@ PAGES = [
     {
         "source": "faq/index.html",
         "chemin": "/faq/",
-        "titre": ("Questions fréquentes — Aurora, moniteur de PC gratuit", "FAQ — Aurora, the free PC monitor for Windows"),
+        "titre": ("Questions fréquentes — Aurora, Aurora Backup et Aurora Files", "FAQ — Aurora, Aurora Backup and Aurora Files"),
         "description": (
-            "Les réponses sur Aurora, moniteur de PC gratuit : installation, antivirus, capteurs, jeux, vie privée, mises "
-            "à jour, skins, limites connues.",
-            "Answers about Aurora, the free PC monitor: installation, antivirus, sensors, games, privacy, updates, skins, "
-            "known limits.",
+            "Les réponses sur Aurora, Aurora Backup et Aurora Files : installation, antivirus, capteurs, jeux, "
+            "sauvegardes, vie privée, mises à jour, skins.",
+            "Answers about Aurora, Aurora Backup and Aurora Files: installation, antivirus, sensors, games, backups, "
+            "privacy, updates, skins.",
         ),
-        "partage": ("Aurora — questions fréquentes", "Aurora — FAQ"),
+        "partage": ("Aurora — l'aide", "Aurora — help"),
         "partage_description": (
-            "Installation, antivirus, capteurs, jeux, vie privée, mises à jour : les réponses courtes, en mots simples.",
-            "Installation, antivirus, sensors, games, privacy, updates: short answers, in plain words.",
+            "Installation, antivirus, capteurs, jeux, sauvegardes, vie privée : les réponses courtes, en mots simples, "
+            "pour les trois applications.",
+            "Installation, antivirus, sensors, games, backups, privacy: short answers, in plain words, for all three apps.",
         ),
     },
     {

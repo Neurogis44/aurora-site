@@ -148,9 +148,12 @@
   .copier.fait { color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
 
   /* Les questions (comme la page des skins). */
-  .questions { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
+  .questions { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
   .questions div { background: linear-gradient(180deg, var(--panel-2), var(--panel)); box-shadow: inset 0 0 0 1px var(--edge); padding: 18px 20px; }
   .questions h3 { font-size: 19px; margin-bottom: 6px; }
+  .apres-questions { margin-top: 22px; text-align: center; }
+  .lien-suite { display: inline-flex; align-items: center; gap: 6px; font: 600 16px/1.2 "Chakra Petch", sans-serif; color: var(--accent-hi); text-decoration: none; letter-spacing: .3px; }
+  .lien-suite:hover { text-decoration: underline; }
 
 </style>
 </head>
@@ -423,11 +426,8 @@
           <p><span class="en">No. They're from the same family, but each installs on its own.</span></p></div>
         <div><h3><span class="en">Does the list of my files slow my PC down?</span></h3>
           <p><span class="en">No. It's made once, gently, then kept up to date. During a full-screen game, it waits.</span></p></div>
-        <div><h3><span class="en">Do my files go online?</span></h3>
-          <p><span class="en">No. Aurora Files shows and organizes them, at home. Nothing is sent.</span></p></div>
-        <div><h3><span class="en">What if I uninstall it?</span></h3>
-          <p><span class="en">Your files don't move. If it was opening your folders, Windows File Explorer takes its place back.</span></p></div>
       </div>
+      <p class="apres-questions"><a class="lien-suite" href="/en/faq/#questions-files"><span class="en">All the questions →</span></a></p>
     </div>
   </section>
 </main>

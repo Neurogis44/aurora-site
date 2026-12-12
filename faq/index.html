@@ -4,12 +4,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Questions fréquentes — Aurora, moniteur de PC gratuit</title>
-<meta name="description" content="Les réponses sur Aurora, moniteur de PC gratuit : installation, antivirus, capteurs, jeux, vie privée, mises à jour, skins, limites connues.">
+<title>Questions fréquentes — Aurora, Aurora Backup et Aurora Files</title>
+<meta name="description" content="Les réponses sur Aurora, Aurora Backup et Aurora Files : installation, antivirus, capteurs, jeux, sauvegardes, vie privée, mises à jour, skins.">
 <meta name="theme-color" content="#09090b">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Aurora — questions fréquentes">
-<meta property="og:description" content="Installation, antivirus, capteurs, jeux, vie privée, mises à jour : les réponses courtes, en mots simples.">
+<meta property="og:title" content="Aurora — l'aide">
+<meta property="og:description" content="Installation, antivirus, capteurs, jeux, sauvegardes, vie privée : les réponses courtes, en mots simples, pour les trois applications.">
 <meta property="og:image" content="https://auroraapp.ca/img/v1/partage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <!-- référencement : début (fabriqué par _outils/langues.py, ne pas modifier ici) -->
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="Aurora">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:locale:alternate" content="en_US">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"fr","mainEntity":[{"@type":"Question","name":"Edge ou Windows m'avertit. Est-ce normal ?","acceptedAnswer":{"@type":"Answer","text":"Oui, ça peut arriver. Aurora et son installeur sont signés à mon nom, mais Microsoft regarde aussi la réputation d'un fichier : combien de gens l'ont installé sans ennui. Une nouvelle version peut donc afficher un avertissement les premiers jours. Au téléchargement, Edge peut dire que le fichier « n'est pas fréquemment téléchargé » : clique les trois points « … », puis « Conserver ». Edge te montre alors l'éditeur, qui doit être Denis Desbiens : sous la flèche de « Supprimer », choisis « Conserver quand même ». En l'ouvrant, si Windows affiche « Windows a protégé votre ordinateur », clique « Informations complémentaires » : l'éditeur affiché doit être Denis Desbiens. Si c'est le cas, « Exécuter quand même » installe Aurora. La marche à suivre, avec les vraies fenêtres : Installation."}},{"@type":"Question","name":"Mon antivirus se méfie d'Aurora. Est-ce un virus ?","acceptedAnswer":{"@type":"Answer","text":"Non. Aurora et son installeur sont signés à mon nom, et chaque nouvelle version passe par VirusTotal, qui la fait analyser par environ 70 antivirus : la 2.5.0 n'a été signalée que par un seul des 68, DeepInstinct, un moteur qui juge par intelligence artificielle et se méfie des fichiers tout neufs : une fausse alerte (voir le rapport). Si ton antivirus la bloque quand même, c'est une fausse alerte : écris-moi avec son nom et son message, je la signalerai à son éditeur."}},{"@type":"Question","name":"Pourquoi Aurora demande-t-elle les droits administrateur ?","acceptedAnswer":{"@type":"Answer","text":"Pour lire les capteurs : températures, tensions, vitesse des ventilateurs. Windows les réserve aux programmes qui ont ces droits. Si tu refuses, Aurora s'ouvre quand même, mais sans les disques, les ventilateurs ni les températures du processeur. Windows te les demande à chaque ouverture, sauf si tu coches « Démarrer avec Windows » (Réglages, panneau Démarrage et mises à jour) : Aurora démarre alors toute seule à l'ouverture de ta session, sans rien demander, et attend cachée près de l'horloge."}},{"@type":"Question","name":"C'est quoi, PawnIO ?","acceptedAnswer":{"@type":"Answer","text":"Le petit pilote par lequel LibreHardwareMonitor, la bibliothèque libre qui lit les capteurs pour Aurora, accède au processeur et à la carte mère : températures, fréquences, consommation, ventilateurs, tensions. Sans lui, les températures du processeur restent à « — » et les ventilateurs de la carte mère n'apparaissent pas. L'installeur l'ajoute s'il manque : il le prend chez son auteur et vérifie son empreinte avant de l'installer."}},{"@type":"Question","name":"Comment vérifier que le fichier vient bien de toi ?","acceptedAnswer":{"@type":"Answer","text":"Clic droit sur l'installeur, Propriétés, onglet « Signatures numériques » : le signataire est Denis Desbiens. Tu peux aussi comparer son empreinte avec celle donnée sous le bouton de téléchargement."}},{"@type":"Question","name":"De quoi Aurora a-t-elle besoin ?","acceptedAnswer":{"@type":"Answer","text":"Windows 10 (1809 ou plus récent) ou Windows 11, en 64 bits ; les PC à processeur ARM ne sont pas pris en charge. L'installeur ajoute au besoin .NET 10 et le pilote PawnIO : ça peut prendre quelques minutes, la barre figée. C'est normal."}},{"@type":"Question","name":"Je ferme Aurora, mais elle tourne encore ?","acceptedAnswer":{"@type":"Answer","text":"Oui : la croix la cache près de l'horloge, pour qu'elle continue de veiller (alertes de température, overlay, mesures). Clique la petite flèche « ^ » de la barre des tâches si tu ne vois pas son icône. Pour la quitter pour de bon : clic droit sur l'icône, « Quitter ». Elle remet alors ton mode d'alimentation habituel et rend les ventilateurs à ta carte mère."}},{"@type":"Question","name":"Une valeur manque, ou un panneau est vide. Est-ce un bogue ?","acceptedAnswer":{"@type":"Answer","text":"Pas forcément. Aurora n'affiche que ce que ton matériel annonce, et ne devine jamais : une valeur qu'elle ne peut pas lire s'affiche « — », ou sa ligne n'apparaît pas. Certaines cartes mères ne disent rien de la pile du BIOS ou du 12 V, beaucoup de portables cachent la vitesse de leurs ventilateurs, et seuls les ventilateurs qui ont tourné au moins une fois sont montrés. Si la température du processeur manque, l'onglet Santé te dit pourquoi (par exemple, les droits administrateur refusés). Et si une valeur manque alors qu'un autre logiciel la voit, écris-moi depuis Aurora en cochant « Joindre la fiche de mon matériel » : c'est ce qui me permet de corriger."}},{"@type":"Question","name":"Mes ventilateurs ont des noms vagues. Je peux les renommer ?","acceptedAnswer":{"@type":"Answer","text":"Oui, sur un PC de bureau : onglet Radiographie, panneau « Ton ordi », « Modifier », puis la liste « Tes ventilateurs ». Tu les reconnais à leur vitesse ; donne à chacun un nom (18 caractères au plus), comme « Boîtier avant ». Ce nom remplace l'ancien partout dans Aurora."}},{"@type":"Question","name":"L'onglet Santé me signale quelque chose. Dois-je m'inquiéter ?","acceptedAnswer":{"@type":"Answer","text":"Il te dit en mots simples ce qu'il a vu, si c'est à regarder ou plus sérieux, et quoi faire. Il surveille entre autres : les températures, et la chaleur qui monte au fil des mois (poussière, pâte thermique) ; un ventilateur ou une pompe arrêtés ; les disques : leur usure, leur santé, trop pleins ou trop chauds ; la pile du BIOS qui faiblit, et le 12 V qui fléchit sous la charge (si ta carte mère les mesure) ; ce que Windows note en silence : erreurs matérielles, écrans bleus avec leur code, arrêts brutaux, pilote graphique relancé ; un démarrage de Windows qui s'alourdit, un jeu plus lent qu'avant, ou qui a gelé ; les erreurs de montage : écran branché sur la carte mère plutôt que sur la carte graphique, écran sous sa fréquence, carte graphique privée de voies PCIe."}},{"@type":"Question","name":"À quoi sert l'onglet Changements ?","acceptedAnswer":{"@type":"Answer","text":"C'est la machine à remonter le temps. Toutes les dix minutes, Aurora note ce qui a changé sur ton PC : programmes installés, pilotes, services, programmes au démarrage, tâches planifiées, BIOS, mises à jour de Windows, vitesse de la mémoire, et les notes que tu ajoutes toi-même. Quand un problème commence, tu vois ce qui a changé juste avant. Aurora garde deux ans d'historique, et rien ne quitte ton PC."}},{"@type":"Question","name":"Aurora parle-t-elle français et anglais ?","acceptedAnswer":{"@type":"Answer","text":"Oui, les deux. Au départ, elle suit la langue de Windows (l'anglais si Windows n'est pas en français) ; pour la changer : Réglages, panneau Affichage, « Langue »."}},{"@type":"Question","name":"Les FPS de mon jeu ne s'affichent pas","acceptedAnswer":{"@type":"Answer","text":"Aurora reconnaît toute seule les jeux des bibliothèques Steam, Epic, GOG, Xbox, EA et Ubisoft, et ceux que Windows connaît (Game Bar). Il lui faut les droits administrateur, et la case « Mesurer les FPS des jeux » cochée (onglet Jeux ; elle l'est au départ). Si ton jeu n'est pas reconnu : onglet Jeux, panneau « Détection des jeux », bouton « C'est un jeu ». Une partie de moins de 30 secondes n'est pas gardée."}},{"@type":"Question","name":"Comment afficher l'overlay en jeu ?","acceptedAnswer":{"@type":"Answer","text":"Alt + Maj + A l'affiche ou le cache, même en pleine partie ; Alt + Maj + D passe à la disposition suivante. Le menu de l'icône près de l'horloge l'affiche aussi. Ces raccourcis se changent dans l'onglet Jeux, panneau « Overlay de jeu », « Raccourcis clavier » : Ctrl + Maj + A / D, Ctrl + Maj + F9 / F10, ou aucun. Si un autre programme prend déjà une combinaison, Aurora te le dit."}},{"@type":"Question","name":"L'overlay n'apparaît pas par-dessus mon jeu","acceptedAnswer":{"@type":"Answer","text":"Ton jeu est sans doute en plein écran exclusif : Windows n'y laisse rien passer par-dessus (les FPS, eux, sont quand même mesurés). Choisis « Plein écran fenêtré » ou « Sans bordure » dans les options d'affichage du jeu, ou place l'overlay sur un autre écran."}},{"@type":"Question","name":"Aurora ralentit-elle mes jeux ?","acceptedAnswer":{"@type":"Answer","text":"Pas pendant une partie. Je l'ai mesuré avant de sortir la 1.0.9, avec un jeu d'essai limité par la carte graphique : l'Aurora d'avant, restée visible sur un autre écran, lui prenait 5 à 7 images par seconde ; la 1.0.9, qui se met au repos pendant une partie reconnue, aucune. L'outil qui compte les FPS (PresentMon) ne tourne que pendant une partie. Pour le maximum, cache le tableau de bord pendant que tu joues et garde seulement l'overlay."}},{"@type":"Question","name":"Aurora fonctionne-t-elle avec un Stream Deck ?","acceptedAnswer":{"@type":"Answer","text":"Oui, avec un module gratuit à télécharger à part : sept touches qui montrent en direct les températures du processeur et de la carte graphique, le point chaud, les charges, la mémoire vive et les FPS du jeu en cours. Il faut Aurora 1.0.4 ou plus récente, ouverte, et le logiciel Stream Deck 6.5 ou plus récent. Tout se lit sur ton PC même, sans Internet. Voir le module."}},{"@type":"Question","name":"Aurora envoie-t-elle mes données quelque part ?","acceptedAnswer":{"@type":"Answer","text":"Non. Pas de compte, pas de publicité, aucune mesure envoyée, personne suivi. Aurora demande trois choses à Internet, et seulement trois : une fois par jour, le numéro de la dernière version ; le test de vitesse de ta connexion, quand tu cliques dessus ; ton message, quand tu écris au support depuis les Réglages, avec la fiche de ton matériel seulement si tu coches la case (modèles, versions, capteurs, et si l'anti-triche FACEIT est installé, parce qu'il peut bloquer les températures ; jamais ton nom, ton adresse, tes jeux ni tes autres logiciels). La première se coupe dans les Réglages, panneau Démarrage et mises à jour ; les deux autres ne partent jamais toutes seules. Tout le détail est dans la page Confidentialité."}},{"@type":"Question","name":"« Mes PC » passe-t-il par Internet ?","acceptedAnswer":{"@type":"Answer","text":"Non. Il ne fonctionne que sur le réseau de ta maison, et il est coupé au départ : coche « Partager ce PC sur le réseau de la maison » pour voir tes autres PC, suivre tes mesures sur ton téléphone ou t'envoyer des fichiers d'un PC à l'autre. Rien ne passe par Internet. Ne l'active pas sur un réseau partagé (résidence, café, hôtel)."}},{"@type":"Question","name":"L'onglet Windows va-t-il dérégler mon PC ?","acceptedAnswer":{"@type":"Answer","text":"Non. Il lit tout, et ne change que ce que tu coches, par les moyens officiels de Windows. Avant chaque changement, Aurora note la valeur d'origine : « Remettre » la rend d'un clic, « Tout remettre comme avant » défait tout, et la désinstallation remet tout aussi. Seule exception : la fréquence d'un écran, un choix direct, comme dans les Paramètres de Windows. Il ne touche jamais à la sécurité de Windows : antivirus, pare-feu, contrôle de compte, mises à jour. Un réglage que Windows protège (le cadenas) ouvre plutôt la bonne page des Paramètres."}},{"@type":"Question","name":"Que fait la section Entretien ?","acceptedAnswer":{"@type":"Answer","text":"Elle lance, un à la fois et seulement quand tu cliques, les outils de Microsoft eux-mêmes : Vérifier et réparer Windows : DISM, puis SFC, et te dit le résultat en clair. Ce n'est pas une optimisation : c'est une réparation, à essayer avant de penser à réinitialiser ton PC. Vérifier les disques : chkdsk /scan, sans redémarrer. Les fichiers temporaires de plus de 24 h : à la corbeille, après ta confirmation, donc récupérables tant que tu ne la vides pas ; ceux qu'un programme utilise restent. Vider la corbeille demande une deuxième confirmation : c'est la seule action sans retour."}},{"@type":"Question","name":"Comment mettre Aurora à jour ?","acceptedAnswer":{"@type":"Answer","text":"Aurora regarde une fois par jour s'il y a une nouvelle version. Si oui, un bandeau te l'annonce, et Windows te prévient une fois. « Ouvrir la page » t'amène au téléchargement : lance l'installeur, il ferme Aurora proprement et la remplace. Tes réglages sont gardés, et « Quoi de neuf » te montre les nouveautés. Rien ne se télécharge ni ne s'installe tout seul depuis Internet : c'est toi qui décides."}},{"@type":"Question","name":"Comment désinstaller Aurora ?","acceptedAnswer":{"@type":"Answer","text":"Paramètres de Windows, Applications, Aurora, Désinstaller. La désinstallation ferme Aurora, remet comme avant les réglages de Windows qu'elle avait changés pour toi, et retire son démarrage automatique. Restent sur ton PC, au cas où tu la réinstallerais : tes réglages (%APPDATA%\\Aurora) et sa mémoire (C:\\Program Files\\Aurora\\donnees) ; tu peux supprimer ces deux dossiers si tu ne comptes pas y revenir. Restent aussi .NET 10 et PawnIO, que d'autres programmes peuvent utiliser : ils se désinstallent à part, dans Applications."}},{"@type":"Question","name":"Aurora existe-t-elle pour Mac ou Linux ?","acceptedAnswer":{"@type":"Answer","text":"Pas pour l'instant : Aurora est pour Windows 10 et 11, en 64 bits."}},{"@type":"Question","name":"C'est quoi, un skin ?","acceptedAnswer":{"@type":"Answer","text":"Une nouvelle allure pour tout Aurora, overlay de jeu compris : des couleurs, des polices et des dessins dans l'ambiance d'un genre de jeu. C'est facultatif : les cinq thèmes d'Aurora (Carbone, Néon, Glace, Clair et Forge) restent gratuits. Un skin n'est jamais un programme : Aurora vérifie seulement qu'il est signé, sans aucune connexion. Voir les skins."}},{"@type":"Question","name":"Comment installer un skin acheté ?","acceptedAnswer":{"@type":"Answer","text":"Dans Aurora : Réglages, panneau Affichage, « Installer un skin… », puis choisis le fichier .auroraskin que tu as téléchargé. Aurora change d'allure tout de suite. Pour revenir à un thème gratuit, clique-le : ton skin reste installé et revient d'un clic. Il faut Aurora 1.0.9 ou plus récente."}},{"@type":"Question","name":"Et si un skin ne marche pas, ou ne me plaît pas ?","acceptedAnswer":{"@type":"Answer","text":"Écris-moi dans les 30 jours à contact@auroraapp.ca : je te rembourse au complet, sans discussion (conditions de vente)."}},{"@type":"Question","name":"Qui est derrière Aurora ?","acceptedAnswer":{"@type":"Answer","text":"Moi, Denis, au Québec. Je monte mes propres PC depuis longtemps, et je ne suis pas programmeur : j'ai créé Aurora avec l'aide de l'intelligence artificielle (Claude, d'Anthropic). Mon histoire est dans la trousse de presse."}},{"@type":"Question","name":"Aurora restera-t-elle gratuite ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Pas de publicité, pas de compte, aucune donnée vendue. Ce qui la fait vivre, ce sont les skins, facultatifs, et les cafés offerts sur Ko-fi : ils m'aident à la garder signée et à jour."}},{"@type":"Question","name":"Le code d'Aurora est-il public ?","acceptedAnswer":{"@type":"Answer","text":"Non. Aurora est gratuite, mais son code n'est pas publié. Pour que tu puisses lui faire confiance quand même : chaque version est signée, chaque nouvelle version passe par VirusTotal, et ce qu'elle fait est écrit noir sur blanc dans sa licence. Les bibliothèques libres qu'elle utilise (LibreHardwareMonitor, PresentMon…) gardent leurs propres licences, installées avec elle."}},{"@type":"Question","name":"J'ai trouvé un bogue. Comment te le dire ?","acceptedAnswer":{"@type":"Answer","text":"Le plus simple : dans Aurora, Réglages → Support → Écrire au support. Ton message part avec la version d'Aurora et sa langue, et, si tu coches la case, la fiche de ton matériel : c'est ce qui m'aide le plus. Laisse ton adresse si tu veux une réponse. Tu peux aussi écrire à contact@auroraapp.ca. Dis ce que tu vois et sur quel matériel ; si Aurora a planté, joins le fichier %APPDATA%\\Aurora\\crash.log. Si le problème va et vient, lance l'enregistreur (onglet Santé, ou « Enregistrer les mesures » dans le menu de l'icône près de l'horloge) pendant qu'il se produit, et envoie-moi le fichier qu'il crée dans Documents\\Aurora\\Enregistrements."}},{"@type":"Question","name":"Combien de temps pour une réponse ?","acceptedAnswer":{"@type":"Answer","text":"Je suis seul, sur mon temps libre : je lis tout, et je réponds d'abord aux problèmes. Ça peut prendre quelques jours. Quand un bogue est corrigé, la nouvelle version s'annonce toute seule dans Aurora."}},{"@type":"Question","name":"Où suivre Aurora ?","acceptedAnswer":{"@type":"Answer","text":"Sur sa page Facebook, sa chaîne YouTube et son serveur Discord : nouveautés, captures, vidéos, et un endroit de plus pour poser une question. Sur Discord, je réponds le soir et la fin de semaine."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"fr","mainEntity":[{"@type":"Question","name":"Edge ou Windows m'avertit. Est-ce normal ?","acceptedAnswer":{"@type":"Answer","text":"Oui, ça peut arriver. Aurora et son installeur sont signés à mon nom, mais Microsoft regarde aussi la réputation d'un fichier : combien de gens l'ont installé sans ennui. Une nouvelle version peut donc afficher un avertissement les premiers jours. Au téléchargement, Edge peut dire que le fichier « n'est pas fréquemment téléchargé » : clique les trois points « … », puis « Conserver ». Edge te montre alors l'éditeur, qui doit être Denis Desbiens : sous la flèche de « Supprimer », choisis « Conserver quand même ». En l'ouvrant, si Windows affiche « Windows a protégé votre ordinateur », clique « Informations complémentaires » : l'éditeur affiché doit être Denis Desbiens. Si c'est le cas, « Exécuter quand même » installe Aurora. La marche à suivre, avec les vraies fenêtres : Installation."}},{"@type":"Question","name":"Mon antivirus se méfie d'Aurora. Est-ce un virus ?","acceptedAnswer":{"@type":"Answer","text":"Non. Aurora et son installeur sont signés à mon nom, et chaque nouvelle version passe par VirusTotal, qui la fait analyser par environ 70 antivirus : la 2.5.0 n'a été signalée que par un seul des 68, DeepInstinct, un moteur qui juge par intelligence artificielle et se méfie des fichiers tout neufs : une fausse alerte (voir le rapport). Si ton antivirus la bloque quand même, c'est une fausse alerte : écris-moi avec son nom et son message, je la signalerai à son éditeur."}},{"@type":"Question","name":"Pourquoi Aurora demande-t-elle les droits administrateur ?","acceptedAnswer":{"@type":"Answer","text":"Pour lire les capteurs : températures, tensions, vitesse des ventilateurs. Windows les réserve aux programmes qui ont ces droits. Si tu refuses, Aurora s'ouvre quand même, mais sans les disques, les ventilateurs ni les températures du processeur. Windows te les demande à chaque ouverture, sauf si tu coches « Démarrer avec Windows » (Réglages, panneau Démarrage et mises à jour) : Aurora démarre alors toute seule à l'ouverture de ta session, sans rien demander, et attend cachée près de l'horloge."}},{"@type":"Question","name":"C'est quoi, PawnIO ?","acceptedAnswer":{"@type":"Answer","text":"Le petit pilote par lequel LibreHardwareMonitor, la bibliothèque libre qui lit les capteurs pour Aurora, accède au processeur et à la carte mère : températures, fréquences, consommation, ventilateurs, tensions. Sans lui, les températures du processeur restent à « — » et les ventilateurs de la carte mère n'apparaissent pas. L'installeur l'ajoute s'il manque : il le prend chez son auteur et vérifie son empreinte avant de l'installer."}},{"@type":"Question","name":"Comment vérifier que le fichier vient bien de toi ?","acceptedAnswer":{"@type":"Answer","text":"Clic droit sur l'installeur, Propriétés, onglet « Signatures numériques » : le signataire est Denis Desbiens. Tu peux aussi comparer son empreinte avec celle donnée sous le bouton de téléchargement."}},{"@type":"Question","name":"De quoi Aurora a-t-elle besoin ?","acceptedAnswer":{"@type":"Answer","text":"Windows 10 (1809 ou plus récent) ou Windows 11, en 64 bits ; les PC à processeur ARM ne sont pas pris en charge. L'installeur ajoute au besoin .NET 10 et le pilote PawnIO : ça peut prendre quelques minutes, la barre figée. C'est normal."}},{"@type":"Question","name":"Je ferme Aurora, mais elle tourne encore ?","acceptedAnswer":{"@type":"Answer","text":"Oui : la croix la cache près de l'horloge, pour qu'elle continue de veiller (alertes de température, overlay, mesures). Clique la petite flèche « ^ » de la barre des tâches si tu ne vois pas son icône. Pour la quitter pour de bon : clic droit sur l'icône, « Quitter ». Elle remet alors ton mode d'alimentation habituel et rend les ventilateurs à ta carte mère."}},{"@type":"Question","name":"Une valeur manque, ou un panneau est vide. Est-ce un bogue ?","acceptedAnswer":{"@type":"Answer","text":"Pas forcément. Aurora n'affiche que ce que ton matériel annonce, et ne devine jamais : une valeur qu'elle ne peut pas lire s'affiche « — », ou sa ligne n'apparaît pas. Certaines cartes mères ne disent rien de la pile du BIOS ou du 12 V, beaucoup de portables cachent la vitesse de leurs ventilateurs, et seuls les ventilateurs qui ont tourné au moins une fois sont montrés. Si la température du processeur manque, l'onglet Santé te dit pourquoi (par exemple, les droits administrateur refusés). Et si une valeur manque alors qu'un autre logiciel la voit, écris-moi depuis Aurora en cochant « Joindre la fiche de mon matériel » : c'est ce qui me permet de corriger."}},{"@type":"Question","name":"Mes ventilateurs ont des noms vagues. Je peux les renommer ?","acceptedAnswer":{"@type":"Answer","text":"Oui, sur un PC de bureau : onglet Radiographie, panneau « Ton ordi », « Modifier », puis la liste « Tes ventilateurs ». Tu les reconnais à leur vitesse ; donne à chacun un nom (18 caractères au plus), comme « Boîtier avant ». Ce nom remplace l'ancien partout dans Aurora."}},{"@type":"Question","name":"L'onglet Santé me signale quelque chose. Dois-je m'inquiéter ?","acceptedAnswer":{"@type":"Answer","text":"Il te dit en mots simples ce qu'il a vu, si c'est à regarder ou plus sérieux, et quoi faire. Il surveille entre autres : les températures, et la chaleur qui monte au fil des mois (poussière, pâte thermique) ; un ventilateur ou une pompe arrêtés ; les disques : leur usure, leur santé, trop pleins ou trop chauds ; la pile du BIOS qui faiblit, et le 12 V qui fléchit sous la charge (si ta carte mère les mesure) ; ce que Windows note en silence : erreurs matérielles, écrans bleus avec leur code, arrêts brutaux, pilote graphique relancé ; un démarrage de Windows qui s'alourdit, un jeu plus lent qu'avant, ou qui a gelé ; les erreurs de montage : écran branché sur la carte mère plutôt que sur la carte graphique, écran sous sa fréquence, carte graphique privée de voies PCIe."}},{"@type":"Question","name":"À quoi sert l'onglet Changements ?","acceptedAnswer":{"@type":"Answer","text":"C'est la machine à remonter le temps. Toutes les dix minutes, Aurora note ce qui a changé sur ton PC : programmes installés, pilotes, services, programmes au démarrage, tâches planifiées, BIOS, mises à jour de Windows, vitesse de la mémoire, et les notes que tu ajoutes toi-même. Quand un problème commence, tu vois ce qui a changé juste avant. Aurora garde deux ans d'historique, et rien ne quitte ton PC."}},{"@type":"Question","name":"Aurora parle-t-elle français et anglais ?","acceptedAnswer":{"@type":"Answer","text":"Oui, les deux. Au départ, elle suit la langue de Windows (l'anglais si Windows n'est pas en français) ; pour la changer : Réglages, panneau Affichage, « Langue »."}},{"@type":"Question","name":"Les FPS de mon jeu ne s'affichent pas","acceptedAnswer":{"@type":"Answer","text":"Aurora reconnaît toute seule les jeux des bibliothèques Steam, Epic, GOG, Xbox, EA et Ubisoft, et ceux que Windows connaît (Game Bar). Il lui faut les droits administrateur, et la case « Mesurer les FPS des jeux » cochée (onglet Jeux ; elle l'est au départ). Si ton jeu n'est pas reconnu : onglet Jeux, panneau « Détection des jeux », bouton « C'est un jeu ». Une partie de moins de 30 secondes n'est pas gardée."}},{"@type":"Question","name":"Comment afficher l'overlay en jeu ?","acceptedAnswer":{"@type":"Answer","text":"Alt + Maj + A l'affiche ou le cache, même en pleine partie ; Alt + Maj + D passe à la disposition suivante. Le menu de l'icône près de l'horloge l'affiche aussi. Ces raccourcis se changent dans l'onglet Jeux, panneau « Overlay de jeu », « Raccourcis clavier » : Ctrl + Maj + A / D, Ctrl + Maj + F9 / F10, ou aucun. Si un autre programme prend déjà une combinaison, Aurora te le dit."}},{"@type":"Question","name":"L'overlay n'apparaît pas par-dessus mon jeu","acceptedAnswer":{"@type":"Answer","text":"Ton jeu est sans doute en plein écran exclusif : Windows n'y laisse rien passer par-dessus (les FPS, eux, sont quand même mesurés). Choisis « Plein écran fenêtré » ou « Sans bordure » dans les options d'affichage du jeu, ou place l'overlay sur un autre écran."}},{"@type":"Question","name":"Aurora ralentit-elle mes jeux ?","acceptedAnswer":{"@type":"Answer","text":"Pas pendant une partie. Je l'ai mesuré avant de sortir la 1.0.9, avec un jeu d'essai limité par la carte graphique : l'Aurora d'avant, restée visible sur un autre écran, lui prenait 5 à 7 images par seconde ; la 1.0.9, qui se met au repos pendant une partie reconnue, aucune. L'outil qui compte les FPS (PresentMon) ne tourne que pendant une partie. Pour le maximum, cache le tableau de bord pendant que tu joues et garde seulement l'overlay."}},{"@type":"Question","name":"Aurora fonctionne-t-elle avec un Stream Deck ?","acceptedAnswer":{"@type":"Answer","text":"Oui, avec un module gratuit à télécharger à part : sept touches qui montrent en direct les températures du processeur et de la carte graphique, le point chaud, les charges, la mémoire vive et les FPS du jeu en cours. Il faut Aurora 1.0.4 ou plus récente, ouverte, et le logiciel Stream Deck 6.5 ou plus récent. Tout se lit sur ton PC même, sans Internet. Voir le module."}},{"@type":"Question","name":"Aurora envoie-t-elle mes données quelque part ?","acceptedAnswer":{"@type":"Answer","text":"Non. Pas de compte, pas de publicité, aucune mesure envoyée, personne suivi. Aurora demande trois choses à Internet, et seulement trois : une fois par jour, le numéro de la dernière version ; le test de vitesse de ta connexion, quand tu cliques dessus ; ton message, quand tu écris au support depuis les Réglages, avec la fiche de ton matériel seulement si tu coches la case (modèles, versions, capteurs, et si l'anti-triche FACEIT est installé, parce qu'il peut bloquer les températures ; jamais ton nom, ton adresse, tes jeux ni tes autres logiciels). La première se coupe dans les Réglages, panneau Démarrage et mises à jour ; les deux autres ne partent jamais toutes seules. Tout le détail est dans la page Confidentialité."}},{"@type":"Question","name":"« Mes PC » passe-t-il par Internet ?","acceptedAnswer":{"@type":"Answer","text":"Non. Il ne fonctionne que sur le réseau de ta maison, et il est coupé au départ : coche « Partager ce PC sur le réseau de la maison » pour voir tes autres PC, suivre tes mesures sur ton téléphone ou t'envoyer des fichiers d'un PC à l'autre. Rien ne passe par Internet. Ne l'active pas sur un réseau partagé (résidence, café, hôtel)."}},{"@type":"Question","name":"L'onglet Windows va-t-il dérégler mon PC ?","acceptedAnswer":{"@type":"Answer","text":"Non. Il lit tout, et ne change que ce que tu coches, par les moyens officiels de Windows. Avant chaque changement, Aurora note la valeur d'origine : « Remettre » la rend d'un clic, « Tout remettre comme avant » défait tout, et la désinstallation remet tout aussi. Seule exception : la fréquence d'un écran, un choix direct, comme dans les Paramètres de Windows. Il ne touche jamais à la sécurité de Windows : antivirus, pare-feu, contrôle de compte, mises à jour. Un réglage que Windows protège (le cadenas) ouvre plutôt la bonne page des Paramètres."}},{"@type":"Question","name":"Que fait la section Entretien ?","acceptedAnswer":{"@type":"Answer","text":"Elle lance, un à la fois et seulement quand tu cliques, les outils de Microsoft eux-mêmes : Vérifier et réparer Windows : DISM, puis SFC, et te dit le résultat en clair. Ce n'est pas une optimisation : c'est une réparation, à essayer avant de penser à réinitialiser ton PC. Vérifier les disques : chkdsk /scan, sans redémarrer. Les fichiers temporaires de plus de 24 h : à la corbeille, après ta confirmation, donc récupérables tant que tu ne la vides pas ; ceux qu'un programme utilise restent. Vider la corbeille demande une deuxième confirmation : c'est la seule action sans retour."}},{"@type":"Question","name":"Comment mettre Aurora à jour ?","acceptedAnswer":{"@type":"Answer","text":"Aurora regarde une fois par jour s'il y a une nouvelle version. Si oui, un bandeau te l'annonce, et Windows te prévient une fois. « Ouvrir la page » t'amène au téléchargement : lance l'installeur, il ferme Aurora proprement et la remplace. Tes réglages sont gardés, et « Quoi de neuf » te montre les nouveautés. Rien ne se télécharge ni ne s'installe tout seul depuis Internet : c'est toi qui décides."}},{"@type":"Question","name":"Comment désinstaller Aurora ?","acceptedAnswer":{"@type":"Answer","text":"Paramètres de Windows, Applications, Aurora, Désinstaller. La désinstallation ferme Aurora, remet comme avant les réglages de Windows qu'elle avait changés pour toi, et retire son démarrage automatique. Restent sur ton PC, au cas où tu la réinstallerais : tes réglages (%APPDATA%\\Aurora) et sa mémoire (C:\\Program Files\\Aurora\\donnees) ; tu peux supprimer ces deux dossiers si tu ne comptes pas y revenir. Restent aussi .NET 10 et PawnIO, que d'autres programmes peuvent utiliser : ils se désinstallent à part, dans Applications."}},{"@type":"Question","name":"Aurora existe-t-elle pour Mac ou Linux ?","acceptedAnswer":{"@type":"Answer","text":"Pas pour l'instant : Aurora est pour Windows 10 et 11, en 64 bits."}},{"@type":"Question","name":"Qui est derrière Aurora ?","acceptedAnswer":{"@type":"Answer","text":"Moi, Denis, au Québec. Je monte mes propres PC depuis longtemps, et je ne suis pas programmeur : j'ai créé Aurora avec l'aide de l'intelligence artificielle (Claude, d'Anthropic). Mon histoire est dans la trousse de presse."}},{"@type":"Question","name":"Aurora restera-t-elle gratuite ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Pas de publicité, pas de compte, aucune donnée vendue. Ce qui la fait vivre, ce sont les skins, facultatifs, et les cafés offerts sur Ko-fi : ils m'aident à la garder signée et à jour."}},{"@type":"Question","name":"Le code d'Aurora est-il public ?","acceptedAnswer":{"@type":"Answer","text":"Non. Aurora est gratuite, mais son code n'est pas publié. Pour que tu puisses lui faire confiance quand même : chaque version est signée, chaque nouvelle version passe par VirusTotal, et ce qu'elle fait est écrit noir sur blanc dans sa licence. Les bibliothèques libres qu'elle utilise (LibreHardwareMonitor, PresentMon…) gardent leurs propres licences, installées avec elle."}},{"@type":"Question","name":"C'est vraiment gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui, comme Aurora : sans publicité, sans compte, sans rien à vendre."}},{"@type":"Question","name":"Mes fichiers vont-ils sur Internet ?","acceptedAnswer":{"@type":"Answer","text":"Non. Sur ton disque, ta clé ou ton NAS, chez toi. Rien n'est envoyé."}},{"@type":"Question","name":"Il me faut Aurora ?","acceptedAnswer":{"@type":"Answer","text":"Non. Elles sont de la même famille, mais chacune s'installe seule."}},{"@type":"Question","name":"Quel disque prendre ?","acceptedAnswer":{"@type":"Answer","text":"Une clé ou un disque externe assez grand. Le disque de ton PC n'est jamais proposé : une copie dessus disparaîtrait avec lui."}},{"@type":"Question","name":"Et si mon disque se remplit ?","acceptedAnswer":{"@type":"Answer","text":"Elle te demande d'abord. Seulement les plus vieilles anciennes versions, jamais ta copie à jour ni ce qui a moins de 3 mois."}},{"@type":"Question","name":"Et si je la désinstalle ?","acceptedAnswer":{"@type":"Answer","text":"Tes sauvegardes restent sur ton disque, de simples fichiers que tu peux ouvrir partout."}},{"@type":"Question","name":"C'est vraiment gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui, comme Aurora : sans publicité, sans compte, sans rien à vendre."}},{"@type":"Question","name":"Il remplace l'Explorateur de Windows ?","acceptedAnswer":{"@type":"Answer","text":"Seulement si tu le veux. Il s'installe à côté ; un réglage lui fait ouvrir tes dossiers, et un clic les rend à l'Explorateur."}},{"@type":"Question","name":"Il me faut Aurora ?","acceptedAnswer":{"@type":"Answer","text":"Non. Ils sont de la même famille, mais chacun s'installe seul."}},{"@type":"Question","name":"La liste de mes fichiers ralentit mon PC ?","acceptedAnswer":{"@type":"Answer","text":"Non. Elle se fait une seule fois, au ralenti, puis se tient à jour. Pendant un jeu en plein écran, elle attend."}},{"@type":"Question","name":"Mes fichiers vont-ils sur Internet ?","acceptedAnswer":{"@type":"Answer","text":"Non. Aurora Files les montre et les range, chez toi. Rien n'est envoyé."}},{"@type":"Question","name":"Et si je le désinstalle ?","acceptedAnswer":{"@type":"Answer","text":"Tes fichiers ne bougent pas. S'il ouvrait tes dossiers, l'Explorateur de Windows reprend sa place."}},{"@type":"Question","name":"C'est quoi, un skin ?","acceptedAnswer":{"@type":"Answer","text":"Une nouvelle allure pour tout Aurora, overlay de jeu compris : des couleurs, des polices et des dessins dans l'ambiance d'un genre de jeu. C'est facultatif : les cinq thèmes d'Aurora (Carbone, Néon, Glace, Clair et Forge) restent gratuits. Un skin n'est jamais un programme : Aurora vérifie seulement qu'il est signé, sans aucune connexion. Voir les skins."}},{"@type":"Question","name":"Comment installer un skin acheté ?","acceptedAnswer":{"@type":"Answer","text":"Dans Aurora : Réglages, panneau Affichage, « Installer un skin… », puis choisis le fichier .auroraskin que tu as téléchargé. Aurora change d'allure tout de suite. Pour revenir à un thème gratuit, clique-le : ton skin reste installé et revient d'un clic. Il faut Aurora 1.0.9 ou plus récente."}},{"@type":"Question","name":"Et si un skin ne marche pas, ou ne me plaît pas ?","acceptedAnswer":{"@type":"Answer","text":"Écris-moi dans les 30 jours à contact@auroraapp.ca : je te rembourse au complet, sans discussion (conditions de vente)."}},{"@type":"Question","name":"J'ai trouvé un bogue. Comment te le dire ?","acceptedAnswer":{"@type":"Answer","text":"Le plus simple : dans Aurora, Réglages → Support → Écrire au support. Ton message part avec la version d'Aurora et sa langue, et, si tu coches la case, la fiche de ton matériel : c'est ce qui m'aide le plus. Laisse ton adresse si tu veux une réponse. Tu peux aussi écrire à contact@auroraapp.ca. Dis ce que tu vois et sur quel matériel ; si Aurora a planté, joins le fichier %APPDATA%\\Aurora\\crash.log. Si le problème va et vient, lance l'enregistreur (onglet Santé, ou « Enregistrer les mesures » dans le menu de l'icône près de l'horloge) pendant qu'il se produit, et envoie-moi le fichier qu'il crée dans Documents\\Aurora\\Enregistrements."}},{"@type":"Question","name":"Combien de temps pour une réponse ?","acceptedAnswer":{"@type":"Answer","text":"Je suis seul, sur mon temps libre : je lis tout, et je réponds d'abord aux problèmes. Ça peut prendre quelques jours. Quand un bogue est corrigé, la nouvelle version s'annonce toute seule dans Aurora."}},{"@type":"Question","name":"Où suivre Aurora ?","acceptedAnswer":{"@type":"Answer","text":"Sur sa page Facebook, sa chaîne YouTube et son serveur Discord : nouveautés, captures, vidéos, et un endroit de plus pour poser une question. Sur Discord, je réponds le soir et la fin de semaine."}}]}</script>
 <!-- référencement : fin -->
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="../favicon.ico" sizes="any">
@@ -66,18 +66,40 @@
   
   
   
-  .tete { padding: 56px 0 26px; }
+  .tete { padding: 56px 0 34px; text-align: center; }
   .tag { display: inline-block; font: 700 13px "Chakra Petch", sans-serif; letter-spacing: 2px; color: #fff;
          background: var(--accent); padding: 4px 12px; clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
          margin-bottom: 16px; }
-  .lead { margin-top: 16px; font-size: 20px; }
-  /* Le sommaire : une pastille par thème. */
-  .sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; padding: 0; list-style: none; }
-  .sommaire li + li { margin-top: 0; }
-  .sommaire a { display: block; color: var(--ink); text-decoration: none; font: 600 15px Rajdhani, sans-serif;
-                padding: 6px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--edge-2); }
-  .sommaire a:hover, .sommaire a:focus-visible { box-shadow: inset 0 0 0 1px var(--accent); outline: none; }
-  section { padding: 30px 0; border-top: 1px solid var(--edge); }
+  .lead { margin: 16px auto 0; max-width: 760px; font-size: 20px; }
+  /* La case pour chercher et le filtre par application (la refonte, lot E). */
+  .outils-aide { margin-top: 28px; display: grid; gap: 16px; }
+  .outils-aide[hidden] { display: none; }
+  .chercher { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 560px; margin: 0 auto; padding: 0 16px;
+              height: 52px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--edge-2); }
+  .chercher:focus-within { box-shadow: inset 0 0 0 1px var(--accent); }
+  .chercher svg { flex: none; width: 20px; height: 20px; stroke: var(--dim); fill: none; stroke-width: 2; stroke-linecap: round; }
+  .chercher input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: 500 18px/1 Rajdhani, sans-serif; outline: none; }
+  .chercher input::placeholder { color: var(--dim); opacity: 1; }
+  .filtres { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .filtres button { cursor: pointer; display: inline-flex; align-items: center; gap: 8px; border: 0; padding: 9px 15px;
+                    border-radius: 999px; background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px var(--edge-2);
+                    color: var(--text); font: 600 15.5px/1 Rajdhani, sans-serif; letter-spacing: .4px; }
+  .filtres button:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent); }
+  .filtres button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .filtres button img { width: 18px; height: 18px; }
+  .filtres button[aria-pressed="true"] { background: rgba(255, 35, 64, .14); box-shadow: inset 0 0 0 1px var(--accent); color: var(--ink); }
+  .compte { min-height: 1.6em; color: var(--dim); font-size: 16px; }
+  .rien { margin: 26px 0 0; padding: 18px 20px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--edge);
+          border-left: 3px solid var(--accent); }
+  .rien b { overflow-wrap: anywhere; }
+  /* Une application, ses questions ; ses thèmes en sous-titres. */
+  .groupe { padding: 38px 0 14px; border-top: 1px solid var(--edge); }
+  .groupe .nom { display: flex; align-items: center; gap: 12px; font-size: clamp(26px, 3.4vw, 32px); margin-bottom: 18px; }
+  .groupe .nom img { width: 34px; height: 34px; flex: none; }
+  .groupe section { padding: 6px 0 22px; }
+  h3 { margin: 0 0 12px; font: 700 14px/1.3 "Chakra Petch", "Segoe UI", sans-serif; letter-spacing: 1.6px; text-transform: uppercase;
+       color: var(--dim); }
+  main [hidden] { display: none !important; }
   /* Une question : elle s'ouvre d'un clic. */
   details { background: var(--panel); box-shadow: inset 0 0 0 1px var(--edge); border-left: 3px solid transparent; }
   details + details { margin-top: 8px; }
@@ -143,28 +165,34 @@
 <main>
   <div class="tete">
     <div class="wrap">
-      <div class="tag"><span class="fr">QUESTIONS FRÉQUENTES</span><span class="en">FREQUENTLY ASKED QUESTIONS</span></div>
+      <div class="tag"><span class="fr">AIDE</span><span class="en">HELP</span></div>
       <h1><span class="fr">Les réponses aux questions qu'on me pose le plus</span><span class="en">Answers to the questions I get asked most</span></h1>
-      <p class="lead"><span class="fr">Aurora est faite par une seule personne, moi, sur mon temps libre. Avant de m'écrire, jette un œil ici&nbsp;: ta réponse y est peut-être déjà. Sinon, <a href="#me-joindre">écris-moi</a>&nbsp;: je lis tout.</span><span class="en">Aurora is made by one person, me, in my spare time. Before you write to me, have a look here: your answer may already be here. If not, <a href="#me-joindre">write to me</a>: I read everything.</span></p>
-      <ul class="sommaire">
-        <li><a href="#installation"><span class="fr">Installation</span><span class="en">Installing</span></a></li>
-        <li><a href="#quotidien"><span class="fr">Au quotidien</span><span class="en">Day to day</span></a></li>
-        <li><a href="#jeux"><span class="fr">Jeux et overlay</span><span class="en">Games and overlay</span></a></li>
-        <li><a href="#vie-privee"><span class="fr">Vie privée</span><span class="en">Privacy</span></a></li>
-        <li><a href="#onglet-windows"><span class="fr">Onglet Windows</span><span class="en">Windows tab</span></a></li>
-        <li><a href="#mises-a-jour"><span class="fr">Mises à jour</span><span class="en">Updates</span></a></li>
-        <li><a href="#skins">Skins</a></li>
-        <li><a href="#aurora"><span class="fr">Qui fait Aurora</span><span class="en">Who makes Aurora</span></a></li>
-        <li><a href="#limites"><span class="fr">Limites connues</span><span class="en">Known limits</span></a></li>
-        <li><a href="#me-joindre"><span class="fr">Me joindre</span><span class="en">Contact me</span></a></li>
-      </ul>
+      <p class="lead"><span class="fr">Les trois applications sont faites par une seule personne, moi, sur mon temps libre. Avant de m'écrire, jette un œil ici&nbsp;: ta réponse y est peut-être déjà. Sinon, <a href="#me-joindre">écris-moi</a>&nbsp;: je lis tout.</span><span class="en">The three apps are made by one person, me, in my spare time. Before you write to me, have a look here: your answer may already be here. If not, <a href="#me-joindre">write to me</a>: I read everything.</span></p>
+      <!-- Le filtre et la case pour chercher : montrés par le code de la page (sans lui, toutes les questions sont là). -->
+      <div class="outils-aide" id="outils-aide" hidden>
+        <div class="chercher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="chercher-q" autocomplete="off" spellcheck="false"></div>
+        <div class="filtres" id="filtres" role="group">
+          <button type="button" aria-pressed="true" data-app="tout"><span class="fr">Toutes</span><span class="en">All</span></button>
+          <button type="button" aria-pressed="false" data-app="aurora"><img src="/favicon.svg" alt="" width="18" height="18">Aurora</button>
+          <button type="button" aria-pressed="false" data-app="backup"><img src="/img/backup/logo.svg" alt="" width="18" height="18">Aurora Backup</button>
+          <button type="button" aria-pressed="false" data-app="files"><img src="/img/files/logo.svg" alt="" width="18" height="18">Aurora Files</button>
+          <button type="button" aria-pressed="false" data-app="skins">Skins</button>
+        </div>
+        <p class="compte" id="compte" aria-live="polite"></p>
+      </div>
     </div>
   </div>
+
+  <!-- ═══ Aurora ═══ -->
+  <div class="groupe" id="questions-aurora" data-app="aurora">
+    <div class="wrap">
+      <h2 class="nom"><img src="/favicon.svg" alt="" width="34" height="34">Aurora</h2>
+    </div>
 
   <!-- ——— Installation ——— -->
   <section id="installation">
     <div class="wrap">
-      <h2><span class="fr">Installer Aurora en confiance</span><span class="en">Installing Aurora with confidence</span></h2>
+      <h3><span class="fr">Installer Aurora en confiance</span><span class="en">Installing Aurora with confidence</span></h3>
 
       <details id="avertissement-windows">
         <summary><span class="fr">Edge ou Windows m'avertit. Est-ce normal&nbsp;?</span><span class="en">Edge or Windows warns me. Is that normal?</span></summary>
@@ -219,7 +247,7 @@
   <!-- ——— Au quotidien ——— -->
   <section id="quotidien">
     <div class="wrap">
-      <h2><span class="fr">Au quotidien</span><span class="en">Day to day</span></h2>
+      <h3><span class="fr">Au quotidien</span><span class="en">Day to day</span></h3>
 
       <details id="fermer">
         <summary><span class="fr">Je ferme Aurora, mais elle tourne encore&nbsp;?</span><span class="en">I close Aurora, but it keeps running?</span></summary>
@@ -279,7 +307,7 @@
   <!-- ——— Jeux et overlay ——— -->
   <section id="jeux">
     <div class="wrap">
-      <h2><span class="fr">Jeux et overlay</span><span class="en">Games and overlay</span></h2>
+      <h3><span class="fr">Jeux et overlay</span><span class="en">Games and overlay</span></h3>
 
       <details id="fps">
         <summary><span class="fr">Les FPS de mon jeu ne s'affichent pas</span><span class="en">My game's FPS don't show up</span></summary>
@@ -324,7 +352,7 @@
   <!-- ——— Vie privée ——— -->
   <section id="vie-privee">
     <div class="wrap">
-      <h2><span class="fr">Vie privée</span><span class="en">Privacy</span></h2>
+      <h3><span class="fr">Vie privée</span><span class="en">Privacy</span></h3>
 
       <details id="internet">
         <summary><span class="fr">Aurora envoie-t-elle mes données quelque part&nbsp;?</span><span class="en">Does Aurora send my data anywhere?</span></summary>
@@ -351,7 +379,7 @@
   <!-- ——— Onglet Windows et entretien ——— -->
   <section id="onglet-windows">
     <div class="wrap">
-      <h2><span class="fr">L'onglet Windows et l'entretien</span><span class="en">The Windows tab and maintenance</span></h2>
+      <h3><span class="fr">L'onglet Windows et l'entretien</span><span class="en">The Windows tab and maintenance</span></h3>
 
       <details id="windows-sans-risque">
         <summary><span class="fr">L'onglet Windows va-t-il dérégler mon PC&nbsp;?</span><span class="en">Will the Windows tab mess up my PC?</span></summary>
@@ -379,7 +407,7 @@
   <!-- ——— Mises à jour et désinstallation ——— -->
   <section id="mises-a-jour">
     <div class="wrap">
-      <h2><span class="fr">Mises à jour et désinstallation</span><span class="en">Updates and uninstalling</span></h2>
+      <h3><span class="fr">Mises à jour et désinstallation</span><span class="en">Updates and uninstalling</span></h3>
 
       <details id="mettre-a-jour">
         <summary><span class="fr">Comment mettre Aurora à jour&nbsp;?</span><span class="en">How do I update Aurora?</span></summary>
@@ -406,38 +434,10 @@
     </div>
   </section>
 
-  <!-- ——— Skins ——— -->
-  <section id="skins">
-    <div class="wrap">
-      <h2>Skins</h2>
-
-      <details id="skin-quoi">
-        <summary><span class="fr">C'est quoi, un skin&nbsp;?</span><span class="en">What's a skin?</span></summary>
-        <div class="reponse">
-          <p><span class="fr">Une nouvelle allure pour tout Aurora, overlay de jeu compris&nbsp;: des couleurs, des polices et des dessins dans l'ambiance d'un genre de jeu. C'est facultatif&nbsp;: les cinq thèmes d'Aurora (Carbone, Néon, Glace, Clair et Forge) restent gratuits. Un skin n'est jamais un programme&nbsp;: Aurora vérifie seulement qu'il est signé, sans aucune connexion. <a href="../skins/">Voir les skins</a>.</span><span class="en">A new look for all of Aurora, game overlay included: colours, fonts and drawings in the mood of a kind of game. It's optional: Aurora's five themes (Carbon, Neon, Ice, Light and Forge) stay free. A skin is never a program: Aurora only checks that it's signed, with no connection at all. <a href="../skins/?lang=en">See the skins</a>.</span></p>
-        </div>
-      </details>
-
-      <details id="skin-installer">
-        <summary><span class="fr">Comment installer un skin acheté&nbsp;?</span><span class="en">How do I install a skin I bought?</span></summary>
-        <div class="reponse">
-          <p><span class="fr">Dans Aurora&nbsp;: Réglages, panneau Affichage, «&nbsp;Installer un skin…&nbsp;», puis choisis le fichier <code>.auroraskin</code> que tu as téléchargé. Aurora change d'allure tout de suite. Pour revenir à un thème gratuit, clique-le&nbsp;: ton skin reste installé et revient d'un clic. Il faut Aurora&nbsp;1.0.9&nbsp;ou plus récente.</span><span class="en">In Aurora: Settings, Language &amp; theme panel, “Install a skin…”, then pick the <code>.auroraskin</code> file you downloaded. Aurora changes its look right away. To go back to a free theme, click it: your skin stays installed and comes back in one click. You need Aurora&nbsp;1.0.9&nbsp;or newer.</span></p>
-        </div>
-      </details>
-
-      <details id="skin-rembourser">
-        <summary><span class="fr">Et si un skin ne marche pas, ou ne me plaît pas&nbsp;?</span><span class="en">What if a skin doesn't work, or I don't like it?</span></summary>
-        <div class="reponse">
-          <p><span class="fr">Écris-moi dans les 30&nbsp;jours à <a href="mailto:contact@auroraapp.ca">contact@auroraapp.ca</a>&nbsp;: je te rembourse au complet, sans discussion (<a href="../conditions/#remboursements">conditions de vente</a>).</span><span class="en">Write to me within 30&nbsp;days at <a href="mailto:contact@auroraapp.ca">contact@auroraapp.ca</a>: I'll refund you in full, no questions asked (<a href="../conditions/?lang=en#remboursements">terms of sale</a>).</span></p>
-        </div>
-      </details>
-    </div>
-  </section>
-
   <!-- ——— Qui fait Aurora ——— -->
   <section id="aurora">
     <div class="wrap">
-      <h2><span class="fr">Qui fait Aurora</span><span class="en">Who makes Aurora</span></h2>
+      <h3><span class="fr">Qui fait Aurora</span><span class="en">Who makes Aurora</span></h3>
 
       <details id="qui">
         <summary><span class="fr">Qui est derrière Aurora&nbsp;?</span><span class="en">Who is behind Aurora?</span></summary>
@@ -465,7 +465,7 @@
   <!-- ——— Limites connues ——— -->
   <section id="limites">
     <div class="wrap">
-      <h2><span class="fr">Limites connues</span><span class="en">Known limits</span></h2>
+      <h3><span class="fr">Limites connues</span><span class="en">Known limits</span></h3>
       <div class="encadre">
         <p><span class="fr">Aurora a été mise au point sur les quelques PC de la maison&nbsp;: des processeurs Ryzen et un Core&nbsp;i5, des cartes graphiques Radeon et une GeForce. Elle n'a <b>pas encore</b> été essayée sur&nbsp;:</span><span class="en">Aurora was put together on the few PCs in my house: Ryzen processors and a Core&nbsp;i5, Radeon graphics cards and a GeForce. It has <b>not yet</b> been tried on:</span></p>
         <ul>
@@ -480,11 +480,144 @@
       </div>
     </div>
   </section>
+  </div>
 
-  <!-- ——— Me joindre ——— -->
-  <section id="me-joindre">
+  <!-- ═══ Aurora Backup : les réponses courtes de sa page (/backup/#questions) ═══ -->
+  <section class="groupe" id="questions-backup" data-app="backup">
     <div class="wrap">
-      <h2><span class="fr">Me joindre</span><span class="en">Contact me</span></h2>
+      <h2 class="nom"><img src="/img/backup/logo.svg" alt="" width="34" height="34">Aurora Backup</h2>
+
+      <details id="backup-gratuite">
+        <summary><span class="fr">C'est vraiment gratuit&nbsp;?</span><span class="en">Is it really free?</span></summary>
+        <div class="reponse">
+          <p><span class="fr">Oui, comme Aurora&nbsp;: sans publicité, sans compte, sans rien à vendre.</span><span class="en">Yes, like Aurora: no ads, no account, nothing to sell.</span></p>
+        </div>
+      </details>
+
+      <details id="backup-internet">
+        <summary><span class="fr">Mes fichiers vont-ils sur Internet&nbsp;?</span><span class="en">Do my files go online?</span></summary>
+        <div class="reponse">
+          <p><span class="fr">Non. Sur ton disque, ta clé ou ton NAS, chez toi. Rien n'est envoyé.</span><span class="en">No. To your drive, your USB drive or your NAS, at home. Nothing is sent.</span></p>
+        </div>
+      </details>
+
+      <details id="backup-aurora">
+        <summary><span class="fr">Il me faut Aurora&nbsp;?</span><span class="en">Do I need Aurora?</span></summary>
+        <div class="reponse">
+          <p><span class="fr">Non. Elles sont de la même famille, mais chacune s'installe seule.</span><span class="en">No. They're from the same family, but each installs on its own.</span></p>
+        </div>
+      </details>
+
+      <details id="backup-quel-disque">
+        <summary><span class="fr">Quel disque prendre&nbsp;?</span><span class="en">Which drive should I use?</span></summary>
+        <div class="reponse">
+          <p><span class="fr">Une clé ou un disque externe assez grand. Le disque de ton PC n'est jamais proposé&nbsp;: une copie dessus disparaîtrait avec lui.</span><span class="en">A big enough USB or external drive. Your PC's drive is never offered: a copy on it would be lost with it.</span></p>
+        </div>
+      </details>
+
+      <details id="backup-disque-plein">
+        <summary><span class="fr">Et si mon disque se remplit&nbsp;?</span><span class="en">What if my drive fills up?</span></summary>
+        <div class="reponse">
+          <p><span class="fr">Elle te demande d'abord. Seulement les plus vieilles anciennes versions, jamais ta copie à jour ni ce qui a moins de 3&nbsp;mois.</span><span class="en">It asks you first. Only the oldest older versions, never your up-to-date copy or anything less than 3&nbsp;months old.</span></p>
+        </div>
+      </details>
+
+      <details id="backup-desinstaller">
+        <summary><span class="fr">Et si je la désinstalle&nbsp;?</span><span class="en">What if I uninstall it?</span></summary>
+        <div class="reponse">
+          <p><span class="fr">Tes sauvegardes restent sur ton disque, de simples fichiers que tu peux ouvrir partout.</span><span class="en">Your backups stay on your drive, plain files you can open anywhere.</span></p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ═══ Aurora Files : les réponses courtes de sa page (/files/#questions) ═══ -->
+  <section class="groupe" id="questions-files" data-app="files">
+    <div class="wrap">
+      <h2 class="nom"><img src="/img/files/logo.svg" alt="" width="34" height="34">Aurora Files</h2>
+
+      <details id="files-gratuit">
+        <summary><span class="fr">C'est vraiment gratuit&nbsp;?</span><span class="en">Is it really free?</span></summary>
+        <div class="reponse">
+          <p><span class="fr">Oui, comme Aurora&nbsp;: sans publicité, sans compte, sans rien à vendre.</span><span class="en">Yes, like Aurora: no ads, no account, nothing to sell.</span></p>
+        </div>
+      </details>
+
+      <details id="files-explorateur">
+        <summary><span class="fr">Il remplace l'Explorateur de Windows&nbsp;?</span><span class="en">Does it replace Windows File Explorer?</span></summary>
+        <div class="reponse">
+          <p><span class="fr">Seulement si tu le veux. Il s'installe à côté&nbsp;; un réglage lui fait ouvrir tes dossiers, et un clic les rend à l'Explorateur.</span><span class="en">Only if you want. It installs alongside; one setting has it open your folders, and one click hands them back to File Explorer.</span></p>
+        </div>
+      </details>
+
+      <details id="files-aurora">
+        <summary><span class="fr">Il me faut Aurora&nbsp;?</span><span class="en">Do I need Aurora?</span></summary>
+        <div class="reponse">
+          <p><span class="fr">Non. Ils sont de la même famille, mais chacun s'installe seul.</span><span class="en">No. They're from the same family, but each installs on its own.</span></p>
+        </div>
+      </details>
+
+      <details id="files-liste">
+        <summary><span class="fr">La liste de mes fichiers ralentit mon PC&nbsp;?</span><span class="en">Does the list of my files slow my PC down?</span></summary>
+        <div class="reponse">
+          <p><span class="fr">Non. Elle se fait une seule fois, au ralenti, puis se tient à jour. Pendant un jeu en plein écran, elle attend.</span><span class="en">No. It's made once, gently, then kept up to date. During a full-screen game, it waits.</span></p>
+        </div>
+      </details>
+
+      <details id="files-internet">
+        <summary><span class="fr">Mes fichiers vont-ils sur Internet&nbsp;?</span><span class="en">Do my files go online?</span></summary>
+        <div class="reponse">
+          <p><span class="fr">Non. Aurora Files les montre et les range, chez toi. Rien n'est envoyé.</span><span class="en">No. Aurora Files shows and organizes them, at home. Nothing is sent.</span></p>
+        </div>
+      </details>
+
+      <details id="files-desinstaller">
+        <summary><span class="fr">Et si je le désinstalle&nbsp;?</span><span class="en">What if I uninstall it?</span></summary>
+        <div class="reponse">
+          <p><span class="fr">Tes fichiers ne bougent pas. S'il ouvrait tes dossiers, l'Explorateur de Windows reprend sa place.</span><span class="en">Your files don't move. If it was opening your folders, Windows File Explorer takes its place back.</span></p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ═══ Skins ═══ -->
+  <!-- ——— Skins ——— -->
+  <section class="groupe" id="skins" data-app="skins">
+    <div class="wrap">
+      <h2 class="nom">Skins</h2>
+
+      <details id="skin-quoi">
+        <summary><span class="fr">C'est quoi, un skin&nbsp;?</span><span class="en">What's a skin?</span></summary>
+        <div class="reponse">
+          <p><span class="fr">Une nouvelle allure pour tout Aurora, overlay de jeu compris&nbsp;: des couleurs, des polices et des dessins dans l'ambiance d'un genre de jeu. C'est facultatif&nbsp;: les cinq thèmes d'Aurora (Carbone, Néon, Glace, Clair et Forge) restent gratuits. Un skin n'est jamais un programme&nbsp;: Aurora vérifie seulement qu'il est signé, sans aucune connexion. <a href="../skins/">Voir les skins</a>.</span><span class="en">A new look for all of Aurora, game overlay included: colours, fonts and drawings in the mood of a kind of game. It's optional: Aurora's five themes (Carbon, Neon, Ice, Light and Forge) stay free. A skin is never a program: Aurora only checks that it's signed, with no connection at all. <a href="../skins/?lang=en">See the skins</a>.</span></p>
+        </div>
+      </details>
+
+      <details id="skin-installer">
+        <summary><span class="fr">Comment installer un skin acheté&nbsp;?</span><span class="en">How do I install a skin I bought?</span></summary>
+        <div class="reponse">
+          <p><span class="fr">Dans Aurora&nbsp;: Réglages, panneau Affichage, «&nbsp;Installer un skin…&nbsp;», puis choisis le fichier <code>.auroraskin</code> que tu as téléchargé. Aurora change d'allure tout de suite. Pour revenir à un thème gratuit, clique-le&nbsp;: ton skin reste installé et revient d'un clic. Il faut Aurora&nbsp;1.0.9&nbsp;ou plus récente.</span><span class="en">In Aurora: Settings, Language &amp; theme panel, “Install a skin…”, then pick the <code>.auroraskin</code> file you downloaded. Aurora changes its look right away. To go back to a free theme, click it: your skin stays installed and comes back in one click. You need Aurora&nbsp;1.0.9&nbsp;or newer.</span></p>
+        </div>
+      </details>
+
+      <details id="skin-rembourser">
+        <summary><span class="fr">Et si un skin ne marche pas, ou ne me plaît pas&nbsp;?</span><span class="en">What if a skin doesn't work, or I don't like it?</span></summary>
+        <div class="reponse">
+          <p><span class="fr">Écris-moi dans les 30&nbsp;jours à <a href="mailto:contact@auroraapp.ca">contact@auroraapp.ca</a>&nbsp;: je te rembourse au complet, sans discussion (<a href="../conditions/#remboursements">conditions de vente</a>).</span><span class="en">Write to me within 30&nbsp;days at <a href="mailto:contact@auroraapp.ca">contact@auroraapp.ca</a>: I'll refund you in full, no questions asked (<a href="../conditions/?lang=en#remboursements">terms of sale</a>).</span></p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ——— Rien trouvé : la phrase, puis « Me joindre » en entier ——— -->
+  <div class="wrap">
+    <p class="rien" id="rien" hidden><span class="fr">Aucune question ne parle de «&nbsp;<b class="mot-cherche"></b>&nbsp;». Essaie un autre mot, ou écris-moi&nbsp;: je lis tout.</span><span class="en">No question mentions “<b class="mot-cherche"></b>”. Try another word, or write to me: I read everything.</span></p>
+  </div>
+
+  <!-- ——— Me joindre : toujours là, quel que soit le filtre ——— -->
+  <section class="groupe" id="me-joindre" data-app="tout">
+    <div class="wrap">
+      <h2 class="nom"><span class="fr">Me joindre</span><span class="en">Contact me</span></h2>
 
       <details id="bogue" open>
         <summary><span class="fr">J'ai trouvé un bogue. Comment te le dire&nbsp;?</span><span class="en">I found a bug. How do I tell you?</span></summary>
@@ -567,7 +700,7 @@
 (function () {
   var racine = document.documentElement;
   var boutons = { fr: document.getElementById('btn-fr'), en: document.getElementById('btn-en') };
-  var titres = { fr: "Questions fréquentes — Aurora, moniteur de PC gratuit", en: "FAQ — Aurora, the free PC monitor for Windows" };
+  var titres = { fr: "Questions fréquentes — Aurora, Aurora Backup et Aurora Files", en: "FAQ — Aurora, Aurora Backup and Aurora Files" };
 
   function appliquer(choix) {
     racine.setAttribute('data-lang', choix);
@@ -614,13 +747,108 @@
     document.body.appendChild(pastille);
   }
 
-  // Un lien vers une question précise (« faq/#antivirus ») l'ouvre et l'amène sous la barre du haut.
-  function ouvrir(sansAnimation) {
-    var cible = location.hash && document.getElementById(location.hash.slice(1));
-    if (cible && cible.tagName === 'DETAILS') {
-      cible.open = true;
-      cible.scrollIntoView(sansAnimation ? { block: 'start', behavior: 'instant' } : { block: 'start' });
+  /* ——— Le filtre par application et la case pour chercher ———
+     Chaque question (et l'encadré des limites) est cherchée dans la langue de la page, sans tenir compte des accents ni
+     des majuscules, avec le nom de son application et son thème : « backup gratuit » trouve la bonne. Tous les mots
+     doivent y être, dans n'importe quel ordre. « Me joindre » reste là quel que soit le filtre. */
+  var outils = document.getElementById('outils-aide');
+  var champ = document.getElementById('chercher-q');
+  var filtres = document.getElementById('filtres');
+  var compte = document.getElementById('compte');
+  var rien = document.getElementById('rien');
+  var groupes = [].slice.call(document.querySelectorAll('main .groupe'));
+  var TEXTES = {
+    fr: { aide: 'Chercher une question…', etiquette: 'Chercher une question', filtre: 'Montrer les questions de',
+          une: ' question trouvée', plusieurs: ' questions trouvées' },
+    en: { aide: 'Search the questions…', etiquette: 'Search the questions', filtre: 'Show the questions for',
+          une: ' question found', plusieurs: ' questions found' }
+  }[ici];
+  champ.placeholder = TEXTES.aide;
+  champ.setAttribute('aria-label', TEXTES.etiquette);
+  filtres.setAttribute('aria-label', TEXTES.filtre);
+
+  function simple(texte) {
+    return texte.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’‘]/g, "'").replace(/\s+/g, ' ')
+      .toLowerCase().trim();
+  }
+  function texteDe(element) {
+    var copie = element.cloneNode(true);
+    [].forEach.call(copie.querySelectorAll(ici === 'fr' ? '.en' : '.fr'), function (e) { e.remove(); });
+    return copie.textContent;
+  }
+  var elements = [];
+  groupes.forEach(function (groupe) {
+    var nom = groupe.querySelector('.nom');
+    [].forEach.call(groupe.querySelectorAll('details, .encadre'), function (element) {
+      var section = element.closest('section');
+      var theme = section && section !== groupe ? section.querySelector('h3') : null;
+      elements.push({
+        element: element, groupe: groupe, section: section !== groupe ? section : null,
+        texte: simple(texteDe(nom) + ' ' + (theme ? texteDe(theme) : '') + ' ' + texteDe(element))
+      });
+    });
+  });
+
+  function filtrer() {
+    var app = filtres.querySelector('[aria-pressed="true"]').getAttribute('data-app');
+    var mots = simple(champ.value).split(' ').filter(Boolean);
+    var trouvees = 0;
+    elements.forEach(function (e) {
+      var permis = app === 'tout' || e.groupe.getAttribute('data-app') === app || e.groupe.getAttribute('data-app') === 'tout';
+      e.visible = permis && mots.every(function (mot) { return e.texte.indexOf(mot) >= 0; });
+      e.element.hidden = !e.visible;
+      if (e.visible) { trouvees++; }
+    });
+    // Rien trouvé : la phrase, et « Me joindre » en entier.
+    var aucune = mots.length > 0 && trouvees === 0;
+    if (aucune) {
+      elements.forEach(function (e) { if (e.groupe.getAttribute('data-app') === 'tout') { e.element.hidden = false; e.visible = true; } });
     }
+    [].forEach.call(document.querySelectorAll('main .groupe section'), function (section) {
+      section.hidden = !elements.some(function (e) { return e.section === section && e.visible; });
+    });
+    groupes.forEach(function (groupe) {
+      groupe.hidden = !elements.some(function (e) { return e.groupe === groupe && e.visible; });
+    });
+    rien.hidden = !aucune;
+    [].forEach.call(document.querySelectorAll('.mot-cherche'), function (b) { b.textContent = champ.value.trim(); });
+    compte.textContent = mots.length && trouvees ? trouvees + (trouvees > 1 ? TEXTES.plusieurs : TEXTES.une) : '';
+  }
+  function choisir(app) {
+    [].forEach.call(filtres.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-app') === app));
+    });
+  }
+  [].forEach.call(filtres.querySelectorAll('button'), function (b) {
+    b.addEventListener('click', function () { choisir(b.getAttribute('data-app')); filtrer(); });
+  });
+  champ.addEventListener('input', filtrer);
+  champ.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && champ.value) { champ.value = ''; filtrer(); e.preventDefault(); }
+  });
+  outils.hidden = false;
+  filtrer();
+
+  /* ——— Une adresse : une question (« faq/#antivirus ») s'ouvre et vient sous la barre du haut, même si le filtre la
+     cachait ; une application (« faq/#questions-backup », celle de sa page) choisit son filtre. ——— */
+  function ouvrir(sansAnimation) {
+    var cible = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!cible) { return; }
+    var mouvement = sansAnimation ? { block: 'start', behavior: 'instant' } : { block: 'start' };
+    if (cible.classList.contains('groupe') && cible.getAttribute('data-app') !== 'tout') {
+      champ.value = '';
+      choisir(cible.getAttribute('data-app'));
+      filtrer();
+      outils.scrollIntoView(mouvement);
+      return;
+    }
+    if (cible.closest('main') && cible.closest('[hidden]')) {
+      champ.value = '';
+      choisir('tout');
+      filtrer();
+    }
+    if (cible.tagName === 'DETAILS') { cible.open = true; }
+    if (cible.tagName === 'DETAILS' || cible.tagName === 'SECTION') { cible.scrollIntoView(mouvement); }
   }
   ouvrir(true);
   window.addEventListener('hashchange', function () { ouvrir(false); });
