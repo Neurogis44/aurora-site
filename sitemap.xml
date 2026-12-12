@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://auroraapp.ca/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://auroraapp.ca/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/"/>
   </url>
   <url>
     <loc>https://auroraapp.ca/en/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://auroraapp.ca/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/"/>
@@ -69,6 +69,20 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://auroraapp.ca/backup/licence/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/backup/licence/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/backup/licence/"/>
+  </url>
+  <url>
+    <loc>https://auroraapp.ca/files/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auroraapp.ca/files/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/files/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/files/"/>
+  </url>
+  <url>
+    <loc>https://auroraapp.ca/en/files/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auroraapp.ca/files/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/files/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/files/"/>
   </url>
   <url>
     <loc>https://auroraapp.ca/presse/</loc>

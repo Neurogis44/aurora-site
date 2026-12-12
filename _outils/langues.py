@@ -139,6 +139,25 @@ PAGES = [
         ),
     },
     {
+        "source": "files/index.html",
+        "chemin": "/files/",
+        "titre": ("Aurora Files — explorateur de fichiers gratuit pour Windows",
+                  "Aurora Files — Free File Explorer for Windows"),
+        "description": (
+            "Aurora Files, explorateur de fichiers gratuit pour Windows : onglets, deux côtés, aperçu et recherche sur "
+            "tout le PC. Tout s'annule. Sans compte.",
+            "Aurora Files, a free file explorer for Windows: tabs, two sides, previews and search of the whole PC. "
+            "Everything can be undone. No account.",
+        ),
+        "partage": ("Aurora Files — tes fichiers, sous la main", "Aurora Files — your files, right at hand"),
+        "partage_description": (
+            "Un explorateur de fichiers simple et beau : des onglets, deux côtés, l'aperçu de tes fichiers et la "
+            "recherche sur tout le PC pendant que tu tapes. Gratuit, sans compte, sans publicité.",
+            "A simple, good-looking file explorer: tabs, two sides, a preview of your files and a search of the whole "
+            "PC as you type. Free, no account, no ads.",
+        ),
+    },
+    {
         "source": "presse/index.html",
         "chemin": "/presse/",
         "titre": ("Trousse de presse — Aurora, moniteur de PC gratuit", "Press kit — Aurora, the free PC monitor"),
@@ -340,6 +359,39 @@ def fiche_d_aurora_backup(page_fr: str, page: dict, langue: str) -> list[dict]:
     ]
 
 
+def fiche_d_aurora_files(page_fr: str, page: dict, langue: str) -> list[dict]:
+    """La fiche d'Aurora Files pour sa page (/files/), lue dans la page : sa version, son installeur (publié dans son
+    propre dépôt public des versions, celui que lit sa mise à jour en ligne), sa taille."""
+    version = re.search(r"Version <b>([0-9.]+)</b>", page_fr)
+    installeur = re.search(r'href="(https://github\.com/Neurogis44/aurora-files-versions/releases/download/v[^"]*\.exe)"', page_fr)
+    taille = re.search(r"([0-9]+),([0-9]+)&nbsp;Mo", page_fr)
+    if not (version and installeur and taille):
+        raise ValueError("page d'Aurora Files : version, installeur ou taille introuvable")
+    if f"/v{version.group(1)}/" not in installeur.group(1):
+        raise ValueError(f"page d'Aurora Files : la version {version.group(1)} ne correspond pas à l'installeur")
+    i = 0 if langue == "fr" else 1
+    return [
+        {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "name": "Aurora Files",
+            "description": page["description"][i],
+            "url": adresse(page["chemin"], langue),
+            "inLanguage": langue,
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Windows 10, Windows 11",
+            "softwareVersion": version.group(1),
+            "fileSize": f"{taille.group(1)}.{taille.group(2)} MB",
+            "downloadUrl": installeur.group(1),
+            "isAccessibleForFree": True,
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"},
+            "author": {"@type": "Person", "name": "Denis"},
+            "image": f"{SITE}/img/files/partage.jpg",
+            "screenshot": f"{SITE}/img/files/accueil-{langue}.webp",
+        },
+    ]
+
+
 def fiche_de_la_faq(page_fr: str, langue: str) -> list[dict]:
     """Les questions de la FAQ et leurs réponses, dans cette langue (chaque <details> : sa question, puis sa réponse)."""
     autre = "en" if langue == "fr" else "fr"
@@ -377,6 +429,8 @@ def bloc_de_referencement(page: dict, page_fr: str, langue: str, fin: str) -> st
         fiches = fiche_de_la_faq(page_fr, langue)
     elif chemin == "/backup/":
         fiches = fiche_d_aurora_backup(page_fr, page, langue)
+    elif chemin == "/files/":
+        fiches = fiche_d_aurora_files(page_fr, page, langue)
     for fiche in fiches:
         donnees = json.dumps(fiche, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         lignes.append(f'<script type="application/ld+json">{donnees}</script>')

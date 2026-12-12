@@ -116,16 +116,16 @@
   }
   .langues button[aria-pressed="true"] { background: var(--accent); color: #fff; }
   .langues button:focus-visible, .kofi:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  /* Six liens : sur un écran moyen, le café ne garde que son cœur, l'onglet d'Aurora Backup devient « Backup » et les
-     liens se resserrent ; plus étroit, ils laissent la place (le reste de la page est à un défilement). Mesuré : en
-     français, la barre a besoin de 1 206 px avec tout en long, d'un peu plus de 1 011 px resserrée. */
+  /* Sept liens : sur un écran moyen, le café ne garde que son cœur et les liens se resserrent ; plus étroit, ils
+     laissent la place (le reste de la page est à un défilement). Les onglets d'Aurora Backup et d'Aurora Files
+     s'écrivent en court, « Backup » et « Files » : en entier, la barre demanderait 1 284 px, plus que ses 1 200.
+     Mesuré : en français, la barre a besoin de 1 213 px avec tout en long, de 1 054 px resserrée. */
   @media (max-width: 1240px) {
     .liens a { padding: 8px 8px; }
-    .liens .long { display: none; }
     .kofi span { display: none; }
     .kofi { padding: 8px 10px; }
   }
-  @media (max-width: 1030px) { .liens { display: none; } }
+  @media (max-width: 1070px) { .liens { display: none; } }
   @media (max-width: 520px) {
     .kofi span { display: none; }
     .kofi { padding: 8px 10px; }
@@ -469,7 +469,8 @@
       <a href="#visite"><span class="fr">Visite guidée</span><span class="en">Tour</span></a>
       <a href="#stream-deck">Stream Deck</a>
       <a class="neuf" href="skins/">Skins</a>
-      <a class="neuf" href="backup/"><i class="point" aria-hidden="true"></i><span class="long">Aurora </span>Backup</a>
+      <a class="neuf" href="backup/">Backup</a>
+      <a class="neuf" href="files/"><i class="point" aria-hidden="true"></i>Files</a>
       <a href="#pourquoi"><span class="fr">Pourquoi Aurora</span><span class="en">Why Aurora</span></a>
       <a href="#installer"><span class="fr">Installer</span><span class="en">Install</span></a>
     </nav>
@@ -2678,6 +2679,7 @@
 
 <footer>
   <div class="wrap">
+    <p><span class="fr">De la même famille&nbsp;: <a href="backup/">Aurora Backup</a>, pour sauvegarder tes fichiers, et <a href="files/">Aurora Files</a>, pour les explorer. Gratuits, comme Aurora.</span><span class="en">From the same family: <a href="backup/">Aurora Backup</a>, to back up your files, and <a href="files/">Aurora Files</a>, to explore them. Free, like Aurora.</span></p>
     <p><span class="fr">Aurora est un projet personnel, gratuit, offert tel quel et sans garantie (voir sa <a href="licence/">licence</a>). Il a été mis au point sur quelques PC seulement&nbsp;: sur du matériel très différent, il peut afficher moins de choses.</span><span class="en">Aurora is a personal project, free, offered as is, with no warranty (see its <a href="licence/">licence</a>). It was put together on a handful of PCs only: on very different hardware, it may show fewer things.</span></p>
     <p><span class="fr">Version 2.5.0&nbsp;· <a href="https://github.com/Neurogis44/aurora-mises-a-jour/releases">Téléchargements et notes de version</a>&nbsp;· <a href="faq/">Questions fréquentes</a>&nbsp;· <a href="presse/">Trousse de presse</a>&nbsp;· <a href="licence/">Licence</a>&nbsp;· <a href="confidentialite/">Confidentialité</a></span><span class="en">Version 2.5.0&nbsp;· <a href="https://github.com/Neurogis44/aurora-mises-a-jour/releases">Downloads and release notes</a>&nbsp;· <a href="faq/">FAQ</a>&nbsp;· <a href="presse/">Press kit</a>&nbsp;· <a href="licence/">Licence</a>&nbsp;· <a href="confidentialite/">Privacy</a></span></p>
     <p><span class="fr">Une question&nbsp;? La réponse est peut-être dans les <a href="faq/">questions fréquentes</a>. Un bogue, une carte mère qu'Aurora lit mal, une idée&nbsp;? Écris-moi depuis Aurora (Réglages → Support) ou à <a href="mailto:contact@auroraapp.ca">contact@auroraapp.ca</a>. Dis ce que tu vois et sur quel matériel&nbsp;; s'il y a eu un plantage, le fichier <code>%APPDATA%\Aurora\crash.log</code> aide beaucoup.</span><span class="en">A question? The answer may be in the <a href="faq/">FAQ</a>. A bug, a motherboard Aurora reads badly, an idea? Write to me from Aurora (Settings → Support) or at <a href="mailto:contact@auroraapp.ca">contact@auroraapp.ca</a>. Say what you see and on what hardware; if there was a crash, the file <code>%APPDATA%\Aurora\crash.log</code> helps a lot.</span></p>

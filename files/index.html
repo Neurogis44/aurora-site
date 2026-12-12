@@ -1,0 +1,514 @@
+<!doctype html>
+<!-- Page écrite dans les deux langues : sa version anglaise (/en/…) et son référencement se refont avec _outils/langues.py. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aurora Files — explorateur de fichiers gratuit pour Windows</title>
+<meta name="description" content="Aurora Files, explorateur de fichiers gratuit pour Windows : onglets, deux côtés, aperçu et recherche sur tout le PC. Tout s'annule. Sans compte.">
+<meta name="theme-color" content="#09090b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aurora Files — tes fichiers, sous la main">
+<meta property="og:description" content="Un explorateur de fichiers simple et beau : des onglets, deux côtés, l'aperçu de tes fichiers et la recherche sur tout le PC pendant que tu tapes. Gratuit, sans compte, sans publicité.">
+<meta property="og:image" content="https://auroraapp.ca/img/files/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- référencement : début (fabriqué par _outils/langues.py, ne pas modifier ici) -->
+<link rel="canonical" href="https://auroraapp.ca/files/">
+<link rel="alternate" hreflang="fr" href="https://auroraapp.ca/files/">
+<link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/files/">
+<link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/files/">
+<meta property="og:url" content="https://auroraapp.ca/files/">
+<meta property="og:site_name" content="Aurora">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_US">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aurora Files","description":"Aurora Files, explorateur de fichiers gratuit pour Windows : onglets, deux côtés, aperçu et recherche sur tout le PC. Tout s'annule. Sans compte.","url":"https://auroraapp.ca/files/","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.1.1","fileSize":"8.5 MB","downloadUrl":"https://github.com/Neurogis44/aurora-files-versions/releases/download/v1.1.1/AuroraFiles-Setup-1.1.1.exe","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@type":"Person","name":"Denis"},"image":"https://auroraapp.ca/img/files/partage.jpg","screenshot":"https://auroraapp.ca/img/files/accueil-fr.webp"}</script>
+<!-- référencement : fin -->
+<link rel="icon" href="../img/files/logo.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Rajdhani:wght@500;600;700&family=Teko:wght@500;600&display=swap">
+<style>
+  /* Les couleurs, les polices et les morceaux du site (thème Carbone d'Aurora), repris de la page d'Aurora Backup. */
+  :root {
+    --ground: #09090b; --panel: #141619; --panel-2: #1a1d22; --edge: #272a31; --edge-2: #383d46;
+    --accent: #ff2340; --accent-hi: #ff5468; --ink: #f2f4f7; --text: #c3c8d0; --dim: #868d97; --warm: #ffb020; --green: #3ddc84;
+    color-scheme: dark;
+  }
+  :root:not([data-lang="en"]) .en { display: none !important; }
+  :root[data-lang="en"] .fr { display: none !important; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(1300px 620px at 50% -240px, rgba(255, 35, 64, .22), transparent 70%),
+      radial-gradient(900px 520px at 105% 32%, rgba(255, 35, 64, .07), transparent 70%),
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, .021) 0 3px, transparent 3px 6px),
+      repeating-linear-gradient(-45deg, rgba(0, 0, 0, .32) 0 3px, transparent 3px 6px),
+      var(--ground);
+    color: var(--text);
+    font: 500 18px/1.6 Rajdhani, "Segoe UI", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: var(--accent-hi); }
+  strong, b { color: var(--ink); font-weight: 600; }
+  h1, h2, h3 { font-family: "Chakra Petch", "Segoe UI", sans-serif; color: var(--ink); margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(44px, 8.4vw, 92px); line-height: .98; letter-spacing: .5px; font-weight: 700; }
+  h2 { font-size: clamp(28px, 4.6vw, 46px); line-height: 1.08; font-weight: 700; }
+  h3 { font-size: clamp(23px, 3vw, 30px); line-height: 1.12; font-weight: 700; }
+  p { margin: 0; }
+  .wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
+  .centre { text-align: center; margin-inline: auto; }
+  .intro { max-width: 760px; display: grid; gap: 14px; }
+
+  /* La barre du haut, collante et translucide : le logo d'Aurora Files, ses sections, le retour vers Aurora. */
+  .barre { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(14px);
+           background: color-mix(in srgb, var(--ground) 90%, transparent); border-bottom: 1px solid var(--edge); }
+  .barre .wrap { display: flex; align-items: center; gap: 18px; height: 64px; }
+  .marque { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+  .marque img { width: 34px; height: 34px; }
+  .marque span { font: 700 19px/1 "Chakra Petch", sans-serif; letter-spacing: 1.8px; }
+  .marque small { font: 600 13px/1 "Chakra Petch", sans-serif; letter-spacing: 2.4px; color: var(--dim); padding-left: 10px; margin-left: 2px; border-left: 1px solid var(--edge-2); }
+  .liens { display: flex; gap: 4px; margin-left: 12px; }
+  .liens a { color: var(--dim); text-decoration: none; font: 600 15px/1 Rajdhani, sans-serif; letter-spacing: .5px; padding: 8px 12px; transition: color .2s; white-space: nowrap; }
+  .liens a:hover { color: var(--ink); }
+  .barre .vide { flex: 1; }
+  .retour { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; white-space: nowrap;
+            font: 600 14px/1 Rajdhani, sans-serif; letter-spacing: .5px; color: var(--ink);
+            padding: 8px 13px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--edge-2); }
+  .retour:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+  .langues { display: flex; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--edge-2); overflow: hidden; }
+  .langues button { font: 600 13px/1 Rajdhani, sans-serif; letter-spacing: .8px; padding: 9px 13px; border: 0; background: transparent; color: var(--dim); cursor: pointer; }
+  .langues button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  @media (max-width: 1240px) { .liens a { padding: 8px 8px; } .retour .long { display: none; } }
+  @media (max-width: 1030px) { .liens { display: none; } }
+  /* Sur un téléphone, le logo et FR/EN seulement, comme la page des skins ; le retour reste au bas de la page. */
+  @media (max-width: 520px) { .retour { display: none; } }
+
+  /* L'étiquette de section, les boutons aux coins coupés. */
+  .tag { display: inline-block; width: fit-content; transform: skewX(-12deg); background: var(--accent); padding: 4px 14px; }
+  .tag span { display: block; transform: skewX(12deg); color: #fff; font: 700 12.5px/1.5 "Chakra Petch", sans-serif; letter-spacing: 1.8px; }
+  .bouton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; cursor: pointer;
+            background: var(--accent); color: #fff; border: 0; font: 600 18px/1 "Chakra Petch", sans-serif; letter-spacing: .4px; padding: 17px 28px;
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
+  .bouton:hover { filter: brightness(1.12); }
+  .bouton svg { width: 20px; height: 20px; flex: none; }
+  .bouton.discret { background: rgba(255, 255, 255, .04); color: var(--ink); box-shadow: inset 0 0 0 1px var(--edge-2); }
+
+  /* Le haut de la page. */
+  .hero { padding-block: clamp(46px, 8vw, 96px) 0; text-align: center; }
+  .hero .intro { max-width: 880px; gap: 22px; }
+  .nouveau { display: inline-flex; align-items: center; gap: 10px; margin-inline: auto; padding: 7px 16px 7px 12px; border-radius: 999px;
+             background: rgba(255, 35, 64, .1); box-shadow: inset 0 0 0 1px rgba(255, 35, 64, .35); color: var(--ink);
+             font: 600 14px/1 "Chakra Petch", sans-serif; letter-spacing: 1.4px; text-decoration: none; }
+  .point { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pouls 2s infinite; }
+  @keyframes pouls { 0% { box-shadow: 0 0 0 0 rgba(255, 35, 64, .65); } 70% { box-shadow: 0 0 0 10px rgba(255, 35, 64, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 35, 64, 0); } }
+  .hero h1 .rouge { color: var(--accent); text-shadow: 0 0 40px rgba(255, 35, 64, .45); }
+  .hero p.lead { font-size: clamp(19px, 2.4vw, 23px); color: var(--text); max-width: 740px; margin-inline: auto; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+  .meta { color: var(--dim); font-size: 15.5px; letter-spacing: .2px; }
+  .meta b { font: 600 21px/1 Teko, sans-serif; color: var(--ink); letter-spacing: .6px; }
+  .faits { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; color: var(--dim); font-size: 16px; }
+  .faits span::before { content: "◆"; color: var(--accent); margin-right: 8px; font-size: 10px; vertical-align: 2px; }
+  .ecran { position: relative; margin: clamp(40px, 6vw, 70px) auto 0; max-width: 1100px; }
+  .ecran .cadre { position: relative; border-radius: 12px; background: #000;
+                  box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 50px 140px -30px rgba(255, 35, 64, .45), 0 36px 90px rgba(0, 0, 0, .7); }
+  @property --angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  .ecran .cadre::before { content: ""; position: absolute; inset: -1.5px; border-radius: 13px; z-index: -1;
+                          background: conic-gradient(from var(--angle), transparent 0 58%, rgba(255, 35, 64, .9) 72%, transparent 86%); animation: tourne 7s linear infinite; }
+  @keyframes tourne { to { --angle: 360deg; } }
+  .ecran .cadre img { width: 100%; border-radius: 12px; }
+  .legende { color: var(--dim); font-size: 15px; margin-top: 16px; text-align: center; }
+
+  /* Les sections. */
+  section { padding-top: clamp(80px, 11vw, 136px); }
+  .entete { display: grid; gap: 16px; justify-items: center; text-align: center; margin-bottom: clamp(36px, 5vw, 56px); }
+  .entete p { color: var(--dim); font-size: clamp(18px, 2.2vw, 21px); max-width: 700px; }
+  .rangee { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(28px, 4.5vw, 56px); align-items: center; }
+  .rangee + .rangee { margin-top: clamp(64px, 9vw, 110px); }
+  .rangee.inverse { grid-template-columns: 1fr 1.4fr; }
+  .rangee.inverse .visuel { order: 2; }
+  .rangee .texte { display: grid; gap: 18px; align-content: start; }
+  .rangee .texte > p { font-size: 19px; }
+  @media (max-width: 900px) { .rangee, .rangee.inverse { grid-template-columns: 1fr; } .rangee.inverse .visuel { order: 0; } }
+  .visuel { perspective: 1600px; }
+  .visuel .capture { position: relative; border-radius: 10px; overflow: hidden;
+                     box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 30px 80px -20px rgba(255, 35, 64, .28), 0 24px 60px rgba(0, 0, 0, .6);
+                     transform: rotateY(var(--pivot, -5deg)) rotateX(1.5deg); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .rangee.inverse .visuel .capture { --pivot: 5deg; }
+  .visuel .capture:hover { transform: none; }
+  .puces { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+  .puces li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; }
+  .puces li::before { content: ""; width: 14px; height: 14px; margin-top: 6px; background: var(--accent);
+                      clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 4px 100%, 0 calc(100% - 4px)); }
+
+  /* Les cartes aux coins coupés. */
+  .carte { position: relative; padding: 22px 22px 24px; background: var(--panel);
+           clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+           display: grid; gap: 10px; align-content: start; }
+  .carte::after { content: ""; position: absolute; left: 0; top: 0; width: 46px; height: 2px; background: var(--accent); }
+  .carte h4 { margin: 0; color: var(--ink); font: 700 19px/1.2 "Chakra Petch", sans-serif; }
+  .carte p { color: var(--dim); font-size: 16.5px; line-height: 1.5; }
+  .carte .icone { width: 38px; height: 38px; color: var(--accent); }
+  .carte .icone svg { width: 38px; height: 38px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  /* Six cartes : trois par rangée sur un grand écran. */
+  .grille { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+
+  /* Installer. */
+  .installer { display: grid; gap: 26px; }
+  .etapes { counter-reset: etape; list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .etapes li { counter-increment: etape; position: relative; padding: 22px 20px 20px 72px; background: var(--panel); min-height: 110px;
+               clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }
+  .etapes li::before { content: counter(etape); position: absolute; left: 20px; top: 20px; width: 38px; height: 38px; display: grid; place-items: center;
+                       font: 600 26px/1 Teko, sans-serif; color: #fff; background: var(--accent);
+                       clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px)); }
+  .etapes p { font-size: 17px; }
+  .avertissement { border-left: 3px solid var(--warm); padding: 14px 18px; background: linear-gradient(90deg, rgba(255, 176, 32, .09), transparent); display: grid; gap: 6px; }
+  .avertissement h4 { margin: 0; color: var(--warm); font: 700 18px/1.2 "Chakra Petch", sans-serif; }
+  code { font: 500 14px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--ink); background: rgba(255, 255, 255, .05); padding: 2px 7px; overflow-wrap: anywhere; }
+  .empreinte { display: grid; gap: 10px; }
+  .empreinte .ligne { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
+  .empreinte code#empreinte { flex: 1 1 520px; padding: 12px 14px; box-shadow: inset 0 0 0 1px var(--edge); word-break: break-all; }
+  .copier { cursor: pointer; border: 0; padding: 0 18px; min-height: 46px; background: rgba(255, 255, 255, .05); color: var(--ink);
+            font: 600 15px/1 Rajdhani, sans-serif; letter-spacing: .5px; box-shadow: inset 0 0 0 1px var(--edge-2); }
+  .copier:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+  .copier.fait { color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+
+  /* Les questions (comme la page des skins). */
+  .questions { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
+  .questions div { background: linear-gradient(180deg, var(--panel-2), var(--panel)); box-shadow: inset 0 0 0 1px var(--edge); padding: 18px 20px; }
+  .questions h3 { font-size: 19px; margin-bottom: 6px; }
+
+  footer { margin-top: clamp(70px, 10vw, 110px); border-top: 1px solid var(--edge); padding-block: 34px 60px; color: var(--dim); font-size: 15.5px; }
+  footer .wrap { display: grid; gap: 10px; }
+  footer p { max-width: 900px; }
+</style>
+</head>
+<body>
+<header class="barre">
+  <div class="wrap">
+    <a class="marque" href="#haut" aria-label="Aurora Files"><img src="../img/files/logo.svg" alt="" width="34" height="34"><span>AURORA</span><small>FILES</small></a>
+    <nav class="liens" aria-label="Sections">
+      <a href="#ce-qu-il-fait"><span class="fr">Ce qu'il fait</span><span class="en">What it does</span></a>
+      <a href="#tes-fichiers-d-abord"><span class="fr">Tes fichiers d'abord</span><span class="en">Your files first</span></a>
+      <a href="#installer"><span class="fr">Installer</span><span class="en">Install</span></a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <div class="vide"></div>
+    <a class="retour" href="../"><span class="fr">‹ Aurora<span class="long">, le moniteur</span></span><span class="en">‹ Aurora<span class="long">, the monitor</span></span></a>
+    <div class="langues" role="group" aria-label="Langue / Language">
+      <button id="btn-fr" type="button" aria-pressed="true">FR</button>
+      <button id="btn-en" type="button" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="haut">
+  <div class="hero">
+    <div class="wrap">
+      <div class="intro centre">
+        <a class="nouveau" href="#installer"><i class="point"></i><span class="fr">NOUVEAU · DE LA FAMILLE D'AURORA · GRATUIT</span><span class="en">NEW · FROM THE AURORA FAMILY · FREE</span></a>
+        <h1><span class="fr">Tes fichiers, <span class="rouge">sous&nbsp;la&nbsp;main.</span></span><span class="en">Your files, <span class="rouge">right&nbsp;at&nbsp;hand.</span></span></h1>
+        <p class="lead">
+          <span class="fr">Aurora Files est un explorateur de fichiers pour Windows, simple et beau&nbsp;: <b>des onglets, deux côtés, l'aperçu de tes fichiers et la recherche sur tout le PC pendant que tu tapes</b>. Supprimer, c'est la corbeille, et tout s'annule. Gratuit, sans compte.</span>
+          <span class="en">Aurora Files is a file explorer for Windows, simple and good-looking: <b>tabs, two sides, a preview of your files and a search of the whole PC as you type</b>. Delete means the Recycle Bin, and everything can be undone. Free, no account.</span>
+        </p>
+        <div class="actions">
+          <a class="bouton" href="https://github.com/Neurogis44/aurora-files-versions/releases/download/v1.1.1/AuroraFiles-Setup-1.1.1.exe">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+            <span class="fr">Télécharger Aurora Files</span><span class="en">Download Aurora Files</span>
+          </a>
+          <a class="bouton discret" href="#ce-qu-il-fait"><span class="fr">Voir ce qu'il fait</span><span class="en">See what it does</span></a>
+        </div>
+        <p class="meta">
+          <span class="fr">Version <b>1.1.1</b> · 8,5&nbsp;Mo · signé par Denis Desbiens · Windows 10&nbsp;et 11</span>
+          <span class="en">Version <b>1.1.1</b> · 8.5&nbsp;MB · signed by Denis Desbiens · Windows 10&nbsp;and 11</span>
+        </p>
+        <div class="faits">
+          <span class="fr">Supprimer, c'est la corbeille</span><span class="en">Delete means the Recycle Bin</span>
+          <span class="fr">Tout s'annule avec Ctrl&nbsp;+&nbsp;Z</span><span class="en">Ctrl&nbsp;+&nbsp;Z undoes everything</span>
+          <span class="fr">À côté de l'Explorateur de Windows, ou à sa place</span><span class="en">Next to Windows File Explorer, or instead of it</span>
+          <span class="fr">Sans compte, sans publicité</span><span class="en">No account, no ads</span>
+        </div>
+      </div>
+      <div class="ecran">
+        <div class="cadre">
+          <img src="../img/files/accueil-fr.webp" data-src-fr="../img/files/accueil-fr.webp" data-src-en="../img/files/accueil-en.webp"
+               data-alt-fr="L'accueil d'Aurora Files : la recherche, tes dossiers, tes disques et ce que tu as ouvert récemment"
+               data-alt-en="Aurora Files' home screen: search, your folders, your drives and what you opened recently"
+               alt="L'accueil d'Aurora Files : la recherche, tes dossiers, tes disques et ce que tu as ouvert récemment" width="1200" height="740">
+        </div>
+        <p class="legende"><span class="fr">Le vrai Aurora Files&nbsp;: dès l'accueil, tes dossiers, tes disques, ce que tu as ouvert récemment, et la recherche.</span><span class="en">The real Aurora Files: right from the home screen, your folders, your drives, what you opened recently, and search.</span></p>
+      </div>
+    </div>
+  </div>
+
+  <section id="ce-qu-il-fait">
+    <div class="wrap">
+      <div class="entete">
+        <div class="tag"><span class="fr">CE QU'IL FAIT</span><span class="en">WHAT IT DOES</span></div>
+        <h2><span class="fr">Simple au premier coup d'œil, puissant au besoin</span><span class="en">Simple at first glance, powerful when you need it</span></h2>
+        <p><span class="fr">Tout ce que tu fais déjà avec tes fichiers, en plus clair. Et quelques outils qui changent tout.</span><span class="en">Everything you already do with your files, made clearer. And a few tools that change everything.</span></p>
+      </div>
+
+      <div class="rangee">
+        <div class="visuel"><div class="capture">
+          <img loading="lazy" src="../img/files/deux-cotes-fr.webp" data-src-fr="../img/files/deux-cotes-fr.webp" data-src-en="../img/files/deux-cotes-en.webp"
+               data-alt-fr="Deux côtés : à gauche les factures de la maison, à droite les photos des vacances, et « Copier à droite »"
+               data-alt-en="Two sides: on the left the house bills, on the right the vacation photos, and “Copy to the right”"
+               alt="Deux côtés : à gauche les factures de la maison, à droite les photos des vacances, et « Copier à droite »" width="1200" height="740">
+        </div></div>
+        <div class="texte">
+          <h3><span class="fr">Des onglets, et deux côtés</span><span class="en">Tabs, and two sides</span></h3>
+          <p><span class="fr">Un onglet par dossier, comme dans ton navigateur. Pour ranger, deux dossiers côte à côte.</span><span class="en">One tab per folder, like in your browser. To tidy up, two folders side by side.</span></p>
+          <ul class="puces">
+            <li><span class="fr">«&nbsp;Copier à droite&nbsp;» ou «&nbsp;Déplacer à droite&nbsp;» d'un clic, ou en glissant.</span><span class="en">“Copy to the right” or “Move to the right” in one click, or by dragging.</span></li>
+            <li><span class="fr">Glisse aussi vers l'Explorateur de Windows et tes programmes, et dans l'autre sens.</span><span class="en">Drag to Windows File Explorer and your programs too, and the other way around.</span></li>
+            <li><span class="fr">Pas assez de place sur la clé&nbsp;? Il le dit avant de commencer, pas au milieu.</span><span class="en">Not enough room on the USB drive? It tells you before it starts, not halfway through.</span></li>
+            <li><span class="fr">Un déplacement vers un autre disque vérifie chaque fichier avant de retirer l'original.</span><span class="en">A move to another drive checks each file before removing the original.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rangee inverse">
+        <div class="visuel"><div class="capture">
+          <img loading="lazy" src="../img/files/apercu-fr.webp" data-src-fr="../img/files/apercu-fr.webp" data-src-en="../img/files/apercu-en.webp"
+               data-alt-fr="Les photos des vacances en vignettes, et l'aperçu de l'aurore boréale sur le côté"
+               data-alt-en="The vacation photos as thumbnails, and the preview of the northern lights on the side"
+               alt="Les photos des vacances en vignettes, et l'aperçu de l'aurore boréale sur le côté" width="1200" height="740">
+        </div></div>
+        <div class="texte">
+          <h3><span class="fr">Vois avant d'ouvrir</span><span class="en">See before you open</span></h3>
+          <p><span class="fr">Choisis un fichier&nbsp;: son aperçu est déjà là, sur le côté.</span><span class="en">Pick a file: its preview is already there, on the side.</span></p>
+          <ul class="puces">
+            <li><span class="fr">Tes photos en grand&nbsp;; les flèches passent à la suivante.</span><span class="en">Your photos, big; the arrow keys go to the next one.</span></li>
+            <li><span class="fr">Les PDF page par page&nbsp;; une vidéo ou un morceau joue sans ouvrir de programme.</span><span class="en">PDFs page by page; a video or a song plays without opening a program.</span></li>
+            <li><span class="fr">Les vignettes de tes photos et de tes vidéos, même celles de OneDrive, sans les télécharger.</span><span class="en">Thumbnails of your photos and videos, even those in OneDrive, without downloading them.</span></li>
+            <li><span class="fr">Ce que contient un dossier ou un .zip, d'un coup d'œil.</span><span class="en">What's inside a folder or a .zip, at a glance.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rangee">
+        <div class="visuel"><div class="capture">
+          <img loading="lazy" src="../img/files/recherche-fr.webp" data-src-fr="../img/files/recherche-fr.webp" data-src-en="../img/files/recherche-en.webp"
+               data-alt-fr="La recherche « facture electricite » : 9 fichiers trouvés sur tout le PC, les mots surlignés, l'endroit sous chaque nom"
+               data-alt-en="Searching “facture electricite”: 9 files found on the whole PC, the words highlighted, the place under each name"
+               alt="La recherche « facture electricite » : 9 fichiers trouvés sur tout le PC, les mots surlignés, l'endroit sous chaque nom" width="1200" height="740">
+        </div></div>
+        <div class="texte">
+          <h3><span class="fr">Trouve un fichier pendant que tu tapes</span><span class="en">Find a file as you type</span></h3>
+          <p><span class="fr">Sur tout le PC, avant même d'avoir fini le mot.</span><span class="en">On the whole PC, before you've even finished the word.</span></p>
+          <ul class="puces">
+            <li><span class="fr">Plusieurs mots, dans n'importe quel ordre, sans te soucier des accents.</span><span class="en">Several words, in any order, without worrying about accents.</span></li>
+            <li><span class="fr">Où et Quand&nbsp;: un disque, un dossier, cette année, l'an dernier.</span><span class="en">Where and When: a drive, a folder, this year, last year.</span></li>
+            <li><span class="fr">Une faute de frappe&nbsp;? «&nbsp;Voulais-tu dire…&nbsp;» te remet sur la piste.</span><span class="en">A typo? “Did you mean…” puts you back on track.</span></li>
+            <li><span class="fr">Les fichiers de Windows et des programmes restent de côté&nbsp;: seulement les tiens.</span><span class="en">Windows and program files are left aside: only yours.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rangee inverse">
+        <div class="visuel"><div class="capture">
+          <img loading="lazy" src="../img/files/taille-fr.webp" data-src-fr="../img/files/taille-fr.webp" data-src-en="../img/files/taille-en.webp"
+               data-alt-fr="Ce qui prend la place sur Windows (C:) : tes fichiers, les programmes, Windows, et chaque dossier avec sa barre"
+               data-alt-en="What takes up space on Windows (C:): your files, programs, Windows, and each folder with its bar"
+               alt="Ce qui prend la place sur Windows (C:) : tes fichiers, les programmes, Windows, et chaque dossier avec sa barre" width="1200" height="740">
+        </div></div>
+        <div class="texte">
+          <h3><span class="fr">Vois ce qui prend la place</span><span class="en">See what takes up space</span></h3>
+          <p><span class="fr">La taille de chaque dossier, toujours à jour. Ton disque est plein&nbsp;? Tu sais pourquoi.</span><span class="en">The size of every folder, always up to date. Your drive is full? You know why.</span></p>
+          <ul class="puces">
+            <li><span class="fr">Trie par taille&nbsp;: chaque dossier montre sa part en barre.</span><span class="en">Sort by size: each folder shows its share as a bar.</span></li>
+            <li><span class="fr">Tout un disque d'un coup d'œil&nbsp;: tes fichiers, les programmes, Windows, la corbeille.</span><span class="en">A whole drive at a glance: your files, programs, Windows, the Recycle Bin.</span></li>
+            <li><span class="fr">Les gros fichiers d'un dossier et de tout ce qu'il contient, le plus gros d'abord.</span><span class="en">The big files of a folder and everything in it, biggest first.</span></li>
+            <li><span class="fr">La liste de tes fichiers se fait une seule fois, en arrière-plan, au ralenti, et attend pendant tes jeux.</span><span class="en">The list of your files is made once, in the background, gently, and waits while you game.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rangee">
+        <div class="visuel"><div class="capture">
+          <img loading="lazy" src="../img/files/ouvrir-fr.webp" data-src-fr="../img/files/ouvrir-fr.webp" data-src-en="../img/files/ouvrir-en.webp"
+               data-alt-fr="Les Réglages : « Tes dossiers s'ouvrent avec Aurora Files », ce qui passe par lui et ce qui reste à Windows"
+               data-alt-en="Settings: “Your folders open with Aurora Files”, what goes through it and what stays with Windows"
+               alt="Les Réglages : « Tes dossiers s'ouvrent avec Aurora Files », ce qui passe par lui et ce qui reste à Windows" width="1200" height="740">
+        </div></div>
+        <div class="texte">
+          <h3><span class="fr">À côté de l'Explorateur, ou à sa place</span><span class="en">Next to File Explorer, or instead of it</span></h3>
+          <p><span class="fr">Il s'installe à côté. Quand tu veux, un réglage lui fait ouvrir tes dossiers.</span><span class="en">It installs alongside. Whenever you like, one setting has it open your folders.</span></p>
+          <ul class="puces">
+            <li><span class="fr">Un double-clic sur un dossier, Win&nbsp;+&nbsp;E, «&nbsp;Afficher dans le dossier&nbsp;»&nbsp;: tout passe par lui.</span><span class="en">Double-clicking a folder, Win&nbsp;+&nbsp;E, “Show in folder”: everything goes through it.</span></li>
+            <li><span class="fr">Un dossier venu de Windows s'ouvre dans un nouvel onglet de la fenêtre déjà ouverte.</span><span class="en">A folder coming from Windows opens in a new tab of the window already open.</span></li>
+            <li><span class="fr">Un clic pour revenir à l'Explorateur de Windows&nbsp;; le désinstaller remet tout comme avant.</span><span class="en">One click to go back to Windows File Explorer; uninstalling it puts everything back as before.</span></li>
+            <li><span class="fr">Seulement pour ton compte&nbsp;: rien n'est installé dans Windows.</span><span class="en">Only for your account: nothing is installed in Windows.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tes-fichiers-d-abord">
+    <div class="wrap">
+      <div class="entete">
+        <div class="tag"><span class="fr">TES FICHIERS D'ABORD</span><span class="en">YOUR FILES FIRST</span></div>
+        <h2><span class="fr">Une fausse manœuvre ne te coûte pas tes photos</span><span class="en">One slip won't cost you your photos</span></h2>
+        <p><span class="fr">Un explorateur touche à tous tes fichiers. Alors il prend ses précautions.</span><span class="en">A file explorer touches all your files. So it plays it safe.</span></p>
+      </div>
+      <div class="grille">
+        <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 7v12h10V7M10 4h4"/></svg></div>
+          <h4><span class="fr">La corbeille d'abord</span><span class="en">The Recycle Bin first</span></h4>
+          <p><span class="fr">Supprimer envoie à la corbeille. Effacer pour de bon&nbsp;? Seulement après une question en rouge, qui dit ce qui sera perdu.</span><span class="en">Delete sends to the Recycle Bin. Erase for good? Only after a question in red that says what will be lost.</span></p></div>
+        <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></div>
+          <h4><span class="fr">Tout s'annule</span><span class="en">Everything can be undone</span></h4>
+          <p><span class="fr">Ctrl&nbsp;+&nbsp;Z défait un déplacement, un nom changé, une copie, une suppression. Ctrl&nbsp;+&nbsp;Y le refait.</span><span class="en">Ctrl&nbsp;+&nbsp;Z undoes a move, a rename, a copy, a deletion. Ctrl&nbsp;+&nbsp;Y redoes it.</span></p></div>
+        <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></div>
+          <h4><span class="fr">Une copie ratée ne gâche rien</span><span class="en">A failed copy spoils nothing</span></h4>
+          <p><span class="fr">Chaque fichier s'écrit à côté, puis prend son nom&nbsp;: une coupure de courant ne laisse jamais un fichier à moitié écrit.</span><span class="en">Each file is written alongside, then takes its name: a power cut never leaves a half-written file.</span></p></div>
+        <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h4><span class="fr">Rien par-dessus sans demander</span><span class="en">Nothing overwritten without asking</span></h4>
+          <p><span class="fr">Le même nom existe déjà&nbsp;? La question vient avant que la copie parte, pas au milieu.</span><span class="en">The same name already exists? The question comes before the copy starts, not halfway.</span></p></div>
+        <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+          <h4><span class="fr">La fenêtre ne gèle jamais</span><span class="en">The window never freezes</span></h4>
+          <p><span class="fr">Lire, chercher, copier, compter&nbsp;: tout se fait en arrière-plan. Un NAS qui ne répond pas&nbsp;? Il le dit, et tu continues.</span><span class="en">Reading, searching, copying, counting: all in the background. A NAS that doesn't answer? It tells you, and you carry on.</span></p></div>
+        <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <h4><span class="fr">Rien n'est envoyé</span><span class="en">Nothing is sent</span></h4>
+          <p><span class="fr">Tes fichiers et leur liste restent chez toi. Seule question posée à Internet&nbsp;: «&nbsp;y a-t-il une nouvelle version&nbsp;?&nbsp;»</span><span class="en">Your files and their list stay home. The only question asked online: “is there a new version?”</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="installer">
+    <div class="wrap installer">
+      <div class="entete">
+        <div class="tag"><span class="fr">INSTALLER</span><span class="en">INSTALL</span></div>
+        <h2><span class="fr">Deux minutes, et c'est fait</span><span class="en">Two minutes, and you're done</span></h2>
+        <p><span class="fr">Sans droits d'administrateur&nbsp;: il s'installe pour toi seulement.</span><span class="en">No administrator rights needed: it installs for you only.</span></p>
+      </div>
+      <ol class="etapes">
+        <li><p><span class="fr"><b>Télécharge</b> l'installeur (8,5&nbsp;Mo).</span><span class="en"><b>Download</b> the installer (8.5&nbsp;MB).</span></p></li>
+        <li><p><span class="fr"><b>Ouvre-le.</b> Windows affiche «&nbsp;Éditeur vérifié&nbsp;: Denis Desbiens&nbsp;».</span><span class="en"><b>Open it.</b> Windows shows “Verified publisher: Denis Desbiens”.</span></p></li>
+        <li><p><span class="fr"><b>C'est prêt&nbsp;:</b> Aurora Files s'ouvre sur ton accueil. Les nouvelles versions arrivent ensuite par un bandeau, en un clic.</span><span class="en"><b>It's ready:</b> Aurora Files opens on your home screen. New versions then arrive through a banner, in one click.</span></p></li>
+      </ol>
+      <div class="actions">
+        <a class="bouton" href="https://github.com/Neurogis44/aurora-files-versions/releases/download/v1.1.1/AuroraFiles-Setup-1.1.1.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+          <span class="fr">Télécharger Aurora Files 1.1.1</span><span class="en">Download Aurora Files 1.1.1</span>
+        </a>
+      </div>
+      <div class="avertissement">
+        <h4><span class="fr">Une version toute neuve</span><span class="en">A brand-new version</span></h4>
+        <p><span class="fr">Les premiers jours, Windows (SmartScreen) peut s'en méfier&nbsp;: clique <b>Informations complémentaires</b>, vérifie le nom de l'éditeur, puis <b>Exécuter quand même</b>.</span><span class="en">In the first days, Windows (SmartScreen) may be wary of it: click <b>More info</b>, check the publisher's name, then <b>Run anyway</b>.</span></p>
+      </div>
+      <div class="empreinte">
+        <p><span class="fr">Pour vérifier le fichier toi-même&nbsp;: clic droit → Propriétés → «&nbsp;Signatures numériques&nbsp;». Ou compare son empreinte, dans PowerShell&nbsp;: <code>Get-FileHash .\AuroraFiles-Setup-1.1.1.exe -Algorithm SHA256</code></span><span class="en">To check the file yourself: right-click → Properties → “Digital Signatures”. Or compare its fingerprint, in PowerShell: <code>Get-FileHash .\AuroraFiles-Setup-1.1.1.exe -Algorithm SHA256</code></span></p>
+        <div class="ligne">
+          <code id="empreinte">AF14BBD497E4B6148B9B75135C1EA59E2D40B27725A6CFA707DEF8E1BC5D0B21</code>
+          <button class="copier" type="button" id="copier"><span class="fr">Copier</span><span class="en">Copy</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="wrap">
+      <div class="entete">
+        <div class="tag"><span>QUESTIONS</span></div>
+        <h2><span class="fr">Les réponses courtes</span><span class="en">The short answers</span></h2>
+      </div>
+      <div class="questions">
+        <div><h3><span class="fr">C'est vraiment gratuit&nbsp;?</span><span class="en">Is it really free?</span></h3>
+          <p><span class="fr">Oui, comme Aurora&nbsp;: sans publicité, sans compte, sans rien à vendre.</span><span class="en">Yes, like Aurora: no ads, no account, nothing to sell.</span></p></div>
+        <div><h3><span class="fr">Il remplace l'Explorateur de Windows&nbsp;?</span><span class="en">Does it replace Windows File Explorer?</span></h3>
+          <p><span class="fr">Seulement si tu le veux. Il s'installe à côté&nbsp;; un réglage lui fait ouvrir tes dossiers, et un clic les rend à l'Explorateur.</span><span class="en">Only if you want. It installs alongside; one setting has it open your folders, and one click hands them back to File Explorer.</span></p></div>
+        <div><h3><span class="fr">Il me faut Aurora&nbsp;?</span><span class="en">Do I need Aurora?</span></h3>
+          <p><span class="fr">Non. Ils sont de la même famille, mais chacun s'installe seul.</span><span class="en">No. They're from the same family, but each installs on its own.</span></p></div>
+        <div><h3><span class="fr">La liste de mes fichiers ralentit mon PC&nbsp;?</span><span class="en">Does the list of my files slow my PC down?</span></h3>
+          <p><span class="fr">Non. Elle se fait une seule fois, au ralenti, puis se tient à jour. Pendant un jeu en plein écran, elle attend.</span><span class="en">No. It's made once, gently, then kept up to date. During a full-screen game, it waits.</span></p></div>
+        <div><h3><span class="fr">Mes fichiers vont-ils sur Internet&nbsp;?</span><span class="en">Do my files go online?</span></h3>
+          <p><span class="fr">Non. Aurora Files les montre et les range, chez toi. Rien n'est envoyé.</span><span class="en">No. Aurora Files shows and organizes them, at home. Nothing is sent.</span></p></div>
+        <div><h3><span class="fr">Et si je le désinstalle&nbsp;?</span><span class="en">What if I uninstall it?</span></h3>
+          <p><span class="fr">Tes fichiers ne bougent pas. S'il ouvrait tes dossiers, l'Explorateur de Windows reprend sa place.</span><span class="en">Your files don't move. If it was opening your folders, Windows File Explorer takes its place back.</span></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><span class="fr">Aurora Files — Explorateur de fichiers · <a href="../">auroraapp.ca</a> · <a href="../">Aurora, le moniteur</a> · <a href="../backup/">Aurora Backup</a> · <a href="#questions">Questions</a> · <a href="../confidentialite/">Confidentialité du site</a> · Comme le reste du site, cette page compte ses visiteurs avec Cloudflare, sans cookie et sans rien qui identifie personne.</span><span class="en">Aurora Files — File explorer · <a href="../">auroraapp.ca</a> · <a href="../">Aurora, the monitor</a> · <a href="../backup/">Aurora Backup</a> · <a href="#questions">Questions</a> · <a href="../confidentialite/?lang=en">Site privacy</a> · Like the rest of the site, this page counts its visitors with Cloudflare, with no cookies and nothing that identifies anyone.</span></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var racine = document.documentElement;
+  var boutons = { fr: document.getElementById('btn-fr'), en: document.getElementById('btn-en') };
+  var titres = { fr: "Aurora Files — explorateur de fichiers gratuit pour Windows", en: "Aurora Files — Free File Explorer for Windows" };
+
+  function appliquer(choix) {
+    racine.setAttribute('data-lang', choix);
+    racine.lang = choix;
+    document.title = titres[choix];
+    boutons.fr.setAttribute('aria-pressed', String(choix === 'fr'));
+    boutons.en.setAttribute('aria-pressed', String(choix === 'en'));
+    document.querySelectorAll('[data-src-' + choix + ']').forEach(function (el) {
+      el.setAttribute('src', el.getAttribute('data-src-' + choix));
+      el.setAttribute('alt', el.getAttribute('data-alt-' + choix) || '');
+    });
+  }
+
+  // Chaque langue a sa propre adresse : le français à la racine, l'anglais sous /en/ (son lien « alternate »). La page
+  // reste dans sa langue, jamais d'après celle du navigateur (comme les autres pages du site). Un lien « ?lang=en » ou
+  // un choix déjà fait (FR, EN) mènent à l'autre adresse.
+  var ici = racine.getAttribute('data-langue-page') === 'en' ? 'en' : 'fr';
+  var lienAutre = document.querySelector('link[rel="alternate"][hreflang="' + (ici === 'en' ? 'fr' : 'en') + '"]');
+  var autre = lienAutre ? new URL(lienAutre.getAttribute('href'), location.href).pathname : null;
+  function retenir(choix) {
+    try { localStorage.setItem('aurora-langue', choix); } catch (e) { /* navigation privée */ }
+  }
+  function aller(choix) {
+    retenir(choix);
+    if (choix !== ici && autre) { location.href = autre + location.hash; }
+  }
+  var demandee = new URLSearchParams(location.search).get('lang');
+  var retenue = null;
+  try { retenue = localStorage.getItem('aurora-langue'); } catch (e) { /* idem */ }
+  var voulue = demandee === 'fr' || demandee === 'en' ? demandee : retenue;
+  if (voulue && voulue !== ici && autre) { location.replace(autre + location.hash); }
+  appliquer(ici);
+  boutons.fr.addEventListener('click', function () { aller('fr'); });
+  boutons.en.addEventListener('click', function () { aller('en'); });
+  // Un navigateur dans l'autre langue, sans choix fait : une pastille propose l'autre version.
+  var langueNavigateur = (navigator.language || 'fr').toLowerCase();
+  var autreLangue = ici === 'fr' ? langueNavigateur.indexOf('fr') !== 0 : langueNavigateur.indexOf('fr') === 0;
+  if (!voulue && autre && autreLangue) {
+    var pastille = document.createElement('a');
+    pastille.href = autre + location.hash;
+    pastille.lang = ici === 'fr' ? 'en' : 'fr';
+    pastille.textContent = ici === 'fr' ? 'English version →' : 'Version française →';
+    pastille.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:1000;padding:10px 18px;border-radius:999px;' +
+      'background:var(--accent,#ff2340);color:#fff;font:600 15px/1.2 Rajdhani,system-ui,sans-serif;text-decoration:none;' +
+      'box-shadow:0 8px 24px rgba(0,0,0,.4)';
+    pastille.addEventListener('click', function () { retenir(ici === 'fr' ? 'en' : 'fr'); });
+    document.body.appendChild(pastille);
+  }
+
+  // L'empreinte de l'installeur, copiée d'un clic.
+  var copier = document.getElementById('copier');
+  copier.addEventListener('click', function () {
+    var texte = document.getElementById('empreinte').textContent.trim();
+    var fini = function () {
+      copier.classList.add('fait');
+      setTimeout(function () { copier.classList.remove('fait'); }, 1600);
+    };
+    if (navigator.clipboard) { navigator.clipboard.writeText(texte).then(fini, function () {}); }
+  });
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "2b2e9afa214040b4842912487d06564f"}'></script>
+</body>
+</html>
