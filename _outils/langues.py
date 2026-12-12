@@ -3,6 +3,9 @@
 Les pages du site sont écrites dans les deux langues (des <span class="fr"> et des <span class="en">) et servies à la
 racine, en français. Ce script, à relancer après chaque modification d'une page (python _outils/langues.py) :
 
+  0. pose dans chaque page française ce qui est pareil partout (12/12/2026) : la barre de la famille en haut, la barre
+     de l'application sur la page d'Aurora, d'Aurora Backup et d'Aurora Files, et le bas de page, entre leurs marques
+     « gabarit : … » (écrits dans _outils/gabarit.py, leur style dans css/site.css) ;
   1. met à jour, dans chaque page française, son titre, sa description, l'aperçu des partages et le bloc de
      référencement entre les marques « référencement : début / fin » : son adresse canonique, celle de l'autre langue
      (hreflang) et sa fiche pour les moteurs de recherche (données structurées : le logiciel, les questions de la FAQ) ;
@@ -30,6 +33,8 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+
+import gabarit
 
 SITE = "https://auroraapp.ca"
 RACINE = pathlib.Path(__file__).resolve().parent.parent
@@ -245,6 +250,7 @@ ETIQUETTES_EN = {
     "Onglets d'Aurora": "Aurora's tabs",
     "La radiographie animée": "The animated X-ray",
     "Le tableau de bord d'Aurora en mouvement": "Aurora's dashboard in motion",
+    **gabarit.ETIQUETTES,
 }
 
 PROTEGE = re.compile(r"<(script|style)\b.*?</\1>", re.S | re.I)
@@ -577,6 +583,7 @@ def main() -> None:
         fin = "\r\n" if "\r\n" in texte else "\n"
         if NOTE_FR not in texte:
             texte = remplacer_un(texte, r"<!doctype html>", "<!doctype html>" + fin + NOTE_FR, "doctype")
+        texte = gabarit.poser(texte, page["source"], fin)
         texte = hors_du_code(texte, lambda morceau: BALISE_MEDIA.sub(lambda m: alt_en_francais(m.group(0)), morceau))
         francaise = entete(texte, page, texte, "fr", fin)
         anglaise = page_anglaise(francaise, page, fin)

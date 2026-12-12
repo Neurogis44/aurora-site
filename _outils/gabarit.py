@@ -1,0 +1,299 @@
+"""Ce qui est pareil sur toutes les pages d'auroraapp.ca (12/12/2026, la refonte du site).
+
+La barre de la famille en haut, la barre de l'application sur la page d'Aurora, d'Aurora Backup et d'Aurora Files, et le
+bas de page sont écrits une seule fois, ici. _outils/langues.py les pose dans chaque page française entre deux marques,
+comme le bloc de référencement, puis fabrique la page anglaise avec le reste : ils ne peuvent plus diverger d'une page à
+l'autre. Leur style est dans css/site.css, ce qui bouge (le menu du téléphone, la section en cours) dans js/site.js.
+
+Les textes sont écrits dans les deux langues (<span class="fr"> et <span class="en">), comme les pages. Les adresses
+commencent par « / » : langues.py les mène aux pages anglaises (« /faq/ » devient « /en/faq/ »).
+"""
+import html
+import re
+
+DEBUT_BARRE = "<!-- gabarit : barre du haut (fabriquée par _outils/langues.py, ne pas modifier ici) -->"
+FIN_BARRE = "<!-- gabarit : fin de la barre du haut -->"
+DEBUT_PIED = "<!-- gabarit : bas de page (fabriqué par _outils/langues.py, ne pas modifier ici) -->"
+FIN_PIED = "<!-- gabarit : fin du bas de page -->"
+STYLE = '<link rel="stylesheet" href="/css/site.css">'
+CODE = '<script src="/js/site.js" defer></script>'
+
+# Les pages de la famille.
+ADRESSES = {
+    "aurora": "/",
+    "backup": "/backup/",
+    "files": "/files/",
+    "skins": "/skins/",
+    "aide": "/faq/",
+}
+NOTES_DE_VERSION = "/#versions-precedentes"
+KOFI = "https://ko-fi.com/auroraapp"
+SUIVRE = [
+    ("Discord", "https://discord.gg/fwftAMTeFK"),
+    ("YouTube", "https://www.youtube.com/@Auroraapp-info"),
+    ("Facebook", "https://www.facebook.com/AuroraMoniteur"),
+    ("AlternativeTo", "https://alternativeto.net/software/aurora-hardware-monitor/about/"),
+]
+
+# Les trois applications : leur logo, leur nom, leur rôle (court dans la barre, long dans le menu du téléphone), et ce
+# qui permet de lire leur version dans leur page (la même ligne que leur fiche pour les moteurs de recherche).
+APPLICATIONS = {
+    "aurora": {
+        "logo": "/favicon.svg",
+        "court": "Aurora",
+        "nom": "Aurora",
+        "role": ("Moniteur de PC", "PC monitor"),
+        "role_long": ("Moniteur de PC", "PC monitor"),
+    },
+    "backup": {
+        "logo": "/img/backup/logo.svg",
+        "court": "Backup",
+        "nom": "Aurora Backup",
+        "role": ("Sauvegarde", "File backup"),
+        "role_long": ("Sauvegarde de tes fichiers", "Backs up your files"),
+    },
+    "files": {
+        "logo": "/img/files/logo.svg",
+        "court": "Files",
+        "nom": "Aurora Files",
+        "role": ("Explorateur", "File explorer"),
+        "role_long": ("Explorateur de fichiers", "File explorer"),
+    },
+}
+
+# Chaque page : l'endroit de la famille où elle est (souligné dans la barre), et, pour la page d'une application, les
+# sections de sa barre (l'endroit de la page, le français, l'anglais).
+PAGES = {
+    "index.html": {
+        "ici": "aurora",
+        "application": "aurora",
+        "sections": [
+            ("#nouveautes", "Nouveautés", "What's new"),
+            ("#visite", "Visite guidée", "Tour"),
+            ("#stream-deck", "Stream Deck", "Stream Deck"),
+            ("#themes", "Thèmes", "Themes"),
+            ("#pourquoi", "Pourquoi Aurora", "Why Aurora"),
+            ("#installer", "Installer", "Install"),
+            ("#versions-precedentes", "Versions", "Versions"),
+        ],
+    },
+    "backup/index.html": {
+        "ici": "backup",
+        "application": "backup",
+        "sections": [
+            ("#ce-qu-elle-fait", "Ce qu'elle fait", "What it does"),
+            ("#rien-n-est-efface", "Rien n'est effacé", "Nothing is deleted"),
+            ("#installer", "Installer", "Install"),
+            ("#questions", "Questions", "Questions"),
+        ],
+    },
+    "files/index.html": {
+        "ici": "files",
+        "application": "files",
+        "sections": [
+            ("#ce-qu-il-fait", "Ce qu'il fait", "What it does"),
+            ("#tes-fichiers-d-abord", "Tes fichiers d'abord", "Your files first"),
+            ("#installer", "Installer", "Install"),
+            ("#questions", "Questions", "Questions"),
+        ],
+    },
+    "faq/index.html": {"ici": "aide"},
+    "skins/index.html": {"ici": "skins"},
+    "presse/index.html": {"ici": None},
+    "conditions/index.html": {"ici": None},
+    "licence/index.html": {"ici": "aurora"},
+    "confidentialite/index.html": {"ici": None},
+    "backup/licence/index.html": {"ici": "backup"},
+    "files/licence/index.html": {"ici": "files"},
+}
+
+COEUR = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 '
+         '21.6 12c-2.1 4.3-9.6 9-9.6 9z"/></svg>')
+FLECHE = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" '
+          'stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>')
+MENU = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
+
+
+def deux(fr: str, en: str) -> str:
+    """Un texte dans les deux langues ; tel quel s'il est le même."""
+    if fr == en:
+        return fr
+    return f'<span class="fr">{fr}</span><span class="en">{en}</span>'
+
+
+def version_de(page_fr: str, source: str) -> str:
+    """La version d'une application, lue dans sa page : la première ligne « Version <b>…</b> », celle sous le bouton de
+    téléchargement du haut (la même que lit sa fiche pour les moteurs de recherche, dans langues.py)."""
+    trouvee = re.search(r"Version <b>([0-9.]+)</b>", page_fr)
+    if not trouvee:
+        raise ValueError(f"{source} : version de l'application introuvable")
+    return trouvee.group(1)
+
+
+def barre(reglage: dict, page_fr: str, source: str, fin: str) -> str:
+    ici = reglage.get("ici")
+    application = reglage.get("application")
+
+    def courant(cle: str) -> str:
+        return ' class="site-ici" aria-current="page"' if cle == ici else ""
+
+    famille = []
+    for cle, app in APPLICATIONS.items():
+        famille.append(
+            f'<a href="{ADRESSES[cle]}"{courant(cle)}><img src="{app["logo"]}" alt="" width="22" height="22">'
+            f'<span class="site-nom"><b>{app["court"]}</b><small>{deux(*app["role"])}</small></span></a>')
+    def simple(cle: str, texte: str) -> str:
+        marque = ' site-ici" aria-current="page' if cle == ici else ""
+        return f'<a class="site-simple{marque}" href="{ADRESSES[cle]}">{texte}</a>'
+
+    simples = [simple("skins", "Skins"), simple("aide", deux("Aide", "Help"))]
+    tiroir = []
+    for cle, app in APPLICATIONS.items():
+        tiroir.append(
+            f'<a href="{ADRESSES[cle]}"{courant(cle)}><img src="{app["logo"]}" alt="" width="28" height="28">'
+            f'<span>{app["nom"]}<small>{deux(*app["role_long"])}</small></span></a>')
+    tiroir += [
+        "<hr>",
+        f'<a href="{ADRESSES["skins"]}"{courant("skins")}>Skins</a>',
+        f'<a href="{ADRESSES["aide"]}"{courant("aide")}>{deux("Aide et questions", "Help and FAQ")}</a>',
+        f'<a href="{KOFI}" rel="noopener">{deux("♥ Offrir un café", "♥ Buy a coffee")}</a>',
+    ]
+    lignes = [
+        f'<header class="site-barre{" site-part" if application else ""}">',
+        '  <div class="site-cadre">',
+        f'    <a class="site-marque" href="/" aria-label="Aurora, l\'accueil"><img src="/favicon.svg" alt="" width="32" '
+        'height="32"><span>AURORA</span></a>',
+        f'    <nav class="site-famille" aria-label="Les applications">',
+        *[f"      {lien}" for lien in famille],
+        '      <span class="site-sep" aria-hidden="true"></span>',
+        *[f"      {lien}" for lien in simples],
+        "    </nav>",
+        '    <div class="site-vide"></div>',
+        f'    <a class="site-kofi" href="{KOFI}" rel="noopener" aria-label="Offrir un café">{COEUR}<span class="site-libelle">'
+        f'{deux("Offrir un café", "Buy a coffee")}</span></a>',
+        '    <div class="site-langues" role="group" aria-label="Langue / Language">',
+        '      <button id="btn-fr" type="button" aria-pressed="true">FR</button>',
+        '      <button id="btn-en" type="button" aria-pressed="false">EN</button>',
+        "    </div>",
+        f'    <button class="site-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-tiroir">'
+        f"{MENU}</button>",
+        "  </div>",
+        '  <nav class="site-tiroir" id="site-tiroir" aria-label="Menu">',
+        *[f"    {lien}" for lien in tiroir],
+        "  </nav>",
+        "</header>",
+    ]
+    if application:
+        app = APPLICATIONS[application]
+        version = version_de(page_fr, source)
+        sections = [f'<a href="{ancre}">{deux(fr, en)}</a>' for ancre, fr, en in reglage["sections"]]
+        lignes += [
+            '<div class="app-barre">',
+            '  <div class="site-cadre">',
+            f'    <a class="app-nom" href="#haut"><img src="{app["logo"]}" alt="" width="26" height="26">{app["nom"]} '
+            f"<small>{html.escape(version)}</small></a>",
+            f'    <nav aria-label="Sur cette page">',
+            *[f"      {lien}" for lien in sections],
+            "    </nav>",
+            '    <div class="site-vide"></div>',
+            f'    <a class="app-telecharger" href="#installer" aria-label="Télécharger">{FLECHE}<span class="site-libelle">'
+            f'{deux("Télécharger", "Download")}</span></a>',
+            "  </div>",
+            "</div>",
+        ]
+    return fin.join(lignes)
+
+
+# Les étiquettes pour les lecteurs d'écran (un attribut ne peut pas avoir deux langues) : langues.py les traduit dans la
+# page anglaise, avec les siennes (ETIQUETTES_EN).
+ETIQUETTES = {
+    "Aurora, l'accueil": "Aurora, home",
+    "Les applications": "The apps",
+    "Sur cette page": "On this page",
+    "Offrir un café": "Buy a coffee",
+    "Télécharger": "Download",
+}
+
+
+def pied(fin: str) -> str:
+    def liste(titre: tuple[str, str], liens: list[str]) -> list[str]:
+        return [
+            "    <div>",
+            f'      <p class="site-titre">{deux(*titre)}</p>',
+            "      <ul>",
+            *[f"        <li>{lien}</li>" for lien in liens],
+            "      </ul>",
+            "    </div>",
+        ]
+
+    applications = [
+        f'<a href="{ADRESSES["aurora"]}">Aurora</a>',
+        f'<a href="{ADRESSES["backup"]}">Aurora Backup</a>',
+        f'<a href="{ADRESSES["files"]}">Aurora Files</a>',
+        f'<a href="{ADRESSES["skins"]}">{deux("Les skins", "The skins")}</a>',
+        f'<a href="{ADRESSES["aurora"]}#stream-deck">{deux("Le module Stream Deck", "The Stream Deck plugin")}</a>',
+    ]
+    aide = [
+        f'<a href="{ADRESSES["aide"]}">{deux("Questions fréquentes", "FAQ")}</a>',
+        f'<a href="{NOTES_DE_VERSION}">{deux("Notes de version", "Release notes")}</a>',
+        f'<a href="mailto:contact@auroraapp.ca">{deux("Écrire à Denis", "Write to Denis")}</a>',
+    ]
+    a_propos = [
+        f'<a href="/presse/">{deux("Trousse de presse", "Press kit")}</a>',
+        'Licences&nbsp;:<br><a href="/licence/">Aurora</a> · <a href="/backup/licence/">Backup</a> · '
+        '<a href="/files/licence/">Files</a>',
+        f'<a href="/conditions/">{deux("Conditions de vente", "Terms of sale")}</a>',
+        f'<a href="/confidentialite/">{deux("Confidentialité", "Privacy")}</a>',
+    ]
+    suivre = [f'<a href="{adresse}" rel="noopener">{nom}</a>' for nom, adresse in SUIVRE]
+    lignes = [
+        '<footer class="site-pied">',
+        '  <div class="site-cadre site-colonnes">',
+        '    <div class="site-qui">',
+        '      <a class="site-marque" href="/"><img src="/favicon.svg" alt="" width="32" height="32"><span>AURORA</span></a>',
+        "      <p>" + deux(
+            "Des logiciels gratuits pour Windows, en mots simples. Faits par Denis, au Québec, sans compte ni publicité.",
+            "Free software for Windows, in plain words. Made by Denis, in Québec, with no account and no ads.") + "</p>",
+        f'      <a class="site-kofi" href="{KOFI}" rel="noopener">{COEUR}{deux("Offrir un café", "Buy a coffee")}</a>',
+        "    </div>",
+        *liste(("Les applications", "The apps"), applications),
+        *liste(("Aide", "Help"), aide),
+        *liste(("À propos", "About"), a_propos),
+        *liste(("Suivre", "Follow"), suivre),
+        "  </div>",
+        '  <div class="site-cadre site-bas">',
+        "    <span>" + deux(
+            "Des projets personnels, gratuits, offerts tels quels et sans garantie (voir leurs licences).",
+            "Personal projects, free, offered as is, with no warranty (see their licences).") + "</span>",
+        "    <span>" + deux(
+            "Ce site compte ses visiteurs avec Cloudflare, sans cookie et sans rien qui identifie personne&nbsp;; les "
+            "applications, elles, n'en savent rien.",
+            "This site counts its visitors with Cloudflare, with no cookies and nothing that identifies anyone; the apps "
+            "themselves know nothing about it.") + "</span>",
+        "  </div>",
+        "</footer>",
+    ]
+    return fin.join(lignes)
+
+
+def remplacer_entre(texte: str, debut: str, fin_marque: str, contenu: str, source: str, fin: str) -> str:
+    motif = re.escape(debut) + r".*?" + re.escape(fin_marque)
+    trouves = re.findall(motif, texte, re.S)
+    if len(trouves) != 1:
+        raise ValueError(f"{source} : les marques « {debut[:30]}… » trouvées {len(trouves)} fois (une seule attendue)")
+    return re.sub(motif, lambda _: debut + fin + contenu + fin + fin_marque, texte, count=1, flags=re.S)
+
+
+def poser(texte: str, source: str, fin: str) -> str:
+    """La page française avec le gabarit à jour : le style et le code communs dans son <head>, sa barre du haut et son
+    bas de page entre leurs marques."""
+    reglage = PAGES.get(source)
+    if reglage is None:
+        raise ValueError(f"{source} : page absente de _outils/gabarit.py (PAGES)")
+    if STYLE not in texte:
+        if texte.count("<style>") != 1:
+            raise ValueError(f"{source} : un seul <style> attendu, pour poser le style commun avant lui")
+        texte = texte.replace("<style>", STYLE + fin + CODE + fin + "<style>")
+    texte = remplacer_entre(texte, DEBUT_BARRE, FIN_BARRE, barre(reglage, texte, source, fin), source, fin)
+    texte = remplacer_entre(texte, DEBUT_PIED, FIN_PIED, pied(fin), source, fin)
+    return texte

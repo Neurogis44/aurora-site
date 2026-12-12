@@ -27,28 +27,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Rajdhani:wght@500;600;700&family=Teko:wght@500;600&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js" defer></script>
 <style>
   /* Les couleurs du site (thème Carbone d'Aurora). */
-  :root {
-    --ground: #09090b;
-    --panel: #141619;
-    --panel-2: #1a1d22;
-    --edge: #272a31;
-    --edge-2: #383d46;
-    --accent: #ff2340;
-    --accent-hi: #ff5468;
-    --accent-soft: rgba(255, 35, 64, .13);
-    --ink: #f2f4f7;
-    --text: #c3c8d0;
-    --dim: #868d97;
-    --green: #3ddc84;
-    color-scheme: dark;
-  }
-  :root:not([data-lang="en"]) .en { display: none !important; }
-  :root[data-lang="en"] .fr { display: none !important; }
-  * { box-sizing: border-box; }
+  
+  
+  
+  
   html { scroll-behavior: smooth; }
-  html, body { margin: 0; }
+  
   body {
     background:
       radial-gradient(1200px 560px at 50% -260px, rgba(255, 35, 64, .2), transparent 70%),
@@ -70,17 +58,14 @@
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
 
   /* Barre du haut */
-  .barre { position: sticky; top: 0; z-index: 5; background: rgba(9, 9, 11, .88); backdrop-filter: blur(8px);
-           border-bottom: 1px solid var(--edge); }
-  .barre .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 60px; }
-  .marque { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none;
-            font: 700 20px "Chakra Petch", sans-serif; letter-spacing: 1px; }
-  .marque img { width: 30px; height: 30px; }
-  .langues { display: flex; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--edge-2); overflow: hidden; }
-  .langues button { background: none; border: 0; color: var(--text); font: 700 14px Rajdhani, sans-serif;
-                    padding: 7px 14px; cursor: pointer; }
-  .langues button[aria-pressed="true"] { background: var(--accent); color: #fff; }
-  .langues button:focus-visible, .bouton:focus-visible, .copier:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  
+  
+  
+  
+  
+  
+  
+   .bouton:focus-visible, .copier:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* Tête de page */
   .tete { padding: 56px 0 28px; }
@@ -147,7 +132,7 @@
                         clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
   code { font: 600 16px Consolas, "Cascadia Mono", monospace; color: var(--ink); background: var(--panel-2);
          padding: 1px 6px; overflow-wrap: anywhere; }
-  .pied { padding: 30px 0 46px; color: var(--dim); font-size: 16px; border-top: 1px solid var(--edge); }
+  
   @media (max-width: 560px) {
     body { font-size: 17px; }
     .tete { padding-top: 36px; }
@@ -156,15 +141,37 @@
 </style>
 </head>
 <body>
-<header class="barre">
-  <div class="wrap">
-    <a class="marque" href="../"><img src="../favicon.svg" alt="" width="30" height="30">AURORA</a>
-    <div class="langues" role="group" aria-label="Langue / Language">
+<!-- gabarit : barre du haut (fabriquée par _outils/langues.py, ne pas modifier ici) -->
+<header class="site-barre">
+  <div class="site-cadre">
+    <a class="site-marque" href="/" aria-label="Aurora, l'accueil"><img src="/favicon.svg" alt="" width="32" height="32"><span>AURORA</span></a>
+    <nav class="site-famille" aria-label="Les applications">
+      <a href="/"><img src="/favicon.svg" alt="" width="22" height="22"><span class="site-nom"><b>Aurora</b><small><span class="fr">Moniteur de PC</span><span class="en">PC monitor</span></small></span></a>
+      <a href="/backup/"><img src="/img/backup/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Backup</b><small><span class="fr">Sauvegarde</span><span class="en">File backup</span></small></span></a>
+      <a href="/files/"><img src="/img/files/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Files</b><small><span class="fr">Explorateur</span><span class="en">File explorer</span></small></span></a>
+      <span class="site-sep" aria-hidden="true"></span>
+      <a class="site-simple" href="/skins/">Skins</a>
+      <a class="site-simple" href="/faq/"><span class="fr">Aide</span><span class="en">Help</span></a>
+    </nav>
+    <div class="site-vide"></div>
+    <a class="site-kofi" href="https://ko-fi.com/auroraapp" rel="noopener" aria-label="Offrir un café"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9z"/></svg><span class="site-libelle"><span class="fr">Offrir un café</span><span class="en">Buy a coffee</span></span></a>
+    <div class="site-langues" role="group" aria-label="Langue / Language">
       <button id="btn-fr" type="button" aria-pressed="true">FR</button>
       <button id="btn-en" type="button" aria-pressed="false">EN</button>
     </div>
+    <button class="site-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-tiroir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
+  <nav class="site-tiroir" id="site-tiroir" aria-label="Menu">
+    <a href="/"><img src="/favicon.svg" alt="" width="28" height="28"><span>Aurora<small><span class="fr">Moniteur de PC</span><span class="en">PC monitor</span></small></span></a>
+    <a href="/backup/"><img src="/img/backup/logo.svg" alt="" width="28" height="28"><span>Aurora Backup<small><span class="fr">Sauvegarde de tes fichiers</span><span class="en">Backs up your files</span></small></span></a>
+    <a href="/files/"><img src="/img/files/logo.svg" alt="" width="28" height="28"><span>Aurora Files<small><span class="fr">Explorateur de fichiers</span><span class="en">File explorer</span></small></span></a>
+    <hr>
+    <a href="/skins/">Skins</a>
+    <a href="/faq/"><span class="fr">Aide et questions</span><span class="en">Help and FAQ</span></a>
+    <a href="https://ko-fi.com/auroraapp" rel="noopener"><span class="fr">♥ Offrir un café</span><span class="en">♥ Buy a coffee</span></a>
+  </nav>
 </header>
+<!-- gabarit : fin de la barre du haut -->
 
 <main>
   <div class="tete">
@@ -476,12 +483,62 @@
   </section>
 </main>
 
-<footer class="pied">
-  <div class="wrap">
-    <span class="fr">Aurora — Moniteur matériel · <a href="../">auroraapp.ca</a> · <a href="../faq/">Questions fréquentes</a> · <a href="../licence/">Licence</a> · <a href="../confidentialite/">Confidentialité</a> · Les textes, captures, logo et vidéos de cette page sont libres d'utilisation pour présenter Aurora. Comme le reste du site, cette page compte ses visiteurs avec Cloudflare, sans cookie et sans rien qui identifie personne.</span>
-    <span class="en">Aurora — Hardware Monitor · <a href="../">auroraapp.ca</a> · <a href="../faq/?lang=en">FAQ</a> · <a href="../licence/">Licence</a> · <a href="../confidentialite/?lang=en">Privacy</a> · The text, screenshots, logo and videos on this page are free to use to present Aurora. Like the rest of the site, this page counts its visitors with Cloudflare, with no cookies and nothing that identifies anyone.</span>
+<div class="site-note">
+  <div class="site-cadre">
+    <p><span class="fr">Les textes, captures, logo et vidéos de cette page sont libres d'utilisation pour présenter Aurora.</span><span class="en">The text, screenshots, logo and videos on this page are free to use to present Aurora.</span></p>
+  </div>
+</div>
+<!-- gabarit : bas de page (fabriqué par _outils/langues.py, ne pas modifier ici) -->
+<footer class="site-pied">
+  <div class="site-cadre site-colonnes">
+    <div class="site-qui">
+      <a class="site-marque" href="/"><img src="/favicon.svg" alt="" width="32" height="32"><span>AURORA</span></a>
+      <p><span class="fr">Des logiciels gratuits pour Windows, en mots simples. Faits par Denis, au Québec, sans compte ni publicité.</span><span class="en">Free software for Windows, in plain words. Made by Denis, in Québec, with no account and no ads.</span></p>
+      <a class="site-kofi" href="https://ko-fi.com/auroraapp" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9z"/></svg><span class="fr">Offrir un café</span><span class="en">Buy a coffee</span></a>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">Les applications</span><span class="en">The apps</span></p>
+      <ul>
+        <li><a href="/">Aurora</a></li>
+        <li><a href="/backup/">Aurora Backup</a></li>
+        <li><a href="/files/">Aurora Files</a></li>
+        <li><a href="/skins/"><span class="fr">Les skins</span><span class="en">The skins</span></a></li>
+        <li><a href="/#stream-deck"><span class="fr">Le module Stream Deck</span><span class="en">The Stream Deck plugin</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">Aide</span><span class="en">Help</span></p>
+      <ul>
+        <li><a href="/faq/"><span class="fr">Questions fréquentes</span><span class="en">FAQ</span></a></li>
+        <li><a href="/#versions-precedentes"><span class="fr">Notes de version</span><span class="en">Release notes</span></a></li>
+        <li><a href="mailto:contact@auroraapp.ca"><span class="fr">Écrire à Denis</span><span class="en">Write to Denis</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">À propos</span><span class="en">About</span></p>
+      <ul>
+        <li><a href="/presse/"><span class="fr">Trousse de presse</span><span class="en">Press kit</span></a></li>
+        <li>Licences&nbsp;:<br><a href="/licence/">Aurora</a> · <a href="/backup/licence/">Backup</a> · <a href="/files/licence/">Files</a></li>
+        <li><a href="/conditions/"><span class="fr">Conditions de vente</span><span class="en">Terms of sale</span></a></li>
+        <li><a href="/confidentialite/"><span class="fr">Confidentialité</span><span class="en">Privacy</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">Suivre</span><span class="en">Follow</span></p>
+      <ul>
+        <li><a href="https://discord.gg/fwftAMTeFK" rel="noopener">Discord</a></li>
+        <li><a href="https://www.youtube.com/@Auroraapp-info" rel="noopener">YouTube</a></li>
+        <li><a href="https://www.facebook.com/AuroraMoniteur" rel="noopener">Facebook</a></li>
+        <li><a href="https://alternativeto.net/software/aurora-hardware-monitor/about/" rel="noopener">AlternativeTo</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-cadre site-bas">
+    <span><span class="fr">Des projets personnels, gratuits, offerts tels quels et sans garantie (voir leurs licences).</span><span class="en">Personal projects, free, offered as is, with no warranty (see their licences).</span></span>
+    <span><span class="fr">Ce site compte ses visiteurs avec Cloudflare, sans cookie et sans rien qui identifie personne&nbsp;; les applications, elles, n'en savent rien.</span><span class="en">This site counts its visitors with Cloudflare, with no cookies and nothing that identifies anyone; the apps themselves know nothing about it.</span></span>
   </div>
 </footer>
+<!-- gabarit : fin du bas de page -->
 
 <script>
 (function () {
