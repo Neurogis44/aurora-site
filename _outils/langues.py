@@ -54,20 +54,20 @@ PAGES = [
     {
         "source": "index.html",
         "chemin": "/",
-        "titre": ("Aurora — Moniteur de PC gratuit pour Windows, en mots simples",
-                  "Aurora — Free PC Monitor for Windows, in Plain Words"),
+        "titre": ("Aurora — Moniteur de PC, sauvegarde et explorateur gratuits pour Windows",
+                  "Aurora — Free PC Monitor, Backup and File Explorer for Windows"),
         "description": (
-            "Aurora surveille ton PC et te dit en mots simples s'il va bien : températures, ventilateurs, disques, FPS, "
-            "mises à jour de Windows. Gratuite, sans compte.",
-            "Aurora watches your PC and tells you in plain words whether it's doing well: temperatures, fans, drives, FPS, "
-            "Windows updates. Free, no account.",
+            "Trois logiciels gratuits pour Windows, faits au Québec : Aurora surveille ton PC, Aurora Backup sauvegarde "
+            "tes fichiers, Aurora Files les range. Sans compte.",
+            "Three free programs for Windows, made in Québec: Aurora watches your PC, Aurora Backup backs up your files, "
+            "Aurora Files keeps them at hand. No account.",
         ),
-        "partage": ("Aurora — ton PC, en clair", "Aurora — your PC, in plain sight"),
+        "partage": ("Aurora — ton PC, en mots simples", "Aurora — your PC, in plain words"),
         "partage_description": (
-            "Ton PC suivi en direct et jour après jour, expliqué en mots simples : sa santé, ce qui a changé, tes jeux, les "
-            "mises à jour de Windows. Gratuite, sans compte, sans publicité.",
-            "Your PC followed live and day after day, explained in plain words: its health, what changed, your games, "
-            "Windows updates. Free, no account, no ads.",
+            "Trois logiciels gratuits pour Windows : Aurora surveille ton PC, Aurora Backup met tes fichiers à l'abri, "
+            "Aurora Files te les met sous la main. Sans compte ni publicité.",
+            "Three free programs for Windows: Aurora watches your PC, Aurora Backup keeps your files safe, Aurora Files "
+            "puts them at your fingertips. No account, no ads.",
         ),
     },
     {
@@ -492,8 +492,9 @@ def bloc_de_referencement(page: dict, page_fr: str, langue: str, fin: str) -> st
     ]
     fiches = []
     if chemin == "/":
-        # Jusqu'au lot C de la refonte, l'accueil est encore la page d'Aurora : il garde sa fiche.
-        fiches = fiche_du_logiciel(page_fr, page, langue) + fiche_du_site(langue)
+        # L'accueil de la famille (depuis la refonte du 12/12/2026) : la fiche du site ; chaque application a la sienne
+        # sur sa page.
+        fiches = fiche_du_site(langue)
     elif chemin == "/aurora/":
         fiches = fiche_du_logiciel(page_fr, page, langue)
     elif chemin == "/faq/":

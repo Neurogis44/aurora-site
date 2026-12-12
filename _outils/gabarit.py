@@ -76,19 +76,7 @@ SECTIONS_D_AURORA = [
     ("/aurora/versions/", "Versions", "Versions"),
 ]
 PAGES = {
-    "index.html": {
-        "ici": "aurora",
-        "application": "aurora",
-        "sections": [
-            ("#nouveautes", "Nouveautés", "What's new"),
-            ("#visite", "Visite guidée", "Tour"),
-            ("#stream-deck", "Stream Deck", "Stream Deck"),
-            ("#themes", "Thèmes", "Themes"),
-            ("#pourquoi", "Pourquoi Aurora", "Why Aurora"),
-            ("#installer", "Installer", "Install"),
-            ("#versions-precedentes", "Versions", "Versions"),
-        ],
-    },
+    "index.html": {"ici": "accueil"},
     "aurora/index.html": {
         "ici": "aurora",
         "application": "aurora",
@@ -183,11 +171,12 @@ def barre(reglage: dict, page_fr: str, source: str, fin: str) -> str:
         f'<a href="{ADRESSES["aide"]}"{courant("aide")}>{deux("Aide et questions", "Help and FAQ")}</a>',
         f'<a href="{KOFI}" rel="noopener">{deux("♥ Offrir un café", "♥ Buy a coffee")}</a>',
     ]
+    accueil = ' aria-current="page"' if ici == "accueil" else ""
     lignes = [
         f'<header class="site-barre{" site-part" if application else ""}">',
         '  <div class="site-cadre">',
-        f'    <a class="site-marque" href="/" aria-label="Aurora, l\'accueil"><img src="/favicon.svg" alt="" width="32" '
-        'height="32"><span>AURORA</span></a>',
+        f'    <a class="site-marque" href="/" aria-label="Aurora, l\'accueil"{accueil}><img src="/favicon.svg" alt="" '
+        'width="32" height="32"><span>AURORA</span></a>',
         f'    <nav class="site-famille" aria-label="Les applications">',
         *[f"      {lien}" for lien in famille],
         '      <span class="site-sep" aria-hidden="true"></span>',
@@ -312,12 +301,141 @@ def pied(fin: str) -> str:
     return fin.join(lignes)
 
 
+# ——— L'accueil de la famille : ses cartes et « Quoi de neuf » se remplissent tout seuls ———
+# Chaque carte lit sur la page de son application sa version, la taille de son installeur et le lien pour le
+# télécharger ; « Quoi de neuf » lit la dernière version de chaque application sur sa page « Versions ». Une nouvelle
+# version mise sur /aurora/, /backup/ ou /files/ met donc aussi l'accueil à jour, au prochain passage de langues.py.
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre",
+        "décembre"]
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November",
+          "December"]
+
+# Tant qu'Aurora Backup et Aurora Files n'ont pas leur page « Versions » (le lot D de la refonte), leur dernière version
+# est écrite ici, d'après leurs notes (docs\versions de chaque projet) et leur date de publication sur GitHub.
+EN_ATTENDANT_LEURS_VERSIONS = {
+    "backup": {
+        "numero": "1.5.1", "date": "2026-12-11",
+        "titre": ("Plus légère, cachée ou ouverte", "Lighter, hidden or open"),
+        "resume": ("La fenêtre est dessinée par le processeur&nbsp;: près de l'horloge, elle ne prend presque plus rien.",
+                   "The window is drawn by the processor: next to the clock, it takes almost nothing."),
+    },
+    "files": {
+        "numero": "1.1", "date": "2026-12-11",
+        "titre": ("Tes dossiers peuvent s'ouvrir avec Aurora Files", "Your folders can open with Aurora Files"),
+        "resume": ("Un dossier double-cliqué, Win + E ou «&nbsp;Ce PC&nbsp;» l'ouvrent, si tu le choisis dans les Réglages.",
+                   "A double-clicked folder, Win + E or “This PC” open it, if you choose so in Settings."),
+    },
+}
+# Le même jour, la plus jeune application d'abord.
+ORDRE_DU_JOUR = {"files": 2, "backup": 1, "aurora": 0}
+
+
+def date_lisible(iso: str) -> str:
+    a, m, j = (int(x) for x in iso.split("-"))
+    return (f'<time datetime="{iso}">'
+            + deux(f"{'1er' if j == 1 else j} {MOIS[m - 1]} {a}", f"{MONTHS[m - 1]} {j}, {a}") + "</time>")
+
+
+def lire_l_application(cle: str) -> dict:
+    """Ce que la carte de l'accueil montre d'une application, lu sur sa page : sa version, sa taille, son lien."""
+    source = ADRESSES[cle].strip("/") + "/index.html"
+    page = (RACINE / source).read_bytes().decode("utf-8")
+    meta = re.search(r"Version <b>([0-9.]+)</b> · ([0-9]+),([0-9]+)&nbsp;Mo · (signée?)\b", page)
+    lien = re.search(r'href="(https://github\.com/Neurogis44/[^"]+/releases/download/[^"]+\.exe)"', page)
+    if not (meta and lien):
+        raise ValueError(f"{source} : version, taille ou lien de téléchargement introuvable pour l'accueil")
+    version = meta.group(1)
+    if version not in lien.group(1):
+        raise ValueError(f"{source} : la version {version} ne correspond pas au lien {lien.group(1)}")
+    return {"version": version, "taille": (meta.group(2), meta.group(3)), "signe": meta.group(4), "lien": lien.group(1)}
+
+
+def telechargement(cle: str, fin: str) -> str:
+    app = APPLICATIONS[cle]
+    lu = lire_l_application(cle)
+    entier, decimale = lu["taille"]
+    lignes = [
+        '<div class="pied-app">',
+        f'  <a class="bouton moyen" href="{ADRESSES[cle]}">{deux("Découvrir " + app["court"], "Discover " + app["court"])}</a>',
+        f'  <a class="telecharger" href="{lu["lien"]}">{FLECHE}{deux("Télécharger", "Download")}</a>',
+        "</div>",
+        '<p class="ligne-meta">' + deux(
+            f'Version <b>{lu["version"]}</b> · {entier},{decimale}&nbsp;Mo · {lu["signe"]}',
+            f'Version <b>{lu["version"]}</b> · {entier}.{decimale}&nbsp;MB · signed') + "</p>",
+    ]
+    return fin.join(lignes)
+
+
+def derniere_version(cle: str) -> dict:
+    """La dernière version d'une application, lue en haut de sa page « Versions » (ou, en attendant, écrite plus haut)."""
+    adresse = ADRESSES[cle] + "versions/"
+    source = adresse.strip("/") + "/index.html"
+    chemin = RACINE / source
+    if not chemin.exists():
+        donnees = dict(EN_ATTENDANT_LEURS_VERSIONS[cle])
+        donnees["lien"] = ADRESSES[cle]
+        return donnees
+    page = chemin.read_bytes().decode("utf-8")
+    m = re.search(r'<details class="version" id="([^"]+)"[^>]*>\s*<summary><span class="numero">([^<]+)</span>'
+                  r'<time datetime="([0-9-]+)">.*?</time><h2 class="titre"><span class="fr">(.*?)</span>'
+                  r'<span class="en">(.*?)</span>.*?<small><span class="fr">(.*?)</span><span class="en">(.*?)</span></small>',
+                  page, re.S)
+    if not m:
+        raise ValueError(f"{source} : sa dernière version est illisible pour l'accueil")
+    return {"numero": m.group(2), "date": m.group(3), "lien": f"{adresse}#{m.group(1)}",
+            "titre": (m.group(4), m.group(5)), "resume": (m.group(6), m.group(7))}
+
+
+def quoi_de_neuf(fin: str) -> str:
+    entrees = sorted(((cle, derniere_version(cle)) for cle in APPLICATIONS),
+                     key=lambda e: (e[1]["date"], ORDRE_DU_JOUR[e[0]]), reverse=True)
+    lignes = ['<div class="journal">']
+    for cle, v in entrees:
+        app = APPLICATIONS[cle]
+        titre = [t.rstrip(".") for t in v["titre"]]
+        lignes.append(
+            f'  <a class="entree" href="{v["lien"]}">{date_lisible(v["date"])}'
+            f'<img src="{app["logo"]}" alt="" width="40" height="40"><span class="quoi"><small>{app["nom"]} {v["numero"]}</small>'
+            f'<b>{deux(*titre)}</b><span>{deux(*v["resume"])}</span></span><span class="fleche" aria-hidden="true">›</span></a>')
+    lignes.append("</div>")
+    avec_versions = [cle for cle in APPLICATIONS if (RACINE / ADRESSES[cle].strip("/") / "versions" / "index.html").exists()]
+    if len(avec_versions) == 1:
+        nom = APPLICATIONS[avec_versions[0]]["nom"]
+        lignes.append(f'<p class="apres-journal"><a class="lien-suite" href="{ADRESSES[avec_versions[0]]}versions/">'
+                      f'{deux(f"Toutes les versions d'{nom} →", f"Every version of {nom} →")}</a></p>')
+    elif avec_versions:
+        liens = " · ".join(f'<a href="{ADRESSES[cle]}versions/">{APPLICATIONS[cle]["nom"]}</a>' for cle in avec_versions)
+        lignes.append(f'<p class="apres-journal">{deux("Toutes les versions&nbsp;:", "Every version:")} {liens}</p>')
+    return fin.join(lignes)
+
+
+def marques(quoi: str) -> tuple[str, str]:
+    return (f"<!-- gabarit : {quoi} (fabriqué par _outils/langues.py, ne pas modifier ici) -->",
+            f"<!-- gabarit : fin de {quoi} -->")
+
+
+def remplir_l_accueil(texte: str, source: str, fin: str) -> str:
+    for cle in APPLICATIONS:
+        debut, fin_marque = marques(f"la carte d'{APPLICATIONS[cle]['nom']}")
+        texte = remplacer_entre(texte, debut, fin_marque, telechargement(cle, fin), source, fin)
+    debut, fin_marque = marques("quoi de neuf")
+    return remplacer_entre(texte, debut, fin_marque, quoi_de_neuf(fin), source, fin)
+
+
 def remplacer_entre(texte: str, debut: str, fin_marque: str, contenu: str, source: str, fin: str) -> str:
-    motif = re.escape(debut) + r".*?" + re.escape(fin_marque)
+    """Le contenu entre deux marques, en retrait comme la première (la barre et le bas de page sont au bord de la page ;
+    les cartes de l'accueil, dans leur colonne)."""
+    motif = r"([ \t]*)" + re.escape(debut) + r".*?" + re.escape(fin_marque)
     trouves = re.findall(motif, texte, re.S)
     if len(trouves) != 1:
         raise ValueError(f"{source} : les marques « {debut[:30]}… » trouvées {len(trouves)} fois (une seule attendue)")
-    return re.sub(motif, lambda _: debut + fin + contenu + fin + fin_marque, texte, count=1, flags=re.S)
+
+    def poser_le_contenu(m: re.Match) -> str:
+        retrait = m.group(1)
+        lignes = [retrait + ligne if ligne else ligne for ligne in contenu.split(fin)]
+        return retrait + debut + fin + fin.join(lignes) + fin + retrait + fin_marque
+
+    return re.sub(motif, poser_le_contenu, texte, count=1, flags=re.S)
 
 
 def poser(texte: str, source: str, fin: str) -> str:
@@ -332,4 +450,6 @@ def poser(texte: str, source: str, fin: str) -> str:
         texte = texte.replace("<style>", STYLE + fin + CODE + fin + "<style>")
     texte = remplacer_entre(texte, DEBUT_BARRE, FIN_BARRE, barre(reglage, texte, source, fin), source, fin)
     texte = remplacer_entre(texte, DEBUT_PIED, FIN_PIED, pied(fin), source, fin)
+    if source == "index.html":
+        texte = remplir_l_accueil(texte, source, fin)
     return texte

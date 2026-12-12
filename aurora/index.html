@@ -1389,7 +1389,7 @@
     var id = decodeURIComponent(location.hash.slice(1));
     if (!id) { return; }
     if (/^depuis-|^semaines$|^versions-precedentes$/.test(id)) {
-      location.replace(new URL('versions/' + location.hash, location.href).href);
+      location.replace(new URL('versions/' + location.search + location.hash, location.href).href);
       return;
     }
     if (ANCIENNES[id]) {
