@@ -672,6 +672,14 @@ def main() -> None:
         jour = datetime.date.fromtimestamp(source.stat().st_mtime).isoformat()
         plan.append((page["chemin"], jour))
 
+    # La page « introuvable » (404.html, 13/12/2026) : seulement son gabarit, la barre, le bas de page et les polices.
+    # Elle change de langue sur place (une seule page pour /… et /en/…) et n'a rien à faire dans sitemap.xml.
+    introuvable = RACINE / "404.html"
+    texte = introuvable.read_bytes().decode("utf-8")
+    fin = "\r\n" if "\r\n" in texte else "\n"
+    texte = gabarit.poser(texte, "404.html", fin)
+    print(f"404.html : {'écrite' if ecrire_si_change(introuvable, texte) else 'inchangée'}")
+
     lignes = ['<?xml version="1.0" encoding="UTF-8"?>',
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for chemin, jour in plan:

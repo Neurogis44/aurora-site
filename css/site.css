@@ -131,11 +131,16 @@ html:has(.app-barre) { scroll-padding-top: 70px; }
 .app-nom small { font: 600 19px/1 Teko, "Segoe UI", sans-serif; color: var(--dim); letter-spacing: .6px; padding-top: 3px; }
 .app-barre nav { display: flex; gap: 2px; margin-left: 16px; overflow-x: auto; scrollbar-width: none; }
 .app-barre nav a {
-  color: var(--dim); text-decoration: none; font: 600 15px/1 Rajdhani, sans-serif; letter-spacing: .5px;
+  position: relative; color: var(--dim); text-decoration: none; font: 600 15px/1 Rajdhani, sans-serif; letter-spacing: .5px;
   padding: 8px 10px; white-space: nowrap; border-radius: 6px; transition: color .2s, background .2s;
 }
 .app-barre nav a:hover { color: var(--ink); }
 .app-barre nav a.site-ici { color: var(--ink); background: rgba(255, 255, 255, .06); }
+/* La section où l'on est : un trait rouge sous son nom (13/12/2026 ; avant, le fond gris seul passait inaperçu). */
+.app-barre nav a.site-ici::after {
+  content: ""; position: absolute; left: 10px; right: 10px; bottom: 1px; height: 2px; border-radius: 2px;
+  background: var(--accent); box-shadow: 0 0 10px rgba(255, 35, 64, .6);
+}
 .app-telecharger {
   display: inline-flex; align-items: center; gap: 8px; flex: none; text-decoration: none; background: var(--accent); color: #fff;
   font: 600 15px/1 "Chakra Petch", "Segoe UI", sans-serif; letter-spacing: .3px; padding: 10px 16px;
@@ -146,8 +151,41 @@ html:has(.app-barre) { scroll-padding-top: 70px; }
 .app-barre nav { --fondu-g: 0px; --fondu-d: 0px; mask-image: linear-gradient(to right, transparent, #000 var(--fondu-g), #000 calc(100% - var(--fondu-d)), transparent); }
 .app-barre nav.site-suite-a-gauche { --fondu-g: 28px; }
 .app-barre nav.site-suite-a-droite { --fondu-d: 28px; }
-@media (max-width: 1100px) { .app-barre nav a { padding: 8px 8px; } .app-telecharger .site-libelle { display: none; } .app-telecharger { padding: 10px 12px; } }
-@media (max-width: 760px) { .app-barre nav { display: none; } }
+@media (max-width: 1100px) {
+  .app-barre nav a { padding: 8px 8px; }
+  .app-barre nav a.site-ici::after { left: 8px; right: 8px; }
+  .app-telecharger .site-libelle { display: none; }
+  .app-telecharger { padding: 10px 12px; }
+}
+/* Sur un téléphone, la barre garde ses liens : une bande qu'on glisse du doigt (13/12/2026 ; avant, elle les cachait).
+   Le nom de l'application laisse sa place à son logo seul. */
+@media (max-width: 760px) {
+  .app-barre .site-cadre { gap: 8px; }
+  .app-barre nav { margin-left: 2px; }
+  .app-nom { font-size: 0; gap: 0; }
+  .app-nom small { display: none; }
+}
+
+/* ——— Le bouton « Remonter en haut », sur toutes les pages (13/12/2026) ———
+   js/site.js le pose ; il apparaît après un écran et demi de défilement, en bas à droite. */
+.site-remonter {
+  position: fixed; z-index: 40; width: 46px; height: 46px; display: grid; place-items: center; padding: 0; cursor: pointer;
+  right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
+  color: var(--ink); background: color-mix(in srgb, #0e0f12 86%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--edge-2); border-radius: 10px; box-shadow: 0 10px 28px rgba(0, 0, 0, .45);
+  opacity: 0; visibility: hidden; transform: translateY(10px);
+  transition: opacity .25s, transform .25s, visibility .25s, border-color .2s, color .2s;
+}
+.site-remonter.visible { opacity: 1; visibility: visible; transform: none; }
+.site-remonter:hover, .site-remonter:focus-visible { border-color: var(--accent); color: #fff; outline: none; }
+.site-remonter svg { width: 22px; height: 22px; }
+/* La pastille « English version → » (un navigateur dans l'autre langue) est dans le même coin : le bouton monte au-dessus. */
+.site-remonter.au-dessus { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 58px); }
+@media (prefers-reduced-motion: reduce) { .site-remonter { transition: none; } }
+@media print { .site-remonter { display: none; } }
+/* Un texte seulement pour les lecteurs d'écran. */
+.site-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ——— Ce qu'une page ajoute au-dessus du bas de page (une précision sur ses skins, sa licence…) ——— */
 .site-note {

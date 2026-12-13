@@ -1,6 +1,6 @@
-/* Ce qui bouge dans le gabarit d'auroraapp.ca (12/12/2026, la refonte du site) : le menu ☰ du téléphone et, sur la page
-   d'une application, la section où l'on est soulignée dans sa barre. Le choix de la langue reste dans le code de chaque
-   page (ses boutons FR et EN sont dans la barre du haut). */
+/* Ce qui bouge dans le gabarit d'auroraapp.ca (12/12/2026, la refonte du site) : le menu ☰ du téléphone, sur la page
+   d'une application la section où l'on est soulignée dans sa barre, et le bouton « Remonter en haut » (13/12/2026). Le
+   choix de la langue reste dans le code de chaque page (ses boutons FR et EN sont dans la barre du haut). */
 (function () {
   // Le menu du téléphone : le bouton ☰ ouvre et ferme la liste ; un lien choisi la referme.
   var bouton = document.querySelector('.site-menu');
@@ -66,4 +66,40 @@
     if (!attendu) { attendu = true; requestAnimationFrame(suivre); }
   }, { passive: true });
   suivre();
+})();
+
+/* Le bouton « Remonter en haut », sur toutes les pages : il n'apparaît qu'après un écran et demi de défilement, donc
+   jamais sur une page courte. */
+(function () {
+  var bouton = document.createElement('button');
+  bouton.type = 'button';
+  bouton.className = 'site-remonter';
+  bouton.innerHTML =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" ' +
+    'stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>' +
+    '<span class="site-cache"><span class="fr">Remonter en haut</span><span class="en">Back to top</span></span>';
+  document.body.appendChild(bouton);
+
+  bouton.addEventListener('click', function () {
+    var doux = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: doux ? 'smooth' : 'auto' });
+    // Le clavier repart du haut, lui aussi.
+    var haut = document.querySelector('.site-marque');
+    if (haut) { haut.focus({ preventScroll: true }); }
+  });
+
+  // La pastille « English version → » (posée par le code de la page, avant celui-ci) est dans le même coin : le bouton
+  // se place au-dessus.
+  var pastille = document.querySelector('body > a[lang]');
+  if (pastille && getComputedStyle(pastille).position === 'fixed') { bouton.classList.add('au-dessus'); }
+
+  var attendu = false;
+  function regarder() {
+    attendu = false;
+    bouton.classList.toggle('visible', window.scrollY > window.innerHeight * 1.5);
+  }
+  window.addEventListener('scroll', function () {
+    if (!attendu) { attendu = true; requestAnimationFrame(regarder); }
+  }, { passive: true });
+  regarder();
 })();

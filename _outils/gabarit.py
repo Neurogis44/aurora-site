@@ -3,7 +3,9 @@
 La barre de la famille en haut, la barre de l'application sur la page d'Aurora, d'Aurora Backup et d'Aurora Files, et le
 bas de page sont écrits une seule fois, ici. _outils/langues.py les pose dans chaque page française entre deux marques,
 comme le bloc de référencement, puis fabrique la page anglaise avec le reste : ils ne peuvent plus diverger d'une page à
-l'autre. Leur style est dans css/site.css, ce qui bouge (le menu du téléphone, la section en cours) dans js/site.js.
+l'autre. Leur style est dans css/site.css, ce qui bouge (le menu du téléphone, la section en cours, le bouton « Remonter
+en haut ») dans js/site.js. Les polices sont celles du site lui-même, dans /polices/ (_outils/polices.py) : plus aucune
+page ne les demande à Google (13/12/2026).
 
 Les textes sont écrits dans les deux langues (<span class="fr"> et <span class="en">), comme les pages. Les adresses
 commencent par « / » : langues.py les mène aux pages anglaises (« /faq/ » devient « /en/faq/ »).
@@ -20,6 +22,14 @@ DEBUT_PIED = "<!-- gabarit : bas de page (fabriqué par _outils/langues.py, ne p
 FIN_PIED = "<!-- gabarit : fin du bas de page -->"
 STYLE = '<link rel="stylesheet" href="/css/site.css">'
 CODE = '<script src="/js/site.js" defer></script>'
+# Les polices, servies par le site : celles de toutes les pages, et celles des skins pour la page qui les montre.
+POLICES = '<link rel="stylesheet" href="/polices/polices.css">'
+POLICES_DES_SKINS = '<link rel="stylesheet" href="/polices/skins.css">'
+# Les anciens liens vers Google Fonts (une page qui en aurait encore un le perd au prochain passage).
+GOOGLE_FONTS = re.compile(
+    r'[ \t]*<link rel="preconnect" href="https://fonts\.(?:googleapis|gstatic)\.com"(?: crossorigin)?>\r?\n'
+    r'|[ \t]*<link rel="stylesheet" href="https://fonts\.googleapis\.com/css2\?[^"]*">\r?\n'
+)
 
 # Les pages de la famille.
 ADRESSES = {
@@ -130,13 +140,16 @@ PAGES = {
         "version_depuis": "files/index.html",
     },
     "faq/index.html": {"ici": "aide"},
-    "skins/index.html": {"ici": "skins"},
+    "skins/index.html": {"ici": "skins", "polices_des_skins": True},
     "presse/index.html": {"ici": None},
     "conditions/index.html": {"ici": None},
     "licence/index.html": {"ici": "aurora"},
     "confidentialite/index.html": {"ici": None},
     "backup/licence/index.html": {"ici": "backup"},
     "files/licence/index.html": {"ici": "files"},
+    # La page « introuvable » : GitHub Pages la montre pour toute adresse qui n'existe pas. Seulement son gabarit : ni
+    # page anglaise (elle change de langue sur place), ni référencement, ni place dans sitemap.xml.
+    "404.html": {"ici": None},
 }
 
 COEUR = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 '
@@ -450,6 +463,14 @@ def poser(texte: str, source: str, fin: str) -> str:
         if texte.count("<style>") != 1:
             raise ValueError(f"{source} : un seul <style> attendu, pour poser le style commun avant lui")
         texte = texte.replace("<style>", STYLE + fin + CODE + fin + "<style>")
+    # Les polices du site, juste avant le style commun ; plus de Google Fonts.
+    texte = GOOGLE_FONTS.sub("", texte)
+    polices = [POLICES] + ([POLICES_DES_SKINS] if reglage.get("polices_des_skins") else [])
+    for lien in polices:
+        if lien not in texte:
+            texte = texte.replace(STYLE, lien + fin + STYLE, 1)
+    if "fonts.googleapis.com" in texte or "fonts.gstatic.com" in texte:
+        raise ValueError(f"{source} : un lien vers Google Fonts que le gabarit ne sait pas retirer")
     texte = remplacer_entre(texte, DEBUT_BARRE, FIN_BARRE, barre(reglage, texte, source, fin), source, fin)
     texte = remplacer_entre(texte, DEBUT_PIED, FIN_PIED, pied(fin), source, fin)
     if source == "index.html":

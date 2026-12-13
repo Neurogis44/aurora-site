@@ -1,0 +1,239 @@
+<!doctype html>
+<!-- La page « introuvable » d'auroraapp.ca (13/12/2026). GitHub Pages la montre pour toute adresse qui n'existe pas, en
+     français comme en anglais (/en/…) : elle change de langue sur place, et tous ses liens commencent par « / », car
+     elle peut s'afficher à n'importe quelle adresse. Sa barre, son bas de page et ses polices sont posés par
+     _outils/langues.py (gabarit) ; elle n'a pas de page anglaise ni de place dans sitemap.xml. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page introuvable — Aurora</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#09090b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/polices/polices.css">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js" defer></script>
+<style>
+  body {
+    background:
+      radial-gradient(1200px 560px at 50% -260px, rgba(255, 35, 64, .2), transparent 70%),
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, .021) 0 3px, transparent 3px 6px),
+      repeating-linear-gradient(-45deg, rgba(0, 0, 0, .32) 0 3px, transparent 3px 6px),
+      var(--ground);
+    color: var(--text);
+    font: 500 18px/1.6 Rajdhani, "Segoe UI", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  a { color: var(--accent-hi); }
+  b { color: var(--ink); font-weight: 600; }
+  h1, h2 { font-family: "Chakra Petch", "Segoe UI", sans-serif; color: var(--ink); margin: 0; text-wrap: balance; }
+  p { margin: 0; }
+  .wrap { width: min(980px, 100% - 32px); margin-inline: auto; }
+
+  .perdu { padding-block: clamp(40px, 8vw, 90px) 10px; text-align: center; display: grid; justify-items: center; gap: 18px; }
+  /* Le grand « 404 », seulement un dessin : le texte qui compte est dessous. */
+  .chiffres {
+    font: 700 clamp(96px, 20vw, 190px)/.85 "Chakra Petch", "Segoe UI", sans-serif; letter-spacing: 4px;
+    background: linear-gradient(180deg, var(--accent-hi), var(--accent) 45%, #5a0d18);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 34px rgba(255, 35, 64, .35));
+    user-select: none;
+  }
+  .tag {
+    display: inline-block; font: 700 13px "Chakra Petch", sans-serif; letter-spacing: 2px; color: #fff;
+    background: var(--accent); padding: 4px 12px; clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  }
+  .perdu h1 { font-size: clamp(32px, 5.6vw, 52px); line-height: 1.05; }
+  .perdu .lead { font-size: clamp(18px, 2.2vw, 21px); max-width: 620px; }
+  .adresse {
+    max-width: 100%; font: 600 16px/1.4 Consolas, "Cascadia Mono", monospace; color: var(--ink);
+    background: var(--panel); box-shadow: inset 0 0 0 1px var(--edge); padding: 9px 14px; border-radius: 6px;
+    overflow-wrap: anywhere;
+  }
+  .adresse s { color: var(--dim); text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+
+  .ou-aller { margin-top: clamp(34px, 6vw, 54px); display: grid; gap: 16px; }
+  .ou-aller h2 { font-size: 15px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--dim); text-align: center; }
+  .cartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .carte {
+    display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 4px 14px; padding: 18px 18px;
+    text-decoration: none; color: var(--text); background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    box-shadow: inset 0 0 0 1px var(--edge); transition: box-shadow .2s, transform .2s;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  }
+  .carte:hover, .carte:focus-visible { box-shadow: inset 0 0 0 1px var(--accent); transform: translateY(-2px); outline: none; }
+  .carte img { grid-row: span 2; width: 44px; height: 44px; }
+  .carte b { font: 700 19px/1.15 "Chakra Petch", "Segoe UI", sans-serif; }
+  .carte span.role { font-size: 16px; color: var(--dim); line-height: 1.25; }
+  .autres { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 26px; font-size: 17px; }
+  .autres a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--edge-2); }
+  .autres a:hover { color: var(--ink); border-color: var(--accent); }
+
+  @media (max-width: 760px) {
+    .cartes { grid-template-columns: 1fr; }
+    body { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+<!-- gabarit : barre du haut (fabriquée par _outils/langues.py, ne pas modifier ici) -->
+<header class="site-barre">
+  <div class="site-cadre">
+    <a class="site-marque" href="/" aria-label="Aurora, l'accueil"><img src="/favicon.svg" alt="" width="32" height="32"><span>AURORA</span></a>
+    <nav class="site-famille" aria-label="Les applications">
+      <a href="/aurora/"><img src="/favicon.svg" alt="" width="22" height="22"><span class="site-nom"><b>Aurora</b><small><span class="fr">Moniteur de PC</span><span class="en">PC monitor</span></small></span></a>
+      <a href="/backup/"><img src="/img/backup/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Backup</b><small><span class="fr">Sauvegarde</span><span class="en">File backup</span></small></span></a>
+      <a href="/files/"><img src="/img/files/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Files</b><small><span class="fr">Explorateur</span><span class="en">File explorer</span></small></span></a>
+      <span class="site-sep" aria-hidden="true"></span>
+      <a class="site-simple" href="/skins/">Skins</a>
+      <a class="site-simple" href="/faq/"><span class="fr">Aide</span><span class="en">Help</span></a>
+    </nav>
+    <div class="site-vide"></div>
+    <a class="site-kofi" href="https://ko-fi.com/auroraapp" rel="noopener" aria-label="Offrir un café"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9z"/></svg><span class="site-libelle"><span class="fr">Offrir un café</span><span class="en">Buy a coffee</span></span></a>
+    <div class="site-langues" role="group" aria-label="Langue / Language">
+      <button id="btn-fr" type="button" aria-pressed="true">FR</button>
+      <button id="btn-en" type="button" aria-pressed="false">EN</button>
+    </div>
+    <button class="site-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-tiroir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="site-tiroir" id="site-tiroir" aria-label="Menu">
+    <a href="/aurora/"><img src="/favicon.svg" alt="" width="28" height="28"><span>Aurora<small><span class="fr">Moniteur de PC</span><span class="en">PC monitor</span></small></span></a>
+    <a href="/backup/"><img src="/img/backup/logo.svg" alt="" width="28" height="28"><span>Aurora Backup<small><span class="fr">Sauvegarde de tes fichiers</span><span class="en">Backs up your files</span></small></span></a>
+    <a href="/files/"><img src="/img/files/logo.svg" alt="" width="28" height="28"><span>Aurora Files<small><span class="fr">Explorateur de fichiers</span><span class="en">File explorer</span></small></span></a>
+    <hr>
+    <a href="/skins/">Skins</a>
+    <a href="/faq/"><span class="fr">Aide et questions</span><span class="en">Help and FAQ</span></a>
+    <a href="https://ko-fi.com/auroraapp" rel="noopener"><span class="fr">♥ Offrir un café</span><span class="en">♥ Buy a coffee</span></a>
+  </nav>
+</header>
+<!-- gabarit : fin de la barre du haut -->
+
+<main id="haut">
+  <div class="wrap">
+    <div class="perdu">
+      <div class="chiffres" aria-hidden="true">404</div>
+      <div class="tag"><span class="fr">PAGE INTROUVABLE</span><span class="en">PAGE NOT FOUND</span></div>
+      <h1><span class="fr">Cette page n'existe pas.</span><span class="en">This page doesn't exist.</span></h1>
+      <p class="lead"><span class="fr">Le lien est peut-être vieux, ou une lettre s'est glissée dans l'adresse. Rien de grave&nbsp;: tout le reste du site est là.</span><span class="en">The link may be old, or a typo slipped into the address. Nothing serious: the rest of the site is right here.</span></p>
+      <p class="adresse" id="adresse"><s>auroraapp.ca/</s></p>
+    </div>
+
+    <div class="ou-aller">
+      <h2><span class="fr">Où aller</span><span class="en">Where to go</span></h2>
+      <div class="cartes">
+        <a class="carte" href="/aurora/"><img src="/favicon.svg" alt="" width="44" height="44"><b>Aurora</b><span class="role"><span class="fr">Moniteur de PC</span><span class="en">PC monitor</span></span></a>
+        <a class="carte" href="/backup/"><img src="/img/backup/logo.svg" alt="" width="44" height="44"><b>Aurora Backup</b><span class="role"><span class="fr">Sauvegarde de tes fichiers</span><span class="en">Backs up your files</span></span></a>
+        <a class="carte" href="/files/"><img src="/img/files/logo.svg" alt="" width="44" height="44"><b>Aurora Files</b><span class="role"><span class="fr">Explorateur de fichiers</span><span class="en">File explorer</span></span></a>
+      </div>
+      <p class="autres">
+        <a href="/"><span class="fr">L'accueil</span><span class="en">Home</span></a>
+        <a href="/faq/"><span class="fr">Aide et questions</span><span class="en">Help and FAQ</span></a>
+        <a href="/skins/">Skins</a>
+        <a href="/aurora/versions/"><span class="fr">Les versions d'Aurora</span><span class="en">Aurora's versions</span></a>
+      </p>
+    </div>
+  </div>
+</main>
+
+<!-- gabarit : bas de page (fabriqué par _outils/langues.py, ne pas modifier ici) -->
+<footer class="site-pied">
+  <div class="site-cadre site-colonnes">
+    <div class="site-qui">
+      <a class="site-marque" href="/"><img src="/favicon.svg" alt="" width="32" height="32"><span>AURORA</span></a>
+      <p><span class="fr">Des logiciels gratuits pour Windows, en mots simples, sans compte ni publicité.</span><span class="en">Free software for Windows, in plain words, with no account and no ads.</span></p>
+      <a class="site-kofi" href="https://ko-fi.com/auroraapp" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9z"/></svg><span class="fr">Offrir un café</span><span class="en">Buy a coffee</span></a>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">Les applications</span><span class="en">The apps</span></p>
+      <ul>
+        <li><a href="/aurora/">Aurora</a></li>
+        <li><a href="/backup/">Aurora Backup</a></li>
+        <li><a href="/files/">Aurora Files</a></li>
+        <li><a href="/skins/"><span class="fr">Les skins</span><span class="en">The skins</span></a></li>
+        <li><a href="/aurora/#stream-deck"><span class="fr">Le module Stream Deck</span><span class="en">The Stream Deck plugin</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">Aide</span><span class="en">Help</span></p>
+      <ul>
+        <li><a href="/faq/"><span class="fr">Questions fréquentes</span><span class="en">FAQ</span></a></li>
+        <li><span class="fr">Notes de version&nbsp;:</span><span class="en">Release notes:</span><br><a href="/aurora/versions/">Aurora</a> · <a href="/backup/versions/">Backup</a> · <a href="/files/versions/">Files</a></li>
+        <li><a href="mailto:contact@auroraapp.ca"><span class="fr">Écrire à Denis</span><span class="en">Write to Denis</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">À propos</span><span class="en">About</span></p>
+      <ul>
+        <li><a href="/presse/"><span class="fr">Trousse de presse</span><span class="en">Press kit</span></a></li>
+        <li>Licences&nbsp;:<br><a href="/licence/">Aurora</a> · <a href="/backup/licence/">Backup</a> · <a href="/files/licence/">Files</a></li>
+        <li><a href="/conditions/"><span class="fr">Conditions de vente</span><span class="en">Terms of sale</span></a></li>
+        <li><a href="/confidentialite/"><span class="fr">Confidentialité</span><span class="en">Privacy</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">Suivre</span><span class="en">Follow</span></p>
+      <ul>
+        <li><a href="https://discord.gg/fwftAMTeFK" rel="noopener">Discord</a></li>
+        <li><a href="https://www.youtube.com/@Auroraapp-info" rel="noopener">YouTube</a></li>
+        <li><a href="https://www.facebook.com/AuroraMoniteur" rel="noopener">Facebook</a></li>
+        <li><a href="https://alternativeto.net/software/aurora-hardware-monitor/about/" rel="noopener">AlternativeTo</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-cadre site-bas">
+    <span><span class="fr">Des projets personnels, gratuits, offerts tels quels et sans garantie (voir leurs licences).</span><span class="en">Personal projects, free, offered as is, with no warranty (see their licences).</span></span>
+    <span><span class="fr">Ce site compte ses visiteurs avec Cloudflare, sans cookie et sans rien qui identifie personne&nbsp;; les applications, elles, n'en savent rien.</span><span class="en">This site counts its visitors with Cloudflare, with no cookies and nothing that identifies anyone; the apps themselves know nothing about it.</span></span>
+  </div>
+</footer>
+<!-- gabarit : fin du bas de page -->
+
+<script>
+(function () {
+  var racine = document.documentElement;
+  var boutons = { fr: document.getElementById('btn-fr'), en: document.getElementById('btn-en') };
+  var titres = { fr: 'Page introuvable — Aurora', en: 'Page not found — Aurora' };
+
+  // Cette page répond pour toutes les adresses qui n'existent pas, françaises comme anglaises (/en/…). Elle se met dans
+  // la langue de l'adresse ; sinon dans celle déjà choisie sur le site ; sinon dans celle du navigateur. FR et EN la
+  // changent sur place, sans quitter la page, et le choix est retenu comme ailleurs sur le site.
+  var chemin = location.pathname;
+  var retenue = null;
+  try { retenue = localStorage.getItem('aurora-langue'); } catch (e) { /* navigation privée */ }
+  var navigateur = (navigator.language || 'fr').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en';
+  var choix = /^\/en(\/|$)/.test(chemin) ? 'en' : (retenue === 'fr' || retenue === 'en' ? retenue : navigateur);
+
+  // L'adresse demandée, barrée : le visiteur voit s'il y a une faute dedans.
+  var montree = chemin;
+  try { montree = decodeURI(montree); } catch (e) { /* adresse mal formée : telle quelle */ }
+  if (montree.length > 90) { montree = montree.slice(0, 88) + '…'; }
+  document.querySelector('#adresse s').textContent = 'auroraapp.ca' + montree;
+
+  // Les liens du site : vers les pages anglaises (/en/…) quand la page est en anglais.
+  var liens = Array.prototype.slice.call(document.querySelectorAll('a[href^="/"]'));
+  liens.forEach(function (lien) { lien.dataset.fr = lien.getAttribute('href').replace(/^\/en(\/|$)/, '/'); });
+
+  function appliquer(langue) {
+    racine.setAttribute('data-lang', langue);
+    racine.lang = langue;
+    document.title = titres[langue];
+    boutons.fr.setAttribute('aria-pressed', String(langue === 'fr'));
+    boutons.en.setAttribute('aria-pressed', String(langue === 'en'));
+    liens.forEach(function (lien) {
+      var fr = lien.dataset.fr;
+      lien.setAttribute('href', langue === 'en' ? '/en' + fr : fr);
+    });
+  }
+  function retenir(langue) {
+    try { localStorage.setItem('aurora-langue', langue); } catch (e) { /* idem */ }
+  }
+  appliquer(choix);
+  boutons.fr.addEventListener('click', function () { retenir('fr'); appliquer('fr'); });
+  boutons.en.addEventListener('click', function () { retenir('en'); appliquer('en'); });
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "2b2e9afa214040b4842912487d06564f"}'></script>
+</body>
+</html>

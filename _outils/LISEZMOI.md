@@ -37,3 +37,21 @@ deux langues sont dans `PAGES`, en haut du script. Une nouvelle page du site s'y
 Chaque langue a sa propre adresse : la page reste dans sa langue (jamais d'après celle du navigateur : les robots des
 moteurs de recherche lisent en anglais), les boutons FR et EN mènent à l'autre adresse, un lien « ?lang=en » ou un
 choix déjà fait aussi, et une pastille propose l'autre version à un navigateur dans l'autre langue.
+
+La page « introuvable » (`404.html`, à la racine) fait exception : GitHub Pages la montre pour toute adresse qui
+n'existe pas, française ou anglaise. `langues.py` y pose seulement le gabarit (barre, bas de page, polices) ; elle change
+de langue sur place, n'a pas de page anglaise et n'entre pas dans `sitemap.xml`. Ses liens commencent tous par « / ».
+
+## `polices.py` : les polices du site
+
+Les polices (Chakra Petch, Rajdhani, Teko, et celles des skins pour la page des skins) sont servies par le site
+lui-même, dans `polices/`, depuis le 13/12/2026 : plus aucune page ne les demande à Google. `gabarit.py` pose leur lien
+dans chaque page et retire tout lien vers Google Fonts. À relancer seulement pour ajouter une famille (un nouveau skin :
+l'ajouter dans `FEUILLES`, en haut du script) :
+
+```
+python _outils/polices.py
+```
+
+Il garde seulement les alphabets du français et de l'anglais, vérifie que chaque famille est sous licence SIL Open Font
+License et écrit leurs licences dans `polices/LICENCES.txt`.
