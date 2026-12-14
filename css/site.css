@@ -220,6 +220,12 @@ html:has(.app-barre) { scroll-padding-top: 70px; }
 .site-pied .site-qui { display: grid; gap: 14px; align-content: start; font-size: 16.5px; max-width: 360px; }
 .site-pied .site-qui p { margin: 0; }
 .site-pied .site-qui .site-kofi { width: fit-content; }
+/* « par Norylis Technologies » sous AURORA et le « © » de la ligne du bas (13/12/2026) : seulement dans le bas de page. */
+.site-pied .site-par {
+  display: block; margin-top: 6px; font: 600 11px/1 "Chakra Petch", "Segoe UI", sans-serif;
+  letter-spacing: 1.6px; text-transform: uppercase; color: var(--dim);
+}
+.site-pied .site-droits { color: var(--text); font-weight: 600; }
 .site-bas {
   display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; padding-block: 18px 40px;
   border-top: 1px solid var(--edge); font-size: 14.5px;

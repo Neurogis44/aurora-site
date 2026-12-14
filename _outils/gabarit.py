@@ -159,6 +159,12 @@ FLECHE = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 MENU = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
 
 
+# La signature de son entreprise (13/12/2026, maquette approuvée) : seulement dans le bas de page, jamais dans la
+# barre du haut. Tant que Norylis Technologies n'est pas immatriculée, les licences, les conditions et la
+# confidentialité restent au nom de Denis.
+DROITS = '<b class="site-droits">© 2026 Denis Desbiens · Norylis Technologies.</b> '
+
+
 def deux(fr: str, en: str) -> str:
     """Un texte dans les deux langues ; tel quel s'il est le même."""
     if fr == en:
@@ -308,7 +314,8 @@ def pied(fin: str) -> str:
         '<footer class="site-pied">',
         '  <div class="site-cadre site-colonnes">',
         '    <div class="site-qui">',
-        '      <a class="site-marque" href="/"><img src="/favicon.svg" alt="" width="32" height="32"><span>AURORA</span></a>',
+        '      <a class="site-marque" href="/"><img src="/favicon.svg" alt="" width="32" height="32"><span>AURORA'
+        '<small class="site-par">' + deux("par Norylis Technologies", "by Norylis Technologies") + '</small></span></a>',
         "      <p>" + deux(
             "Des logiciels gratuits pour Windows, en mots simples, sans compte ni publicité.",
             "Free software for Windows, in plain words, with no account and no ads.") + "</p>",
@@ -321,8 +328,8 @@ def pied(fin: str) -> str:
         "  </div>",
         '  <div class="site-cadre site-bas">',
         "    <span>" + deux(
-            "Des projets personnels, gratuits, offerts tels quels et sans garantie (voir leurs licences).",
-            "Personal projects, free, offered as is, with no warranty (see their licences).") + "</span>",
+            DROITS + "Des projets personnels, gratuits, offerts tels quels et sans garantie (voir leurs licences).",
+            DROITS + "Personal projects, free, offered as is, with no warranty (see their licences).") + "</span>",
         "    <span>" + deux(
             "Ce site compte ses visiteurs avec Cloudflare, sans cookie et sans rien qui identifie personne&nbsp;; les "
             "applications, elles, n'en savent rien.",
