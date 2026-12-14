@@ -123,6 +123,12 @@
   blockquote.mot { margin: 14px 0 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--accent); max-width: 860px; }
   blockquote.mot p { color: var(--ink); font-size: 19px; }
   blockquote.mot cite { display: block; margin-top: 10px; color: var(--dim); font-style: normal; font-weight: 600; }
+  .norylis-presse { margin-top: 34px; display: grid; gap: 12px; max-width: 860px; }
+  .norylis-presse img {
+    display: block; width: 100%; height: auto; border-radius: 14px;
+    box-shadow: 0 0 0 1px var(--edge-2), 0 18px 44px rgba(0, 0, 0, .45);
+  }
+  .norylis-presse .liens { display: flex; flex-wrap: wrap; gap: 10px; }
 
   ul.puces { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
   ul.puces li { position: relative; padding-left: 22px; }
@@ -476,6 +482,13 @@
           <span class="en">Aurora is made by Denis, a Quebecer who has been building his own PCs for years. Without being a programmer, he develops it with the Claude AI: the AI writes the code, he decides what Aurora should do and tests it on his machines.</span>
         </p>
         <button class="copier" type="button"><span class="fr">Copier</span><span class="en">Copy</span></button>
+      </div>
+      <!-- La bannière de Norylis Technologies (13/12/2026), entière, à télécharger. -->
+      <div class="norylis-presse">
+        <h3>Norylis Technologies</h3>
+        <p><span class="fr">Aurora, Aurora Backup et Aurora Files sont faites par Norylis Technologies. Sa bannière, à reprendre telle quelle&nbsp;:</span><span class="en">Aurora, Aurora Backup and Aurora Files are made by Norylis Technologies. Its banner, to use as is:</span></p>
+        <img src="/img/norylis/banniere.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Norylis Technologies — Innover, créer, bâtir demain." data-alt-fr="Norylis Technologies — Innover, créer, bâtir demain." data-alt-en="Norylis Technologies — Innovate, create, build tomorrow.">
+        <div class="liens"><a class="bouton discret" href="/img/norylis/banniere.webp" download="norylis-technologies.webp"><span class="fr">Bannière</span><span class="en">Banner</span> WebP 1672&nbsp;×&nbsp;941</a></div>
       </div>
     </div>
   </section>

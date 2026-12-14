@@ -226,6 +226,14 @@
   .mot .signe b { display: block; font: 700 17px/1.2 "Chakra Petch", sans-serif; }
   .mot .signe small { color: var(--dim); font-size: 15px; }
   .mot .signe .site-cie { color: var(--text); }
+  .norylis { margin: 0 0 clamp(22px, 3vw, 34px); display: grid; gap: 14px; }
+  .norylis picture {
+    display: block; border-radius: 18px; overflow: hidden; background: #000;
+    box-shadow: 0 0 0 1px var(--edge-2), 0 24px 60px rgba(0, 0, 0, .5), 0 0 70px rgba(255, 35, 64, .12);
+  }
+  .norylis img { display: block; width: 100%; height: auto; }
+  .norylis figcaption { text-align: center; color: var(--dim); font-size: 17px; text-wrap: balance; }
+  .norylis figcaption b { color: var(--ink); font-weight: 600; }
   .mot .cote { display: grid; gap: 14px; }
   .mot .cote h3 { font-size: 22px; }
   .mot .cote p { color: var(--dim); font-size: 17px; }
@@ -432,6 +440,14 @@
   <!-- ——— Le mot de Denis, et un coup de main ——— -->
   <section id="pourquoi">
     <div class="wrap">
+      <!-- La bannière de Norylis Technologies (13/12/2026), découpée : le logo et la devise ; plus serrée sur un téléphone. -->
+      <figure class="norylis revele">
+        <picture>
+          <source media="(max-width: 640px)" srcset="/img/norylis/bande-telephone.webp" width="1210" height="440">
+          <img src="/img/norylis/bande.webp" width="1672" height="530" loading="lazy" decoding="async" alt="Norylis Technologies — Innover, créer, bâtir demain." data-alt-fr="Norylis Technologies — Innover, créer, bâtir demain." data-alt-en="Norylis Technologies — Innovate, create, build tomorrow.">
+        </picture>
+        <figcaption><span class="fr">Aurora, Aurora Backup et Aurora Files sont faites par <b>Norylis Technologies</b>.</span><span class="en">Aurora, Aurora Backup and Aurora Files are made by <b>Norylis Technologies</b>.</span></figcaption>
+      </figure>
       <div class="mot revele">
         <blockquote>
           <p><span class="fr">J'ai longtemps monté mes propres PC, et j'ai toujours voulu savoir ce qui se passe dedans — pas avec des colonnes de chiffres, mais en mots simples. Aurora, c'est l'outil que je voulais pour moi. Backup et Files sont venus de la même envie.</span><span class="en">I built my own PCs for years, and I always wanted to know what goes on inside — not with columns of numbers, but in plain words. Aurora is the tool I wanted for myself. Backup and Files came from the same wish.</span></p>
