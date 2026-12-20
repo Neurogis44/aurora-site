@@ -36,6 +36,8 @@ ADRESSES = {
     "aurora": "/aurora/",
     "backup": "/backup/",
     "files": "/files/",
+    # La page « Aurora pour les gamers » (20/12/2026, maquette approuvée) : en anglais à /en/gaming/ (langues.py).
+    "jeux": "/jeux/",
     "skins": "/skins/",
     "aide": "/faq/",
 }
@@ -140,6 +142,7 @@ PAGES = {
         "version_depuis": "files/index.html",
     },
     "faq/index.html": {"ici": "aide"},
+    "jeux/index.html": {"ici": "jeux"},
     "skins/index.html": {"ici": "skins", "polices_des_skins": True},
     "presse/index.html": {"ici": None},
     "conditions/index.html": {"ici": None},
@@ -197,7 +200,7 @@ def barre(reglage: dict, page_fr: str, source: str, fin: str) -> str:
         marque = ' site-ici" aria-current="page' if cle == ici else ""
         return f'<a class="site-simple{marque}" href="{ADRESSES[cle]}">{texte}</a>'
 
-    simples = [simple("skins", "Skins"), simple("aide", deux("Aide", "Help"))]
+    simples = [simple("jeux", "Gamers"), simple("skins", "Skins"), simple("aide", deux("Aide", "Help"))]
     tiroir = []
     for cle, app in APPLICATIONS.items():
         tiroir.append(
@@ -205,6 +208,7 @@ def barre(reglage: dict, page_fr: str, source: str, fin: str) -> str:
             f'<span>{app["nom"]}<small>{deux(*app["role_long"])}</small></span></a>')
     tiroir += [
         "<hr>",
+        f'<a href="{ADRESSES["jeux"]}"{courant("jeux")}>{deux("Aurora pour les gamers", "Aurora for gamers")}</a>',
         f'<a href="{ADRESSES["skins"]}"{courant("skins")}>Skins</a>',
         f'<a href="{ADRESSES["aide"]}"{courant("aide")}>{deux("Aide et questions", "Help and FAQ")}</a>',
         f'<a href="{KOFI}" rel="noopener">{deux("♥ Offrir un café", "♥ Buy a coffee")}</a>',
@@ -293,6 +297,7 @@ def pied(fin: str) -> str:
         f'<a href="{ADRESSES["aurora"]}">Aurora</a>',
         f'<a href="{ADRESSES["backup"]}">Aurora Backup</a>',
         f'<a href="{ADRESSES["files"]}">Aurora Files</a>',
+        f'<a href="{ADRESSES["jeux"]}">{deux("Aurora pour les gamers", "Aurora for gamers")}</a>',
         f'<a href="{ADRESSES["skins"]}">{deux("Les skins", "The skins")}</a>',
         f'<a href="{ADRESSES["aurora"]}#stream-deck">{deux("Le module Stream Deck", "The Stream Deck plugin")}</a>',
     ]

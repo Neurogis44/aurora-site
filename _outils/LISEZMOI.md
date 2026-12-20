@@ -31,6 +31,10 @@ Seulement les pages déjà en ligne telles qu'elles sont dans le dépôt, et seu
 dernière annonce (leurs empreintes sont gardées dans `_outils/indexnow-annonces.json`, à enregistrer dans le dépôt). La
 clé IndexNow est le fichier `743404afabe1bffc6ef75c519cc83979.txt` à la racine : publique par nature, ne pas l'effacer.
 
+Une page anglaise garde le même chemin sous `en/`, sauf celles de `CHEMINS_EN` (en haut du script) : la page
+« Aurora pour les gamers », `/jeux/`, est `/en/gaming/` en anglais (20/12/2026). `404.html` fait la même chose dans son
+code.
+
 **Ne jamais modifier une page de `en/` à la main** : elle est refaite à chaque passage. Les titres et descriptions des
 deux langues sont dans `PAGES`, en haut du script. Une nouvelle page du site s'y ajoute aussi.
 

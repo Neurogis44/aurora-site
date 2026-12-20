@@ -125,6 +125,25 @@ PAGES = [
         ),
     },
     {
+        "source": "jeux/index.html",
+        "chemin": "/jeux/",
+        "titre": ("Aurora pour les gamers — tes FPS et tes saccades, expliqués",
+                  "Aurora for gamers — your FPS and stutters, explained"),
+        "description": (
+            "FPS, 1 % bas, saccades : Aurora te dit ce qui plafonne tes images et ce qui s'est passé avant un plantage. "
+            "Gratuite, pour Windows.",
+            "FPS, 1% lows, stutters: Aurora tells you what caps your frames and what happened before a crash. Free, for "
+            "Windows.",
+        ),
+        "partage": ("Aurora — tes FPS, expliqués", "Aurora — your FPS, explained"),
+        "partage_description": (
+            "Un compteur te dit combien. Aurora te dit pourquoi : ce qui plafonne tes images, d'où viennent les "
+            "saccades, ce qui s'est passé avant un plantage. Gratuite, sans compte.",
+            "A counter tells you how many. Aurora tells you why: what caps your frames, where stutters come from, what "
+            "happened before a crash. Free, no account.",
+        ),
+    },
+    {
         "source": "skins/index.html",
         "chemin": "/skins/",
         "titre": ("Skins pour Aurora — habille ton moniteur de PC", "Skins for Aurora — dress up your PC monitor"),
@@ -377,8 +396,27 @@ def remplacer_un(texte: str, motif: str, par: str, quoi: str) -> str:
     return re.sub(motif, lambda _: par, texte, count=1, flags=re.S)
 
 
+# Les pages dont l'adresse anglaise a son propre nom (20/12/2026) : « /jeux/ » en français, « /en/gaming/ » en anglais,
+# une adresse qu'on peut dire dans une vidéo. Les autres pages gardent le même chemin sous /en/. La page « introuvable »
+# (404.html) fait la même chose dans son code.
+CHEMINS_EN = {"/jeux/": "/gaming/"}
+
+
+def chemin_anglais(chemin: str) -> str:
+    """Le chemin d'une page française, vu de sa page anglaise (sans le « /en » du début)."""
+    for francais, anglais in CHEMINS_EN.items():
+        if chemin.startswith(francais):
+            return anglais + chemin[len(francais):]
+    return chemin
+
+
+def fichier_anglais(source: str) -> str:
+    """Le fichier de la page anglaise, sous en/ (« jeux/index.html » devient « en/gaming/index.html »)."""
+    return "en" + chemin_anglais("/" + source)
+
+
 def adresse(chemin: str, langue: str) -> str:
-    return SITE + ("/en" + chemin if langue == "en" else chemin)
+    return SITE + ("/en" + chemin_anglais(chemin) if langue == "en" else chemin)
 
 
 def fiche_du_logiciel(page_fr: str, page: dict, langue: str) -> list[dict]:
@@ -570,7 +608,7 @@ def lien_anglais(url: str, chemin_page: str) -> str:
     absolu = urllib.parse.urlsplit(urllib.parse.urljoin(SITE + chemin_page, url))
     chemin, requete = absolu.path, absolu.query
     if chemin.endswith("/") or chemin.endswith(".html"):
-        chemin = "/en" + chemin
+        chemin = "/en" + chemin_anglais(chemin)
         requete = "&".join(morceau for morceau in requete.split("&") if morceau and not morceau.startswith("lang="))
     return urllib.parse.urlunsplit(("", "", chemin, requete, absolu.fragment))
 
@@ -666,7 +704,7 @@ def main() -> None:
         texte = hors_du_code(texte, lambda morceau: BALISE_MEDIA.sub(lambda m: alt_en_francais(m.group(0)), morceau))
         francaise = entete(texte, page, texte, "fr", fin)
         anglaise = page_anglaise(francaise, page, fin)
-        cible = RACINE / "en" / page["source"]
+        cible = RACINE / fichier_anglais(page["source"])
         for chemin, contenu in ((source, francaise), (cible, anglaise)):
             print(f"{chemin.relative_to(RACINE)} : {'écrite' if ecrire_si_change(chemin, contenu) else 'inchangée'}")
         jour = datetime.date.fromtimestamp(source.stat().st_mtime).isoformat()
@@ -732,7 +770,7 @@ def annoncer() -> None:
     for page in PAGES:
         for langue in ("fr", "en"):
             url = adresse(page["chemin"], langue)
-            fichier = ("en/" if langue == "en" else "") + page["source"]
+            fichier = fichier_anglais(page["source"]) if langue == "en" else page["source"]
             depot = subprocess.run(["git", "show", f"HEAD:{fichier}"], cwd=RACINE, capture_output=True, check=True).stdout
             if lire_en_ligne(url) != depot:
                 print(f"{url} : pas encore en ligne telle qu'au dépôt, pas annoncée")

@@ -1,0 +1,511 @@
+<!doctype html>
+<!-- Page anglaise fabriquée par _outils/langues.py à partir de /jeux/ (la page française, écrite dans les deux langues) : la modifier là, puis relancer le script. -->
+<html lang="en" data-lang="en" data-langue-page="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aurora for gamers — your FPS and stutters, explained</title>
+<meta name="description" content="FPS, 1% lows, stutters: Aurora tells you what caps your frames and what happened before a crash. Free, for Windows.">
+<meta name="theme-color" content="#09090b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aurora — your FPS, explained">
+<meta property="og:description" content="A counter tells you how many. Aurora tells you why: what caps your frames, where stutters come from, what happened before a crash. Free, no account.">
+<meta property="og:image" content="https://auroraapp.ca/img/v1/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- référencement : début (fabriqué par _outils/langues.py, ne pas modifier ici) -->
+<link rel="canonical" href="https://auroraapp.ca/en/gaming/">
+<link rel="alternate" hreflang="fr" href="https://auroraapp.ca/jeux/">
+<link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/gaming/">
+<link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/jeux/">
+<meta property="og:url" content="https://auroraapp.ca/en/gaming/">
+<meta property="og:site_name" content="Aurora">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_CA">
+<!-- référencement : fin -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="/polices/polices.css">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js" defer></script>
+<style>
+  /* La page « Aurora pour les gamers » (20/12/2026, maquette approuvée) : ce qu'Aurora fait pendant et après tes parties.
+     Le style de la page d'Aurora (Carbone : fibre de carbone, rouge vif, coins coupés). */
+  :root { --theme: #ff2340; }
+  html { scroll-behavior: smooth; }
+  body {
+    background:
+      radial-gradient(1300px 620px at 50% -240px, rgba(255, 35, 64, .22), transparent 70%),
+      radial-gradient(900px 520px at 105% 32%, rgba(255, 35, 64, .07), transparent 70%),
+      radial-gradient(900px 520px at -5% 62%, rgba(255, 35, 64, .05), transparent 70%),
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, .021) 0 3px, transparent 3px 6px),
+      repeating-linear-gradient(-45deg, rgba(0, 0, 0, .32) 0 3px, transparent 3px 6px),
+      var(--ground);
+    color: var(--text);
+    font: 500 18px/1.6 Rajdhani, "Segoe UI", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: var(--accent-hi); }
+  strong, b { color: var(--ink); font-weight: 600; }
+  h1, h2, h3 { font-family: "Chakra Petch", "Segoe UI", sans-serif; color: var(--ink); margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(44px, 8.4vw, 88px); line-height: .98; letter-spacing: .5px; font-weight: 700; }
+  h2 { font-size: clamp(28px, 4.6vw, 44px); line-height: 1.08; font-weight: 700; }
+  h3 { font-size: clamp(22px, 2.8vw, 28px); line-height: 1.15; font-weight: 700; }
+  p { margin: 0; }
+  code { font: 500 14px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--ink); background: rgba(255, 255, 255, .05); padding: 2px 7px; }
+  .wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
+  section { padding-top: clamp(80px, 11vw, 130px); }
+
+  .tag { display: inline-block; width: fit-content; transform: skewX(-12deg); background: var(--accent); padding: 4px 14px; }
+  .tag span { display: block; transform: skewX(12deg); color: #fff; font: 700 12.5px/1.5 "Chakra Petch", sans-serif; letter-spacing: 1.8px; }
+  .moment { color: var(--accent-hi); font: 700 13px/1 "Chakra Petch", sans-serif; letter-spacing: 2px; }
+
+  .bouton {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; cursor: pointer;
+    background: var(--accent); color: #fff; border: 0;
+    font: 600 18px/1 "Chakra Petch", sans-serif; letter-spacing: .4px; padding: 17px 28px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: filter .2s, transform .2s;
+  }
+  .bouton:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  .bouton:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .bouton svg { width: 20px; height: 20px; flex: none; }
+  .bouton.discret { background: rgba(255, 255, 255, .04); color: var(--ink); box-shadow: inset 0 0 0 1px var(--edge-2); }
+  .bouton.discret:hover { background: rgba(255, 255, 255, .08); }
+
+  /* ——— Haut de page ——— */
+  .hero { padding-top: clamp(46px, 8vw, 90px); text-align: center; }
+  .hero .intro { max-width: 900px; margin-inline: auto; display: grid; gap: 22px; justify-items: center; }
+  .hero h1 .rouge { color: var(--accent); text-shadow: 0 0 40px rgba(255, 35, 64, .45); }
+  .hero .lead { font-size: clamp(19px, 2.4vw, 23px); max-width: 760px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .faits { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; color: var(--dim); font-size: 16px; }
+  .faits span::before { content: "◆"; color: var(--accent); margin-right: 8px; font-size: 10px; vertical-align: 2px; }
+  .ecran { margin: clamp(40px, 6vw, 64px) auto 0; max-width: 1186px; }
+  .ecran img { width: 100%; border-radius: 12px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 50px 140px -30px rgba(255, 35, 64, .45), 0 36px 90px rgba(0, 0, 0, .7); }
+  .legende { color: var(--dim); font-size: 15px; margin-top: 14px; text-align: center; }
+
+  .entete { display: grid; gap: 16px; justify-items: center; text-align: center; margin-bottom: clamp(32px, 5vw, 52px); }
+  .entete p { color: var(--dim); font-size: clamp(18px, 2.2vw, 21px); max-width: 720px; }
+
+  .carte { position: relative; padding: 22px 22px 24px; background: var(--panel); display: grid; gap: 10px; align-content: start;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }
+  .carte::after { content: ""; position: absolute; left: 0; top: 0; width: 46px; height: 2px; background: var(--accent); }
+  .carte h4 { margin: 0; color: var(--ink); font: 700 19px/1.25 "Chakra Petch", sans-serif; }
+  .carte p { color: var(--dim); font-size: 16.5px; line-height: 1.5; }
+  .carte .gros { font: 600 46px/1 Teko, sans-serif; color: var(--accent); letter-spacing: .5px; }
+  .trois { display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 900px) { .trois { grid-template-columns: 1fr; } }
+
+  /* Les moments de la partie : l'image d'un côté, le texte de l'autre. */
+  .rangee { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(24px, 4vw, 52px); align-items: center; }
+  .rangee.inverse { grid-template-columns: 1fr 1.4fr; }
+  .rangee.inverse .image { order: 2; }
+  @media (max-width: 920px) { .rangee, .rangee.inverse { grid-template-columns: 1fr; } .rangee.inverse .image { order: 0; } }
+  .rangee .image { display: grid; gap: 14px; }
+  .rangee .image img { width: 100%; border-radius: 10px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 30px 80px -20px rgba(255, 35, 64, .3), 0 24px 60px rgba(0, 0, 0, .6); }
+  .rangee .texte { display: grid; gap: 14px; align-content: start; }
+  .puces { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+  .puces li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; }
+  .puces li::before { content: ""; width: 10px; height: 10px; margin-top: 9px; background: var(--accent); transform: rotate(45deg);
+    box-shadow: 0 0 12px rgba(255, 35, 64, .6); }
+  .verdicts { display: grid; gap: 8px; }
+  .verdicts div { padding: 10px 14px; background: var(--panel); box-shadow: inset 3px 0 0 var(--c, var(--accent)); font-size: 16.5px; line-height: 1.45; }
+  .verdicts b { display: block; font: 700 15.5px/1.3 "Chakra Petch", sans-serif; }
+  .verdicts .normal { --c: var(--green); }
+  .verdicts .freine { --c: var(--warm); }
+  .verdicts .bride { --c: #6fa8ff; }
+
+  /* En un coup d'œil. */
+  .defile { overflow-x: auto; }
+  .tableau { width: 100%; min-width: 560px; border-collapse: collapse; background: var(--panel); box-shadow: inset 0 0 0 1px var(--edge); font-size: 17px; }
+  .tableau th, .tableau td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--edge); vertical-align: top; }
+  .tableau thead th { font: 700 15px/1.3 "Chakra Petch", sans-serif; letter-spacing: 1px; color: var(--dim); }
+  .tableau thead th:last-child { color: #fff; background: var(--accent); }
+  .tableau th[scope="row"] { color: var(--ink); font: 600 17px/1.4 Rajdhani, sans-serif; letter-spacing: 0; }
+  .tableau td:nth-child(2) { color: var(--dim); }
+  .tableau td:last-child { color: var(--ink); background: rgba(255, 35, 64, .06); }
+  @media (max-width: 700px) { .tableau { font-size: 15.5px; } .tableau th, .tableau td { padding: 10px; } }
+
+  /* Et aussi. */
+  .plus { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .skins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+  .skins img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; box-shadow: 0 0 0 1px var(--edge-2); }
+  @media (max-width: 700px) { .skins { grid-template-columns: 1fr; } }
+
+  /* Franchement : ce qu'il faut savoir avant. */
+  .franc { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 760px) { .franc { grid-template-columns: 1fr; } }
+  .franc > div { background: linear-gradient(180deg, var(--panel-2), var(--panel)); box-shadow: inset 0 0 0 1px var(--edge); padding: 18px 20px; }
+  .franc h4 { margin: 0 0 6px; color: var(--ink); font: 700 18px/1.3 "Chakra Petch", sans-serif; }
+  .franc p { font-size: 17px; }
+
+  .final { text-align: center; display: grid; gap: 20px; justify-items: center; padding: clamp(30px, 5vw, 50px);
+    background: linear-gradient(135deg, rgba(255, 35, 64, .12), transparent 60%), var(--panel); box-shadow: inset 0 0 0 1px rgba(255, 35, 64, .3); }
+  .final p { color: var(--dim); max-width: 640px; }
+  .bas-de-page { height: clamp(60px, 8vw, 100px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- gabarit : barre du haut (fabriquée par _outils/langues.py, ne pas modifier ici) -->
+<header class="site-barre">
+  <div class="site-cadre">
+    <a class="site-marque" href="/en/" aria-label="Aurora, home"><img src="/favicon.svg" alt="" width="32" height="32"><span>AURORA</span></a>
+    <nav class="site-famille" aria-label="The apps">
+      <a href="/en/aurora/"><img src="/favicon.svg" alt="" width="22" height="22"><span class="site-nom"><b>Aurora</b><small><span class="en">PC monitor</span></small></span></a>
+      <a href="/en/backup/"><img src="/img/backup/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Backup</b><small><span class="en">File backup</span></small></span></a>
+      <a href="/en/files/"><img src="/img/files/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Files</b><small><span class="en">File explorer</span></small></span></a>
+      <span class="site-sep" aria-hidden="true"></span>
+      <a class="site-simple site-ici" aria-current="page" href="/en/gaming/">Gamers</a>
+      <a class="site-simple" href="/en/skins/">Skins</a>
+      <a class="site-simple" href="/en/faq/"><span class="en">Help</span></a>
+    </nav>
+    <div class="site-vide"></div>
+    <a class="site-kofi" href="https://ko-fi.com/auroraapp" rel="noopener" aria-label="Buy a coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9z"/></svg><span class="site-libelle"><span class="en">Buy a coffee</span></span></a>
+    <div class="site-langues" role="group" aria-label="Langue / Language">
+      <button id="btn-fr" type="button" aria-pressed="true">FR</button>
+      <button id="btn-en" type="button" aria-pressed="false">EN</button>
+    </div>
+    <button class="site-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-tiroir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="site-tiroir" id="site-tiroir" aria-label="Menu">
+    <a href="/en/aurora/"><img src="/favicon.svg" alt="" width="28" height="28"><span>Aurora<small><span class="en">PC monitor</span></small></span></a>
+    <a href="/en/backup/"><img src="/img/backup/logo.svg" alt="" width="28" height="28"><span>Aurora Backup<small><span class="en">Backs up your files</span></small></span></a>
+    <a href="/en/files/"><img src="/img/files/logo.svg" alt="" width="28" height="28"><span>Aurora Files<small><span class="en">File explorer</span></small></span></a>
+    <hr>
+    <a href="/en/gaming/" class="site-ici" aria-current="page"><span class="en">Aurora for gamers</span></a>
+    <a href="/en/skins/">Skins</a>
+    <a href="/en/faq/"><span class="en">Help and FAQ</span></a>
+    <a href="https://ko-fi.com/auroraapp" rel="noopener"><span class="en">♥ Buy a coffee</span></a>
+  </nav>
+</header>
+<!-- gabarit : fin de la barre du haut -->
+
+<main id="haut">
+  <div class="hero">
+    <div class="wrap">
+      <div class="intro">
+        <div class="tag"><span><span class="en">FOR GAMERS</span></span></div>
+        <h1><span class="en">Your FPS, <span class="rouge">explained.</span></span></h1>
+        <p class="lead">
+          
+          <span class="en">A counter tells you <b>how many</b>. Aurora tells you <b>why</b>: what caps your frames, where the stutters come from, and what happened right before a game crashed. In plain words.</span>
+        </p>
+        <div class="actions">
+          <a class="bouton" href="/en/aurora/#installer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg><span class="en">Download Aurora</span></a>
+          <a class="bouton discret" href="#pendant"><span class="en">See how</span></a>
+        </div>
+        <div class="faits">
+          <span class="en">Free</span>
+          <span class="en">One program</span>
+          <span class="en">Injects nothing into your games</span>
+          <span class="en">Rests while you play</span>
+        </div>
+      </div>
+
+      <div class="ecran">
+        <img width="1186" height="343" src="/img/v1/limite-en.webp" data-src-fr="/img/v1/limite-fr.webp" data-src-en="/img/v1/limite-en.webp"
+             data-alt-fr="L'overlay d'Aurora par-dessus une partie : les FPS, la carte graphique, le processeur, et ce qui limite les images."
+             data-alt-en="Aurora's overlay on top of a game: the FPS, the graphics card, the processor, and what limits the frames."
+             alt="Aurora's overlay on top of a game: the FPS, the graphics card, the processor, and what limits the frames.">
+      </div>
+      <p class="legende"><span class="en">The real Aurora, on top of a real game.</span></p>
+    </div>
+  </div>
+
+  <!-- ——— Le problème ——— -->
+  <section>
+    <div class="wrap">
+      <div class="entete">
+        <div class="tag"><span><span class="en">THE PROBLEM</span></span></div>
+        <h2><span class="en">87&nbsp;FPS. So what?</span></h2>
+        <p><span class="en">FPS counters give you numbers. It's up to you to guess what they mean.</span></p>
+      </div>
+      <div class="trois">
+        <div class="carte"><span class="gros">92 FPS</span>
+          <h4><span class="en">…and it still stutters</span></h4>
+          <p><span class="en">The average hides the worst frames. A single 60&nbsp;ms frame among good ones is felt, and doesn't show in the average.</span></p></div>
+        <div class="carte"><span class="gros">99&nbsp;%</span>
+          <h4><span class="en">…of what?</span></h4>
+          <p><span class="en">Your graphics card maxed out is normal. One processor core maxed out while the card sits idle means frames you paid for and don't get.</span></p></div>
+        <div class="carte"><span class="gros"><span class="en">2 programs</span></span>
+          <h4><span class="en">…and 40 settings</span></h4>
+          <p><span class="en">One to measure, another to display, settings scattered across both. Aurora does it all, and RivaTuner becomes an option, not a must.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ——— Pendant la partie ——— -->
+  <section id="pendant">
+    <div class="wrap">
+      <div class="rangee">
+        <div class="image">
+          <img width="900" height="132" src="/img/overlay.webp" loading="lazy"
+               data-alt-fr="L'overlay d'Aurora en barre, en haut de l'écran pendant une partie."
+               data-alt-en="Aurora's overlay as a bar, at the top of the screen during a game."
+               alt="Aurora's overlay as a bar, at the top of the screen during a game.">
+          <div class="verdicts">
+            <div class="normal"><b><span class="en">Your graphics card is running flat out</span></b><span class="en">That's normal: you get everything your machine can give.</span></div>
+            <div class="freine"><b><span class="en">Your processor is holding it back</span></b><span class="en">Lowering the resolution changes nothing; lowering draw distance, crowds or shadows does.</span></div>
+            <div class="bride"><b><span class="en">The game is capped</span></b><span class="en">VSync or a frame limiter: nothing to fix.</span></div>
+          </div>
+        </div>
+        <div class="texte">
+          <span class="moment"><span class="en">1 · DURING THE GAME</span></span>
+          <h3><span class="en">What caps your frames, live</span></h3>
+          <p><span class="en">Aurora watches your graphics card and every core of your processor, and gives you its verdict in the overlay, with what to change first.</span></p>
+          <ul class="puces">
+            <li><span><span class="en">Live FPS, the 1% low (the worst moments, where it stutters) and the curve of the last minute.</span></span></li>
+            <li><span><span class="en">An overlay in three layouts (panel, bar, HUD), its size and transparency, a shortcut that works mid-game.</span></span></li>
+            <li><span><span class="en">It can open by itself when a game starts.</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ——— Après la partie ——— -->
+  <section id="apres">
+    <div class="wrap">
+      <div class="rangee inverse">
+        <div class="image">
+          <img width="1500" height="845" src="/img/v1/jeux-en.webp" data-src-fr="/img/v1/jeux-fr.webp" data-src-en="/img/v1/jeux-en.webp" loading="lazy"
+               data-alt-fr="L'onglet Jeux d'Aurora : la partie avec ses FPS, puis tous les jeux avec leur tendance et leurs plantages."
+               data-alt-en="Aurora's Games tab: the session with its FPS, then every game with its trend and crashes."
+               alt="Aurora's Games tab: the session with its FPS, then every game with its trend and crashes.">
+        </div>
+        <div class="texte">
+          <span class="moment"><span class="en">2 · AFTER THE GAME</span></span>
+          <h3><span class="en">Your session summed up, and its stutters one by one</span></h3>
+          <p><span class="en">Every session is kept: average FPS, 1% low, 0.1% low, duration. And the frame time of the whole session, which shows what the average hides.</span></p>
+          <ul class="puces">
+            <li><span><span class="en"><b>The biggest stutters, with their moment in the game</b>, to find what was going on (often loading: a new area, textures).</span></span></li>
+            <li><span><span class="en"><b>Each game's trend</b>: Aurora notices when a game runs slower than it used to.</span></span></li>
+            <li><span><span class="en"><b>The effect of every change</b>: a new driver, a Windows update, measured before and after on your games.</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ——— Quand ça plante ——— -->
+  <section id="plantage">
+    <div class="wrap">
+      <div class="entete">
+        <span class="moment"><span class="en">3 · WHEN IT CRASHES</span></span>
+        <h2><span class="en">Your game froze. Aurora saw what happened right before.</span></h2>
+        <p><span class="en">The state of your PC in the seconds before the freeze or crash, and what Windows quietly wrote in its log.</span></p>
+      </div>
+      <div class="trois">
+        <div class="carte"><h4><span class="en">Heat</span></h4><p><span class="en">Was your card or processor heating up to the point of slowing down? The hotspot too, not just the usual temperature.</span></p></div>
+        <div class="carte"><h4><span class="en">Video memory</span></h4><p><span class="en">Full right before? That's often the real reason for a freeze in recent games.</span></p></div>
+        <div class="carte"><h4><span class="en">The graphics driver</span></h4><p><span class="en">If it gave out, Aurora says so in plain words, and keeps it in the game's history.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ——— En un coup d'œil ——— -->
+  <section>
+    <div class="wrap">
+      <div class="entete">
+        <div class="tag"><span><span class="en">AT A GLANCE</span></span></div>
+        <h2><span class="en">More than an FPS counter</span></h2>
+      </div>
+      <div class="defile">
+        <table class="tableau">
+          <thead><tr><td></td><th scope="col"><span class="en">A TYPICAL FPS COUNTER</span></th><th scope="col">AURORA</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="en">Live FPS</span></th><td><span class="en">Yes</span></td><td><span class="en">Yes, with the 1% low and the curve</span></td></tr>
+            <tr><th scope="row"><span class="en">What caps your frames</span></th><td><span class="en">Up to you to guess</span></td><td><span class="en">The verdict, in plain words, and what to change</span></td></tr>
+            <tr><th scope="row"><span class="en">Stutters</span></th><td><span class="en">Sometimes a graph</span></td><td><span class="en">Each one, with its moment in the game</span></td></tr>
+            <tr><th scope="row"><span class="en">After the game</span></th><td><span class="en">Rarely</span></td><td><span class="en">The summary, and all your sessions kept</span></td></tr>
+            <tr><th scope="row"><span class="en">When a game crashes</span></th><td><span class="en">Nothing</span></td><td><span class="en">The state of the PC right before</span></td></tr>
+            <tr><th scope="row"><span class="en">Programs to install</span></th><td><span class="en">Often two</span></td><td><span class="en">Just one (RivaTuner optional)</span></td></tr>
+            <tr><th scope="row"><span class="en">Language</span></th><td><span class="en">Often English only</span></td><td><span class="en">French and English</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ——— Et aussi ——— -->
+  <section>
+    <div class="wrap">
+      <div class="entete">
+        <div class="tag"><span><span class="en">AND ALSO</span></span></div>
+        <h2><span class="en">Built for people who play</span></h2>
+      </div>
+      <div class="plus">
+        <div class="carte"><h4><span class="en">Resting while you play</span></h4><p><span class="en">The dashboard stops moving while you play: Aurora takes nothing from your game.</span></p></div>
+        <div class="carte"><h4><span class="en">Performance mode by itself</span></h4><p><span class="en">The Windows power plan switches to performance while you play, and goes back to your usual one when you quit.</span></p></div>
+        <div class="carte"><h4><span class="en">Your FPS on your Stream Deck</span></h4><p><span class="en">The Aurora plugin puts the FPS of the game you're playing, with its name, on a key.</span> <a href="/en/aurora/#stream-deck"><span class="en">The plugin</span></a></p></div>
+        <div class="carte"><h4><span class="en">Your week in review</span></h4><p><span class="en">Monday to Sunday: your games, the hottest moments, the week's crashes and freezes.</span></p></div>
+      </div>
+      <div class="carte" style="margin-top:14px">
+        <h4><span class="en">Nine skins in the mood of as many game genres</span></h4>
+        <p><span class="en">All of Aurora's look changes, the overlay included.</span> <a href="/en/skins/"><span class="en">All the skins</span></a></p>
+        <div class="skins">
+          <img width="1200" height="676" src="/img/skins/escouade-jeu-en.webp" data-src-fr="/img/skins/escouade-jeu-fr.webp" data-src-en="/img/skins/escouade-jeu-en.webp" loading="lazy" data-alt-fr="La skin Escouade" data-alt-en="The Escouade skin" alt="The Escouade skin">
+          <img width="1200" height="676" src="/img/skins/pixel-jeu-en.webp" data-src-fr="/img/skins/pixel-jeu-fr.webp" data-src-en="/img/skins/pixel-jeu-en.webp" loading="lazy" data-alt-fr="La skin Pixel" data-alt-en="The Pixel skin" alt="The Pixel skin">
+          <img width="1200" height="676" src="/img/skins/sortilege-jeu-en.webp" data-src-fr="/img/skins/sortilege-jeu-fr.webp" data-src-en="/img/skins/sortilege-jeu-en.webp" loading="lazy" data-alt-fr="La skin Sortilège" data-alt-en="The Sortilège skin" alt="The Sortilège skin">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ——— Franchement ——— -->
+  <section id="franchement">
+    <div class="wrap">
+      <div class="entete">
+        <div class="tag"><span><span class="en">HONESTLY</span></span></div>
+        <h2><span class="en">What to know first</span></h2>
+      </div>
+      <div class="franc">
+        <div><h4><span class="en">Anti-cheat</span></h4><p><span class="en">Aurora injects nothing into your games: the overlay is its own small window, or RivaTuner if it's there. Tried with BattlEye and Easy Anti-Cheat (Deadside, Space Marine 2): FPS and temperatures recorded. FACEIT, however, blocks the driver that reads processor temperatures: they're missing during those games, and Aurora tells you so.</span></p></div>
+        <div><h4><span class="en">Administrator rights</span></h4><p><span class="en">FPS are read through Windows itself, which needs administrator rights. Without them, Aurora still works, just without the FPS.</span></p></div>
+        <div><h4><span class="en">Full screen</span></h4><p><span class="en">Without RivaTuner, some games hide the overlay in exclusive full screen: pick “Borderless” or “Windowed fullscreen” in the game.</span></p></div>
+        <div><h4><span class="en">It's all of Aurora</span></h4><p><span class="en">It's not a separate app: it's Aurora, which also watches the rest of your PC. You can ignore everything that isn't games.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="final">
+        <h2><span class="en">Play. Aurora does the figuring out.</span></h2>
+        <p><span class="en">Free, no account, no ads, and it sends nothing unless you ask.</span></p>
+        <a class="bouton" href="/en/aurora/#installer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg><span class="en">Download Aurora</span></a>
+      </div>
+      <div class="bas-de-page"></div>
+    </div>
+  </section>
+</main>
+
+<!-- gabarit : bas de page (fabriqué par _outils/langues.py, ne pas modifier ici) -->
+<footer class="site-pied">
+  <div class="site-cadre site-colonnes">
+    <div class="site-qui">
+      <a class="site-marque" href="/en/"><img src="/favicon.svg" alt="" width="32" height="32"><span>AURORA<small class="site-par"><span class="en">by Norylis Technologies</span></small></span></a>
+      <p><span class="en">Free software for Windows, in plain words, with no account and no ads.</span></p>
+      <a class="site-kofi" href="https://ko-fi.com/auroraapp" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9z"/></svg><span class="en">Buy a coffee</span></a>
+    </div>
+    <div>
+      <p class="site-titre"><span class="en">The apps</span></p>
+      <ul>
+        <li><a href="/en/aurora/">Aurora</a></li>
+        <li><a href="/en/backup/">Aurora Backup</a></li>
+        <li><a href="/en/files/">Aurora Files</a></li>
+        <li><a href="/en/gaming/"><span class="en">Aurora for gamers</span></a></li>
+        <li><a href="/en/skins/"><span class="en">The skins</span></a></li>
+        <li><a href="/en/aurora/#stream-deck"><span class="en">The Stream Deck plugin</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="en">Help</span></p>
+      <ul>
+        <li><a href="/en/faq/"><span class="en">FAQ</span></a></li>
+        <li><span class="en">Release notes:</span><br><a href="/en/aurora/versions/">Aurora</a> · <a href="/en/backup/versions/">Backup</a> · <a href="/en/files/versions/">Files</a></li>
+        <li><a href="mailto:contact@auroraapp.ca"><span class="en">Write to Denis</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="en">About</span></p>
+      <ul>
+        <li><a href="/en/presse/"><span class="en">Press kit</span></a></li>
+        <li>Licences&nbsp;:<br><a href="/en/licence/">Aurora</a> · <a href="/en/backup/licence/">Backup</a> · <a href="/en/files/licence/">Files</a></li>
+        <li><a href="/en/conditions/"><span class="en">Terms of sale</span></a></li>
+        <li><a href="/en/confidentialite/"><span class="en">Privacy</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="en">Follow</span></p>
+      <ul>
+        <li><a href="https://discord.gg/fwftAMTeFK" rel="noopener">Discord</a></li>
+        <li><a href="https://www.youtube.com/@Auroraapp-info" rel="noopener">YouTube</a></li>
+        <li><a href="https://www.facebook.com/AuroraMoniteur" rel="noopener">Facebook</a></li>
+        <li><a href="https://alternativeto.net/software/aurora-hardware-monitor/about/" rel="noopener">AlternativeTo</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-cadre site-bas">
+    <span><span class="en"><b class="site-droits">© 2026 Denis Desbiens · Norylis Technologies.</b> Personal projects, free, offered as is, with no warranty (see their licences).</span></span>
+    <span><span class="en">This site counts its visitors with Cloudflare, with no cookies and nothing that identifies anyone; the apps themselves know nothing about it.</span></span>
+  </div>
+</footer>
+<!-- gabarit : fin du bas de page -->
+
+<script>
+(function () {
+  var racine = document.documentElement;
+  var langue = 'fr';
+
+  /* ——— Langue : textes, et images de la bonne langue (comme la page d'Aurora) ——— */
+  var boutons = { fr: document.getElementById('btn-fr'), en: document.getElementById('btn-en') };
+  var titres = { fr: "Aurora pour les gamers — tes FPS et tes saccades, expliqués", en: "Aurora for gamers — your FPS and stutters, explained" };
+
+  function medias() {
+    document.querySelectorAll('[data-src-' + langue + ']').forEach(function (el) {
+      var src = el.getAttribute('data-src-' + langue);
+      if (el.getAttribute('src') !== src) { el.setAttribute('src', src); }
+    });
+    document.querySelectorAll('[data-alt-' + langue + ']').forEach(function (el) {
+      if (el.getAttribute('alt') !== null) { el.setAttribute('alt', el.getAttribute('data-alt-' + langue)); }
+    });
+  }
+
+  function appliquer(choix) {
+    langue = choix;
+    racine.setAttribute('data-lang', choix);
+    racine.lang = choix;
+    document.title = titres[choix];
+    boutons.fr.setAttribute('aria-pressed', String(choix === 'fr'));
+    boutons.en.setAttribute('aria-pressed', String(choix === 'en'));
+    medias();
+  }
+  // Chaque langue a sa propre adresse (son lien « alternate ») : la page reste dans sa langue ; « ?lang=en » ou un choix
+  // déjà fait (FR, EN) mènent à l'autre adresse.
+  var ici = racine.getAttribute('data-langue-page') === 'en' ? 'en' : 'fr';
+  var lienAutre = document.querySelector('link[rel="alternate"][hreflang="' + (ici === 'en' ? 'fr' : 'en') + '"]');
+  var autre = lienAutre ? new URL(lienAutre.getAttribute('href'), location.href).pathname : null;
+  function retenir(choix) {
+    try { localStorage.setItem('aurora-langue', choix); } catch (e) { /* navigation privée */ }
+  }
+  function aller(choix) {
+    retenir(choix);
+    if (choix !== ici && autre) { location.href = autre + location.hash; }
+  }
+  var demandee = new URLSearchParams(location.search).get('lang');
+  var retenue = null;
+  try { retenue = localStorage.getItem('aurora-langue'); } catch (e) { /* idem */ }
+  var voulue = demandee === 'fr' || demandee === 'en' ? demandee : retenue;
+  if (voulue && voulue !== ici && autre) { location.replace(autre + location.hash); }
+  appliquer(ici);
+  boutons.fr.addEventListener('click', function () { aller('fr'); });
+  boutons.en.addEventListener('click', function () { aller('en'); });
+  // Un navigateur dans l'autre langue, sans choix fait : une pastille propose l'autre version.
+  var langueNavigateur = (navigator.language || 'fr').toLowerCase();
+  var autreLangue = ici === 'fr' ? langueNavigateur.indexOf('fr') !== 0 : langueNavigateur.indexOf('fr') === 0;
+  if (!voulue && autre && autreLangue) {
+    var pastille = document.createElement('a');
+    pastille.href = autre + location.hash;
+    pastille.lang = ici === 'fr' ? 'en' : 'fr';
+    pastille.textContent = ici === 'fr' ? 'English version →' : 'Version française →';
+    pastille.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:1000;padding:10px 18px;border-radius:999px;' +
+      'background:var(--accent,#ff2340);color:#fff;font:600 15px/1.2 Rajdhani,system-ui,sans-serif;text-decoration:none;' +
+      'box-shadow:0 8px 24px rgba(0,0,0,.4)';
+    pastille.addEventListener('click', function () { retenir(ici === 'fr' ? 'en' : 'fr'); });
+    document.body.appendChild(pastille);
+  }
+})();
+</script>
+</body>
+</html>
