@@ -247,7 +247,7 @@
 </header>
 <div class="app-barre">
   <div class="site-cadre">
-    <a class="app-nom" href="/en/backup/"><img src="/img/backup/logo.svg" alt="" width="26" height="26">Aurora Backup <small>1.5.2</small></a>
+    <a class="app-nom" href="/en/backup/"><img src="/img/backup/logo.svg" alt="" width="26" height="26">Aurora Backup <small>1.6.0</small></a>
     <nav aria-label="On this page">
       <a href="/en/backup/#ce-qu-elle-fait"><span class="en">What it does</span></a>
       <a href="/en/backup/#rien-n-est-efface"><span class="en">Nothing is deleted</span></a>
@@ -273,9 +273,26 @@
   </div>
   <div class="wrap">
     <div class="versions">
-      <p class="annee"><span class="en">SERIES 1 · 9 VERSIONS</span></p>
-      <details class="version" id="v-1-5-2" open>
-        <summary><span class="numero">1.5.2</span><time datetime="2026-12-17"><span class="en">December 17, 2026</span></time><h2 class="titre"><span class="en">Accurate time left</span> <span class="neuf"><span class="en">CURRENT</span></span><small><span class="en">Each folder counts for the time it really takes.</span></small></h2></summary>
+      <p class="annee"><span class="en">SERIES 1 · 10 VERSIONS</span></p>
+      <details class="version" id="v-1-6-0" open>
+        <summary><span class="numero">1.6.0</span><time datetime="2026-12-21"><span class="en">December 21, 2026</span></time><h2 class="titre"><span class="en">Phones, a new PC, zips</span> <span class="neuf"><span class="en">CURRENT</span></span><small><span class="en">Five new things: phone photos, a new PC, open files, zips and help.</span></small></h2></summary>
+        <div class="dedans">
+          <ul class="puces">
+            <li><span><span class="en">New: phone photos and videos. Plug in an iPhone or an Android with its cable: its new photos and videos are copied into your backup, sorted by month, every time you plug it in. Nothing is ever changed or erased on the phone.</span></span></li>
+            <li><span><span class="en">New: moving to a new PC, without the hassle. Your backup keeps the list of your programs; on the new PC, Aurora Backup recognises your old PC, puts your files back where they were and reinstalls the programs you tick, through winget, Windows' own tool. Nothing installs without your click.</span></span></li>
+            <li><span><span class="en">New: open files too. A file a program keeps open, like Outlook, can still be copied, as it was at that moment, with “Copy the open files” and Windows' permission. An automatic backup never asks for it.</span></span></li>
+            <li><span><span class="en">New: saving space. Older versions are packed into zips, each one read back and compared before its folder is erased, and a file whose date alone has changed is no longer copied again. The choice is in Settings (by default, from the next day); “Find a file” opens the zips as before, and can delete a date you choose, after you confirm.</span></span></li>
+            <li><span><span class="en">New: help, with the “?” at the top right or the F1 key: 14 topics in steps, with the window's real buttons, and a search. Everything is in the program, nothing comes from the Internet.</span></span></li>
+            <li><span><span class="en">The Advanced corner becomes a tab, and Settings are reorganised. “About” now says “by Norylis Technologies”.</span></span></li>
+            <li><span><span class="en">A security and stability pass before this version: nothing goes back into a Windows or program folder without your choice, a read-back before erasing is done on the drive itself, and the window no longer gets stuck when a task crashes.</span></span></li>
+            <li><span><span class="en">Update every PC in the family: an older version doesn't see, in “Find a file”, the older versions packed into zips (nothing in them is damaged).</span></span></li>
+          </ul>
+          <p class="garantie"><span class="en">Backup engine: it no longer copies again a file whose date alone has changed, packs older versions into zips, and also copies phone photos and, with your permission, open files. Your existing backups can still be read.</span></p>
+          <p class="bas"><a href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/tag/backup-v1.6.0" rel="noopener"><span class="en">This version on GitHub ↗</span></a></p>
+        </div>
+      </details>
+      <details class="version" id="v-1-5-2">
+        <summary><span class="numero">1.5.2</span><time datetime="2026-12-17"><span class="en">December 17, 2026</span></time><h2 class="titre"><span class="en">Accurate time left</span><small><span class="en">Each folder counts for the time it really takes.</span></small></h2></summary>
         <div class="dedans">
           <ul class="puces">
             <li><span><span class="en">The time left during a backup is now accurate. Before, each protected folder counted as an equal share: once a few small folders were done in seconds, Aurora Backup said “less than a minute” while the biggest ones were still to come. Now each folder counts for the time it really takes.</span></span></li>
