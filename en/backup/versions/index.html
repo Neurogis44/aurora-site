@@ -247,7 +247,7 @@
 </header>
 <div class="app-barre">
   <div class="site-cadre">
-    <a class="app-nom" href="/en/backup/"><img src="/img/backup/logo.svg" alt="" width="26" height="26">Aurora Backup <small>1.6.0</small></a>
+    <a class="app-nom" href="/en/backup/"><img src="/img/backup/logo.svg" alt="" width="26" height="26">Aurora Backup <small>1.7.0</small></a>
     <nav aria-label="On this page">
       <a href="/en/backup/#ce-qu-elle-fait"><span class="en">What it does</span></a>
       <a href="/en/backup/#rien-n-est-efface"><span class="en">Nothing is deleted</span></a>
@@ -273,9 +273,24 @@
   </div>
   <div class="wrap">
     <div class="versions">
-      <p class="annee"><span class="en">SERIES 1 · 10 VERSIONS</span></p>
-      <details class="version" id="v-1-6-0" open>
-        <summary><span class="numero">1.6.0</span><time datetime="2026-12-21"><span class="en">December 21, 2026</span></time><h2 class="titre"><span class="en">Phones, a new PC, zips</span> <span class="neuf"><span class="en">CURRENT</span></span><small><span class="en">Five new things: phone photos, a new PC, open files, zips and help.</span></small></h2></summary>
+      <p class="annee"><span class="en">SERIES 1 · 11 VERSIONS</span></p>
+      <details class="version" id="v-1-7-0" open>
+        <summary><span class="numero">1.7.0</span><time datetime="2026-12-22"><span class="en">December 22, 2026</span></time><h2 class="titre"><span class="en">The ransomware alarm, the weekly check</span> <span class="neuf"><span class="en">CURRENT</span></span><small><span class="en">Your files get scrambled all at once? Nothing is copied. And every week, part of your copy is reread.</span></small></h2></summary>
+        <div class="dedans">
+          <ul class="puces">
+            <li><span><span class="en">New: the ransomware alarm. A virus that demands a ransom scrambles your files so you can't open them any more. Before each backup, Aurora Backup checks whether many of your files have stopped opening all at once: if so, nothing is copied, your copy stays as it was, and the window tells you what to do, one step at a time. If you changed them yourself, “Everything is fine” lets the backup carry on.</span></span></li>
+            <li><span><span class="en">New: “Restore the files”. Once your PC is clean, a single button restores the affected files as they were at your last backup. The scrambled files are kept aside, nothing is erased.</span></span></li>
+            <li><span><span class="en">New: the weekly check. Every week, when your drive is plugged in, part of your copy is reread on the drive itself, ten minutes at most; the whole copy is covered in about three months. A damaged file is copied again right away from your PC. What can't be repaired, like a zip of older versions, stays on the home screen until you answer. The weekly check can be turned off in Settings.</span></span></li>
+            <li><span><span class="en">A new version no longer installs without letting you choose: “Install”, in the banner, first shows what changes, with “Install” and “Later”, and the list scrolls when it's long. Going from 1.6.0 to this one still works the old way: “Install” starts right away.</span></span></li>
+            <li><span><span class="en">The dark theme gets its real fonts: Windows was using its own in place of two of them.</span></span></li>
+            <li><span><span class="en">A security pass through the whole program: “Check the copy” also counts damaged zips and phone photos, an impossible date in a backup no longer stops anything, and a disguised folder name no longer fools the return of your files to a new PC.</span></span></li>
+          </ul>
+          <p class="garantie"><span class="en">Backup engine: it examines your files before copying, and rereads part of the copy every week. Your existing backups can still be read.</span></p>
+          <p class="bas"><a href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/tag/backup-v1.7.0" rel="noopener"><span class="en">This version on GitHub ↗</span></a></p>
+        </div>
+      </details>
+      <details class="version" id="v-1-6-0">
+        <summary><span class="numero">1.6.0</span><time datetime="2026-12-21"><span class="en">December 21, 2026</span></time><h2 class="titre"><span class="en">Phones, a new PC, zips</span><small><span class="en">Five new things: phone photos, a new PC, open files, zips and help.</span></small></h2></summary>
         <div class="dedans">
           <ul class="puces">
             <li><span><span class="en">New: phone photos and videos. Plug in an iPhone or an Android with its cable: its new photos and videos are copied into your backup, sorted by month, every time you plug it in. Nothing is ever changed or erased on the phone.</span></span></li>
