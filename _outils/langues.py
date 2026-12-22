@@ -57,17 +57,17 @@ PAGES = [
         "titre": ("Aurora — Moniteur de PC, sauvegarde et explorateur gratuits pour Windows",
                   "Aurora — Free PC Monitor, Backup and File Explorer for Windows"),
         "description": (
-            "Trois logiciels gratuits pour Windows : Aurora surveille ton PC, Aurora Backup sauvegarde "
-            "tes fichiers, Aurora Files les range. Sans compte.",
-            "Three free programs for Windows: Aurora watches your PC, Aurora Backup backs up your files, "
-            "Aurora Files keeps them at hand. No account.",
+            "Quatre logiciels gratuits pour Windows : Aurora surveille ton PC, Backup sauvegarde tes fichiers, Files les "
+            "range, Display habille tes écrans. Sans compte.",
+            "Four free programs for Windows: Aurora watches your PC, Backup backs up your files, Files keeps them at hand, "
+            "Display dresses up your screens. No account.",
         ),
         "partage": ("Aurora — ton PC, en mots simples", "Aurora — your PC, in plain words"),
         "partage_description": (
-            "Trois logiciels gratuits pour Windows : Aurora surveille ton PC, Aurora Backup met tes fichiers à l'abri, "
-            "Aurora Files te les met sous la main. Sans compte ni publicité.",
-            "Three free programs for Windows: Aurora watches your PC, Aurora Backup keeps your files safe, Aurora Files "
-            "puts them at your fingertips. No account, no ads.",
+            "Quatre logiciels gratuits pour Windows : Aurora surveille ton PC, Aurora Backup met tes fichiers à l'abri, "
+            "Aurora Files te les met sous la main, Aurora Display habille tes écrans. Sans compte ni publicité.",
+            "Four free programs for Windows: Aurora watches your PC, Aurora Backup keeps your files safe, Aurora Files "
+            "puts them at your fingertips, Aurora Display dresses up your screens. No account, no ads.",
         ),
     },
     {
@@ -110,18 +110,18 @@ PAGES = [
     {
         "source": "faq/index.html",
         "chemin": "/faq/",
-        "titre": ("Questions fréquentes — Aurora, Aurora Backup et Aurora Files", "FAQ — Aurora, Aurora Backup and Aurora Files"),
+        "titre": ("Questions fréquentes — Aurora, Backup, Files et Display", "FAQ — Aurora, Backup, Files and Display"),
         "description": (
-            "Les réponses sur Aurora, Aurora Backup et Aurora Files : installation, antivirus, capteurs, jeux, "
-            "sauvegardes, vie privée, mises à jour, skins.",
-            "Answers about Aurora, Aurora Backup and Aurora Files: installation, antivirus, sensors, games, backups, "
-            "privacy, updates, skins.",
+            "Les réponses sur Aurora, Backup, Files et Display : installation, antivirus, capteurs, jeux, sauvegardes, "
+            "fonds d'écran, vie privée, skins.",
+            "Answers about Aurora, Backup, Files and Display: installation, antivirus, sensors, games, backups, wallpapers, "
+            "privacy, skins.",
         ),
         "partage": ("Aurora — l'aide", "Aurora — help"),
         "partage_description": (
             "Installation, antivirus, capteurs, jeux, sauvegardes, vie privée : les réponses courtes, en mots simples, "
-            "pour les trois applications.",
-            "Installation, antivirus, sensors, games, backups, privacy: short answers, in plain words, for all three apps.",
+            "pour les quatre applications.",
+            "Installation, antivirus, sensors, games, backups, privacy: short answers, in plain words, for all four apps.",
         ),
     },
     {
@@ -264,6 +264,58 @@ PAGES = [
             "Gratuit, et tes fichiers restent chez toi : ce que tu peux faire d'Aurora Files, et la seule chose qu'il "
             "demande à Internet.",
             "Free, and your files stay with you: what you can do with Aurora Files, and the only thing it asks the "
+            "Internet.",
+        ),
+    },
+    {
+        "source": "display/index.html",
+        "chemin": "/display/",
+        "titre": ("Aurora Display — fonds d'écran animés gratuits pour Windows",
+                  "Aurora Display — Free Animated Wallpapers for Windows"),
+        "description": (
+            "Une photo, une vidéo, un GIF ou un diaporama derrière tes icônes, et le petit écran de ton boîtier. Gratuit pour "
+            "Windows, sans compte.",
+            "A photo, a video, a GIF or a slideshow behind your icons, and the little screen in your PC case. Free for Windows, "
+            "no account.",
+        ),
+        "partage": ("Aurora Display — tous tes écrans, à ton goût", "Aurora Display — all your screens, your way"),
+        "partage_description": (
+            "Une photo, une vidéo, un GIF ou un diaporama derrière tes icônes, sur un moniteur ou étendu sur plusieurs. Et le "
+            "petit écran ou le refroidisseur à chiffres de ton boîtier. Gratuit, sans compte.",
+            "A photo, a video, a GIF or a slideshow behind your icons, on one monitor or spanned over several. And the little "
+            "screen or the cooler with digits in your case. Free, no account.",
+        ),
+    },
+    {
+        "source": "display/versions/index.html",
+        "chemin": "/display/versions/",
+        "titre": ("Les versions d'Aurora Display — notes de version", "Aurora Display versions — release notes"),
+        "description": (
+            "Chaque version d'Aurora Display, les fonds d'écran animés gratuits pour Windows : ce qu'elle a apporté et quand, "
+            "depuis la 1.0.",
+            "Every version of Aurora Display, the free animated wallpapers for Windows: what it brought and when, since 1.0.",
+        ),
+        "partage": ("Aurora Display — les versions", "Aurora Display — the versions"),
+        "partage_description": (
+            "Chaque version d'Aurora Display, ce qu'elle a apporté et quand. Ton Aurora Display te prévient lui-même quand une "
+            "nouvelle version sort.",
+            "Every version of Aurora Display, what it brought and when. Your Aurora Display tells you itself when a new version "
+            "comes out.",
+        ),
+    },
+    {
+        "source": "display/licence/index.html",
+        "chemin": "/display/licence/",
+        "titre": ("Licence et vie privée — Aurora Display", "Licence and privacy — Aurora Display"),
+        "description": (
+            "La licence d'Aurora Display, gratuit pour Windows, et tout ce qu'il envoie, garde et change : en mots simples.",
+            "The licence of Aurora Display, free for Windows, and everything it sends, keeps and changes: in plain words.",
+        ),
+        "partage": ("Aurora Display — licence et vie privée", "Aurora Display — licence and privacy"),
+        "partage_description": (
+            "Gratuit, et tes images restent chez toi : ce que tu peux faire d'Aurora Display, et la seule chose qu'il demande à "
+            "Internet.",
+            "Free, and your pictures stay with you: what you can do with Aurora Display, and the only thing it asks the "
             "Internet.",
         ),
     },
@@ -529,6 +581,39 @@ def fiche_d_aurora_files(page_fr: str, page: dict, langue: str) -> list[dict]:
     ]
 
 
+def fiche_d_aurora_display(page_fr: str, page: dict, langue: str) -> list[dict]:
+    """La fiche d'Aurora Display pour sa page (/display/), lue dans la page : sa version, son installeur (publié dans son
+    propre dépôt public des versions, celui que lit sa mise à jour en ligne), sa taille."""
+    version = re.search(r"Version <b>([0-9.]+)</b>", page_fr)
+    installeur = re.search(r'href="(https://github\.com/Neurogis44/aurora-display-versions/releases/download/v[^"]*\.exe)"', page_fr)
+    taille = re.search(r"([0-9]+),([0-9]+)&nbsp;Mo", page_fr)
+    if not (version and installeur and taille):
+        raise ValueError("page d'Aurora Display : version, installeur ou taille introuvable")
+    if f"/v{version.group(1)}/" not in installeur.group(1):
+        raise ValueError(f"page d'Aurora Display : la version {version.group(1)} ne correspond pas à l'installeur")
+    i = 0 if langue == "fr" else 1
+    return [
+        {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "name": "Aurora Display",
+            "description": page["description"][i],
+            "url": adresse(page["chemin"], langue),
+            "inLanguage": langue,
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Windows 10, Windows 11",
+            "softwareVersion": version.group(1),
+            "fileSize": f"{taille.group(1)}.{taille.group(2)} MB",
+            "downloadUrl": installeur.group(1),
+            "isAccessibleForFree": True,
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"},
+            "author": {"@type": "Person", "name": "Denis"},
+            "image": f"{SITE}/img/display/partage.jpg",
+            "screenshot": f"{SITE}/img/display/fonds-{langue}.webp",
+        },
+    ]
+
+
 def fiche_de_la_faq(page_fr: str, langue: str) -> list[dict]:
     """Les questions de la FAQ et leurs réponses, dans cette langue (chaque <details> : sa question, puis sa réponse)."""
     autre = "en" if langue == "fr" else "fr"
@@ -572,6 +657,8 @@ def bloc_de_referencement(page: dict, page_fr: str, langue: str, fin: str) -> st
         fiches = fiche_d_aurora_backup(page_fr, page, langue)
     elif chemin == "/files/":
         fiches = fiche_d_aurora_files(page_fr, page, langue)
+    elif chemin == "/display/":
+        fiches = fiche_d_aurora_display(page_fr, page, langue)
     for fiche in fiches:
         donnees = json.dumps(fiche, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         lignes.append(f'<script type="application/ld+json">{donnees}</script>')

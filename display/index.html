@@ -1,0 +1,690 @@
+<!doctype html>
+<!-- Page écrite dans les deux langues : sa version anglaise (/en/…) et son référencement se refont avec _outils/langues.py. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aurora Display — fonds d'écran animés gratuits pour Windows</title>
+<meta name="description" content="Une photo, une vidéo, un GIF ou un diaporama derrière tes icônes, et le petit écran de ton boîtier. Gratuit pour Windows, sans compte.">
+<meta name="theme-color" content="#09090b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aurora Display — tous tes écrans, à ton goût">
+<meta property="og:description" content="Une photo, une vidéo, un GIF ou un diaporama derrière tes icônes, sur un moniteur ou étendu sur plusieurs. Et le petit écran ou le refroidisseur à chiffres de ton boîtier. Gratuit, sans compte.">
+<meta property="og:image" content="https://auroraapp.ca/img/display/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- référencement : début (fabriqué par _outils/langues.py, ne pas modifier ici) -->
+<link rel="canonical" href="https://auroraapp.ca/display/">
+<link rel="alternate" hreflang="fr" href="https://auroraapp.ca/display/">
+<link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/display/">
+<link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/display/">
+<meta property="og:url" content="https://auroraapp.ca/display/">
+<meta property="og:site_name" content="Aurora">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_US">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aurora Display","description":"Une photo, une vidéo, un GIF ou un diaporama derrière tes icônes, et le petit écran de ton boîtier. Gratuit pour Windows, sans compte.","url":"https://auroraapp.ca/display/","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.3.0","fileSize":"9.2 MB","downloadUrl":"https://github.com/Neurogis44/aurora-display-versions/releases/download/v1.3.0/AuroraDisplay-Setup-1.3.0.exe","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@type":"Person","name":"Denis"},"image":"https://auroraapp.ca/img/display/partage.jpg","screenshot":"https://auroraapp.ca/img/display/fonds-fr.webp"}</script>
+<!-- référencement : fin -->
+<link rel="icon" href="/img/display/logo.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/polices/polices.css">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js" defer></script>
+<style>
+  /* Les couleurs, les polices et les morceaux du site (thème Carbone d'Aurora), repris de la page d'Aurora Files. */
+  html { scroll-behavior: smooth; }
+  body {
+    background:
+      radial-gradient(1300px 620px at 50% -240px, rgba(255, 35, 64, .22), transparent 70%),
+      radial-gradient(900px 520px at 105% 32%, rgba(255, 35, 64, .07), transparent 70%),
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, .021) 0 3px, transparent 3px 6px),
+      repeating-linear-gradient(-45deg, rgba(0, 0, 0, .32) 0 3px, transparent 3px 6px),
+      var(--ground);
+    color: var(--text);
+    font: 500 18px/1.6 Rajdhani, "Segoe UI", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  img, video { display: block; max-width: 100%; height: auto; }
+  a { color: var(--accent-hi); }
+  strong, b { color: var(--ink); font-weight: 600; }
+  h1, h2, h3 { font-family: "Chakra Petch", "Segoe UI", sans-serif; color: var(--ink); margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(44px, 8.4vw, 92px); line-height: .98; letter-spacing: .5px; font-weight: 700; }
+  h2 { font-size: clamp(28px, 4.6vw, 46px); line-height: 1.08; font-weight: 700; }
+  h3 { font-size: clamp(23px, 3vw, 30px); line-height: 1.12; font-weight: 700; }
+  p { margin: 0; }
+  .wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
+  .nb { white-space: nowrap; }
+  .centre { text-align: center; margin-inline: auto; }
+  .intro { max-width: 760px; display: grid; gap: 14px; }
+
+  .tag { display: inline-block; width: fit-content; transform: skewX(-12deg); background: var(--accent); padding: 4px 14px; }
+  .tag span { display: block; transform: skewX(12deg); color: #fff; font: 700 12.5px/1.5 "Chakra Petch", sans-serif; letter-spacing: 1.8px; }
+  .bouton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; cursor: pointer;
+            background: var(--accent); color: #fff; border: 0; font: 600 18px/1 "Chakra Petch", sans-serif; letter-spacing: .4px; padding: 17px 28px;
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
+  .bouton:hover { filter: brightness(1.12); }
+  .bouton:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .bouton svg { width: 20px; height: 20px; flex: none; }
+  .bouton.discret { background: rgba(255, 255, 255, .04); color: var(--ink); box-shadow: inset 0 0 0 1px var(--edge-2); }
+  .bouton.moyen { font-size: 16px; padding: 13px 20px; }
+
+  .hero { padding-block: clamp(46px, 8vw, 96px) 0; text-align: center; }
+  .hero .intro { max-width: 880px; gap: 22px; }
+  .nouveau { display: inline-flex; align-items: center; gap: 10px; margin-inline: auto; padding: 7px 16px 7px 12px; border-radius: 999px;
+             background: rgba(255, 35, 64, .1); box-shadow: inset 0 0 0 1px rgba(255, 35, 64, .35); color: var(--ink);
+             font: 600 14px/1.2 "Chakra Petch", sans-serif; letter-spacing: 1.4px; text-decoration: none; }
+  .point { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; animation: pouls 2s infinite; }
+  @keyframes pouls { 0% { box-shadow: 0 0 0 0 rgba(255, 35, 64, .65); } 70% { box-shadow: 0 0 0 10px rgba(255, 35, 64, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 35, 64, 0); } }
+  .hero h1 .rouge { color: var(--accent); text-shadow: 0 0 40px rgba(255, 35, 64, .45); }
+  .hero p.lead { font-size: clamp(19px, 2.4vw, 23px); color: var(--text); max-width: 760px; margin-inline: auto; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+  .meta { color: var(--dim); font-size: 15.5px; letter-spacing: .2px; }
+  .meta b { font: 600 21px/1 Teko, sans-serif; color: var(--ink); letter-spacing: .6px; }
+  .faits { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; color: var(--dim); font-size: 16px; }
+  .faits span::before { content: "◆"; color: var(--accent); margin-right: 8px; font-size: 10px; vertical-align: 2px; }
+  .ecran { position: relative; margin: clamp(40px, 6vw, 70px) auto 0; max-width: 1100px; }
+  .ecran .cadre { position: relative; border-radius: 12px; background: #000;
+                  box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 50px 140px -30px rgba(255, 35, 64, .45), 0 36px 90px rgba(0, 0, 0, .7); }
+  @property --angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  .ecran .cadre::before { content: ""; position: absolute; inset: -1.5px; border-radius: 13px; z-index: -1;
+                          background: conic-gradient(from var(--angle), transparent 0 58%, rgba(255, 35, 64, .9) 72%, transparent 86%); animation: tourne 7s linear infinite; }
+  @keyframes tourne { to { --angle: 360deg; } }
+  .ecran .cadre img { width: 100%; border-radius: 12px; }
+  .legende { position: relative; color: var(--dim); font-size: 15px; margin-top: 16px; text-align: center; }
+
+  section { padding-top: clamp(80px, 11vw, 136px); }
+  .entete { display: grid; gap: 16px; justify-items: center; text-align: center; margin-bottom: clamp(36px, 5vw, 56px); }
+  .entete p { color: var(--dim); font-size: clamp(18px, 2.2vw, 21px); max-width: 720px; }
+  .rangee { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(28px, 4.5vw, 56px); align-items: center; }
+  .rangee + .rangee, .sortes + .rangee { margin-top: clamp(64px, 9vw, 110px); }
+  .rangee.inverse { grid-template-columns: 1fr 1.4fr; }
+  .rangee.inverse .visuel { order: 2; }
+  .rangee .texte { position: relative; display: grid; gap: 18px; align-content: start; }
+  .rangee .texte > p { font-size: 19px; }
+  @media (max-width: 900px) { .rangee, .rangee.inverse { grid-template-columns: minmax(0, 1fr); } .rangee.inverse .visuel { order: 0; } }
+  .visuel { perspective: 1600px; }
+  .visuel .capture { position: relative; border-radius: 10px; overflow: hidden;
+                     box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 30px 80px -20px rgba(255, 35, 64, .28), 0 24px 60px rgba(0, 0, 0, .6);
+                     transform: rotateY(var(--pivot, -5deg)) rotateX(1.5deg); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .rangee.inverse .visuel .capture { --pivot: 5deg; }
+  .visuel .capture:hover { transform: none; }
+  .capture img { width: 100%; }
+  .puces { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+  .puces li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; }
+  .puces li::before { content: ""; width: 14px; height: 14px; margin-top: 6px; background: var(--accent);
+                      clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 4px 100%, 0 calc(100% - 4px)); }
+
+  .carte { position: relative; padding: 22px 22px 24px; background: var(--panel);
+           clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+           display: grid; gap: 10px; align-content: start; }
+  .carte::after { content: ""; position: absolute; left: 0; top: 0; width: 46px; height: 2px; background: var(--accent); }
+  .carte h4 { margin: 0; color: var(--ink); font: 700 19px/1.2 "Chakra Petch", sans-serif; }
+  .carte p { color: var(--dim); font-size: 16.5px; line-height: 1.5; }
+  .carte .icone { width: 38px; height: 38px; color: var(--accent); }
+  .carte .icone svg { width: 38px; height: 38px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .grille { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+
+  /* Les sortes de fonds d'écran : une image qui montre la chose, puis ce qu'elle fait. */
+  .sortes { display: grid; gap: 16px; grid-template-columns: repeat(6, 1fr); }
+  .sorte { grid-column: span 2; display: grid; grid-template-rows: auto 1fr; background: linear-gradient(180deg, var(--panel-2), var(--panel)); box-shadow: inset 0 0 0 1px var(--edge); }
+  .sorte.large { grid-column: span 3; }
+  @media (max-width: 960px) { .sorte, .sorte.large { grid-column: span 3; } }
+  @media (max-width: 620px) { .sorte, .sorte.large { grid-column: 1 / -1; } }
+  .sorte .image { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; margin: 1px 1px 0; }
+  .sorte.large .image { aspect-ratio: 2.39; }
+  .sorte .image > img, .sorte .image > video { width: 100%; height: 100%; object-fit: cover; }
+  .sorte .genre { position: absolute; left: 12px; top: 12px; z-index: 2; font: 600 12px/1 "Chakra Petch", sans-serif; letter-spacing: 1.4px; color: #fff; background: rgba(9, 9, 11, .8); box-shadow: inset 0 0 0 1px var(--edge-2); padding: 6px 9px; }
+  .sorte .genre.vif { background: var(--accent); box-shadow: none; }
+  .sorte .corps { padding: 18px 20px 20px; display: grid; gap: 8px; align-content: start; }
+  .sorte h3 { font-size: 21px; }
+  .sorte p { font-size: 16.5px; line-height: 1.5; }
+  /* Le diaporama : ses trois photos, l'une après l'autre. */
+  .fondu img { position: absolute; inset: 0; }
+  .fondu img:nth-child(2) { opacity: 0; animation: deuxieme 13s infinite; }
+  .fondu img:nth-child(3) { opacity: 0; animation: troisieme 13s infinite; }
+  @keyframes deuxieme { 0%, 28% { opacity: 0; } 35%, 92% { opacity: 1; } 93%, 100% { opacity: 0; } }
+  @keyframes troisieme { 0%, 61% { opacity: 0; } 68%, 93% { opacity: 1; } 100% { opacity: 0; } }
+  /* Étendu, ou un par moniteur : des moniteurs dessinés. */
+  .sorte .image.bureau { background: radial-gradient(420px 220px at 50% 0%, rgba(255, 35, 64, .16), transparent 70%), #0d0e11; display: flex; align-items: center; justify-content: center; gap: 2.2%; padding: 18px 4% 0; }
+  .bureau .moniteur { position: relative; overflow: hidden; border: 3px solid #2a2d34; border-radius: 4px; background: #000; box-shadow: 0 10px 26px rgba(0, 0, 0, .6); }
+  .bureau .moniteur img, .bureau .moniteur video { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+  .bureau.chacun .moniteur { width: 28%; aspect-ratio: 16 / 9; }
+  .bureau.chacun .moniteur.grand { width: 40%; aspect-ratio: 21 / 9; }
+  .bureau .nappe { position: relative; width: 100%; aspect-ratio: 640 / 236; }
+  .bureau .nappe img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .bureau .nappe img { clip-path: polygon(0 18%, 29% 18%, 29% 90%, 31% 90%, 31% 0, 69% 0, 69% 90%, 71% 90%, 71% 18%, 100% 18%, 100% 90%, 71% 90%, 71% 90%, 69% 90%, 69% 90%, 31% 90%, 31% 90%, 0 90%); }
+  .bureau .nappe i { position: absolute; border: 3px solid #2a2d34; border-radius: 4px; box-shadow: 0 10px 26px rgba(0, 0, 0, .6); }
+  .bureau .nappe i:nth-of-type(1) { left: 0; width: 29%; top: 18%; bottom: 10%; }
+  .bureau .nappe i:nth-of-type(2) { left: 31%; width: 38%; top: 0; bottom: 10%; }
+  .bureau .nappe i:nth-of-type(3) { left: 71%; width: 29%; top: 18%; bottom: 10%; }
+
+  /* L'avis d'un Windows plus ancien, et ce qui s'en vient. */
+  .avertissement { border-left: 3px solid var(--warm); padding: 14px 18px; background: linear-gradient(90deg, rgba(255, 176, 32, .09), transparent); display: grid; gap: 6px; }
+  .avertissement h4 { margin: 0; color: var(--warm); font: 700 18px/1.2 "Chakra Petch", sans-serif; }
+  .sortes + .avertissement { margin-top: 22px; }
+  .avertissement + .rangee { margin-top: clamp(64px, 9vw, 110px); }
+
+  /* Les refroidisseurs : leur afficheur. */
+  .afficheurs { display: grid; gap: 16px; }
+  .afficheur { background: linear-gradient(180deg, var(--panel-2), var(--panel)); box-shadow: inset 0 0 0 1px var(--edge); padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 22px; align-items: center; }
+  .afficheur img { width: 100%; border-radius: 6px; background: #0b0c0e; }
+  .afficheur b { font: 700 18px/1.2 "Chakra Petch", sans-serif; display: block; margin-bottom: 6px; }
+  .afficheur p { font-size: 16.5px; line-height: 1.45; color: var(--dim); }
+  @media (max-width: 480px) { .afficheur { grid-template-columns: minmax(0, 1fr); } }
+
+  /* La liste des écrans : essayé pour vrai, ou pas. */
+  .materiel { display: grid; gap: 1px; background: var(--edge); box-shadow: 0 0 0 1px var(--edge); }
+  .materiel > div { background: var(--panel); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.6fr) 158px; gap: 6px 22px; align-items: center; padding: 16px 20px; }
+  .materiel b { font: 600 18px/1.25 "Chakra Petch", sans-serif; }
+  .materiel p { color: var(--dim); font-size: 16.5px; line-height: 1.4; }
+  .etat { justify-self: end; font: 600 12.5px/1 "Chakra Petch", sans-serif; letter-spacing: 1px; padding: 8px 11px; white-space: nowrap; color: var(--green); box-shadow: inset 0 0 0 1px rgba(61, 220, 132, .45); }
+  .etat.moyen { color: var(--warm); box-shadow: inset 0 0 0 1px rgba(255, 176, 32, .45); }
+  @media (max-width: 820px) { .materiel > div { grid-template-columns: minmax(0, 1fr); } .etat { justify-self: start; margin-top: 4px; } }
+  .avenir { margin-top: 18px; padding: 24px 26px; background: linear-gradient(100deg, rgba(255, 35, 64, .16), rgba(255, 35, 64, .03) 70%), var(--panel); box-shadow: inset 0 0 0 1px rgba(255, 35, 64, .35); display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; align-items: start; }
+  .avenir .point { margin-top: 13px; width: 11px; height: 11px; }
+  .avenir h3 { font-size: 24px; margin-bottom: 8px; }
+  .avenir p { font-size: 18px; }
+
+  .installer { display: grid; gap: 26px; }
+  .etapes { counter-reset: etape; list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .etapes li { counter-increment: etape; position: relative; padding: 22px 20px 20px 72px; background: var(--panel); min-height: 110px;
+               clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }
+  .etapes li::before { content: counter(etape); position: absolute; left: 20px; top: 20px; width: 38px; height: 38px; display: grid; place-items: center;
+                       font: 600 26px/1 Teko, sans-serif; color: #fff; background: var(--accent);
+                       clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px)); }
+  .etapes p { font-size: 17px; }
+  code { font: 500 14px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--ink); background: rgba(255, 255, 255, .05); padding: 2px 7px; overflow-wrap: anywhere; }
+  .empreinte { display: grid; gap: 10px; }
+  .empreinte .ligne { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
+  .empreinte .ligne code { flex: 1 1 min(100%, 520px); padding: 12px 14px; box-shadow: inset 0 0 0 1px var(--edge); word-break: break-all; }
+  .copier { cursor: pointer; border: 0; padding: 0 18px; min-height: 46px; background: rgba(255, 255, 255, .05); color: var(--ink);
+            font: 600 15px/1 Rajdhani, sans-serif; letter-spacing: .5px; box-shadow: inset 0 0 0 1px var(--edge-2); }
+  .copier:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+  .copier.fait { color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+
+  .questions { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .questions div { background: linear-gradient(180deg, var(--panel-2), var(--panel)); box-shadow: inset 0 0 0 1px var(--edge); padding: 18px 20px; }
+  .questions h3 { font-size: 19px; margin-bottom: 6px; }
+  .apres-questions { margin-top: 22px; text-align: center; }
+  .lien-suite { display: inline-flex; align-items: center; gap: 6px; font: 600 16px/1.2 "Chakra Petch", sans-serif; color: var(--accent-hi); text-decoration: none; letter-spacing: .3px; }
+  .lien-suite:hover { text-decoration: underline; }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { animation: none !important; } }
+</style>
+</head>
+<body>
+<!-- gabarit : barre du haut (fabriquée par _outils/langues.py, ne pas modifier ici) -->
+<header class="site-barre site-part">
+  <div class="site-cadre">
+    <a class="site-marque" href="/" aria-label="Aurora, l'accueil"><img src="/favicon.svg" alt="" width="32" height="32"><span>AURORA</span></a>
+    <nav class="site-famille" aria-label="Les applications">
+      <a href="/aurora/"><img src="/favicon.svg" alt="" width="22" height="22"><span class="site-nom"><b>Aurora</b><small><span class="fr">Moniteur de PC</span><span class="en">PC monitor</span></small></span></a>
+      <a href="/backup/"><img src="/img/backup/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Backup</b><small><span class="fr">Sauvegarde</span><span class="en">File backup</span></small></span></a>
+      <a href="/files/"><img src="/img/files/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Files</b><small><span class="fr">Explorateur</span><span class="en">File explorer</span></small></span></a>
+      <a href="/display/" class="site-ici" aria-current="page"><img src="/img/display/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Display</b><small><span class="fr">Fonds et écrans</span><span class="en">Wallpapers</span></small></span></a>
+      <span class="site-sep" aria-hidden="true"></span>
+      <a class="site-simple" href="/jeux/">Gamers</a>
+      <a class="site-simple" href="/skins/">Skins</a>
+      <a class="site-simple" href="/faq/"><span class="fr">Aide</span><span class="en">Help</span></a>
+    </nav>
+    <div class="site-vide"></div>
+    <a class="site-kofi" href="https://ko-fi.com/auroraapp" rel="noopener" aria-label="Offrir un café"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9z"/></svg><span class="site-libelle"><span class="fr">Offrir un café</span><span class="en">Buy a coffee</span></span></a>
+    <div class="site-langues" role="group" aria-label="Langue / Language">
+      <button id="btn-fr" type="button" aria-pressed="true">FR</button>
+      <button id="btn-en" type="button" aria-pressed="false">EN</button>
+    </div>
+    <button class="site-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-tiroir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="site-tiroir" id="site-tiroir" aria-label="Menu">
+    <a href="/aurora/"><img src="/favicon.svg" alt="" width="28" height="28"><span>Aurora<small><span class="fr">Moniteur de PC</span><span class="en">PC monitor</span></small></span></a>
+    <a href="/backup/"><img src="/img/backup/logo.svg" alt="" width="28" height="28"><span>Aurora Backup<small><span class="fr">Sauvegarde de tes fichiers</span><span class="en">Backs up your files</span></small></span></a>
+    <a href="/files/"><img src="/img/files/logo.svg" alt="" width="28" height="28"><span>Aurora Files<small><span class="fr">Explorateur de fichiers</span><span class="en">File explorer</span></small></span></a>
+    <a href="/display/" class="site-ici" aria-current="page"><img src="/img/display/logo.svg" alt="" width="28" height="28"><span>Aurora Display<small><span class="fr">Fonds d'écran et écrans de boîtier</span><span class="en">Wallpapers and case screens</span></small></span></a>
+    <hr>
+    <a href="/jeux/"><span class="fr">Aurora pour les gamers</span><span class="en">Aurora for gamers</span></a>
+    <a href="/skins/">Skins</a>
+    <a href="/faq/"><span class="fr">Aide et questions</span><span class="en">Help and FAQ</span></a>
+    <a href="https://ko-fi.com/auroraapp" rel="noopener"><span class="fr">♥ Offrir un café</span><span class="en">♥ Buy a coffee</span></a>
+  </nav>
+</header>
+<div class="app-barre">
+  <div class="site-cadre">
+    <a class="app-nom" href="#haut"><img src="/img/display/logo.svg" alt="" width="26" height="26">Aurora Display <small>1.3.0</small></a>
+    <nav aria-label="Sur cette page">
+      <a href="#fonds"><span class="fr">Tes fonds d'écran</span><span class="en">Your wallpapers</span></a>
+      <a href="#boitier"><span class="fr">Ton boîtier</span><span class="en">Your case</span></a>
+      <a href="#ecrans-reconnus"><span class="fr">Écrans reconnus</span><span class="en">Supported screens</span></a>
+      <a href="#installer"><span class="fr">Installer</span><span class="en">Install</span></a>
+      <a href="#questions">Questions</a>
+      <a href="/display/versions/">Versions</a>
+    </nav>
+    <div class="site-vide"></div>
+    <a class="app-telecharger" href="#installer" aria-label="Télécharger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg><span class="site-libelle"><span class="fr">Télécharger</span><span class="en">Download</span></span></a>
+  </div>
+</div>
+<!-- gabarit : fin de la barre du haut -->
+
+<main id="haut">
+  <div class="hero">
+    <div class="wrap">
+      <div class="intro centre">
+        <a class="nouveau" href="#installer"><i class="point"></i><span class="fr">NOUVEAU · DE LA FAMILLE D'AURORA · GRATUIT</span><span class="en">NEW · FROM THE AURORA FAMILY · FREE</span></a>
+        <h1><span class="fr">Tous tes écrans, <span class="rouge">à&nbsp;ton&nbsp;goût.</span></span><span class="en">All your screens, <span class="rouge">your&nbsp;way.</span></span></h1>
+        <p class="lead">
+          <span class="fr">Aurora Display met <b>une photo, une vidéo, un GIF ou un diaporama derrière tes icônes</b>, sur un moniteur ou étendu sur plusieurs. Et si ton boîtier a son petit écran ou un refroidisseur à chiffres, il s'en occupe aussi. Gratuit, sans compte.</span>
+          <span class="en">Aurora Display puts <b>a photo, a video, a GIF or a slideshow behind your icons</b>, on one monitor or spanned over several. And if your case has its own little screen or a cooler with digits, it looks after that too. Free, no account.</span>
+        </p>
+        <div class="actions">
+          <a class="bouton" href="https://github.com/Neurogis44/aurora-display-versions/releases/download/v1.3.0/AuroraDisplay-Setup-1.3.0.exe">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+            <span class="fr">Télécharger Aurora Display</span><span class="en">Download Aurora Display</span>
+          </a>
+          <a class="bouton discret" href="#fonds"><span class="fr">Voir ce qu'il fait</span><span class="en">See what it does</span></a>
+        </div>
+        <p class="meta">
+          <span class="fr">Version <b>1.3.0</b> · 9,2&nbsp;Mo · signé par Denis Desbiens · Windows 10&nbsp;et 11</span>
+          <span class="en">Version <b>1.3.0</b> · 9.2&nbsp;MB · signed by Denis Desbiens · Windows 10&nbsp;and 11</span>
+        </p>
+        <div class="faits">
+          <span class="fr">Un fond par moniteur, ou un seul sur plusieurs</span><span class="en">One wallpaper per monitor, or one over several</span>
+          <span class="fr">En pause pendant tes jeux</span><span class="en">Paused during your games</span>
+          <span class="fr">Ton fond d'avant est gardé</span><span class="en">Your previous wallpaper is kept</span>
+          <span class="fr">Sans compte, sans publicité</span><span class="en">No account, no ads</span>
+        </div>
+      </div>
+      <div class="ecran">
+        <div class="cadre"><img width="1200" height="760" src="/img/display/fonds-fr.webp" data-src-fr="/img/display/fonds-fr.webp" data-src-en="/img/display/fonds-en.webp" alt="Aurora Display : trois moniteurs, une aurore boréale animée sur le principal, un coucher de soleil sur celui du haut" data-alt-fr="Aurora Display : trois moniteurs, une aurore boréale animée sur le principal, un coucher de soleil sur celui du haut" data-alt-en="Aurora Display: three monitors, an animated aurora borealis on the main one, a sunset on the one above"></div>
+        <p class="legende"><span class="fr">Le vrai Aurora Display&nbsp;: tes moniteurs tels qu'ils sont placés, tes contenus en bas. Un clic, et c'est ton fond.</span><span class="en">The real Aurora Display: your monitors placed as they are, your content at the bottom. One click, and it's your wallpaper.</span></p>
+      </div>
+    </div>
+  </div>
+
+  <section id="fonds">
+    <div class="wrap">
+      <div class="entete">
+        <div class="tag"><span class="fr">TES FONDS D'ÉCRAN</span><span class="en">YOUR WALLPAPERS</span></div>
+        <h2><span class="fr">Toutes les sortes, au même endroit</span><span class="en">Every kind, in one place</span></h2>
+        <p><span class="fr">Ajoute tes images et tes vidéos, choisis un moniteur, clique. Chaque sorte a ses propres réglages.</span><span class="en">Add your pictures and videos, pick a monitor, click. Each kind has its own settings.</span></p>
+      </div>
+
+      <div class="sortes">
+        <article class="sorte">
+          <div class="image"><span class="genre">IMAGE</span><img loading="lazy" width="480" height="270" src="/img/display/sorte-photo.webp" data-src-fr="/img/display/sorte-photo.webp" data-src-en="/img/display/sorte-photo.webp" alt="Un coucher de soleil sur un lac" data-alt-fr="Un coucher de soleil sur un lac" data-alt-en="A sunset over a lake"></div>
+          <div class="corps"><h3><span class="fr">Une photo</span><span class="en">A photo</span></h3>
+            <p><span class="fr">Tu choisis la partie qui se voit et sa lumière. C'est Windows qui l'affiche ensuite&nbsp;: rien ne tourne, ça ne coûte rien.</span><span class="en">You choose the part that shows and its brightness. Windows then displays it itself: nothing runs, it costs nothing.</span></p></div>
+        </article>
+        <article class="sorte">
+          <div class="image"><span class="genre vif"><span class="fr">VIDÉO</span><span class="en">VIDEO</span></span><video class="film" muted loop playsinline preload="none" width="480" height="270" aria-hidden="true" tabindex="-1" poster="/img/display/sorte-video-attente.webp" src="/img/display/sorte-video.mp4"></video></div>
+          <div class="corps"><h3><span class="fr">Une vidéo</span><span class="en">A video</span></h3>
+            <p><span class="fr">Elle joue derrière tes icônes, en boucle et sans le son. Sa vitesse se règle, et tu peux n'en garder qu'une image, au moment que tu choisis.</span><span class="en">It plays behind your icons, in a loop and without sound. Set its speed, or keep a single frame, at the moment you choose.</span></p></div>
+        </article>
+        <article class="sorte">
+          <div class="image"><span class="genre vif">GIF</span><video class="film" muted loop playsinline preload="none" width="480" height="270" aria-hidden="true" tabindex="-1" poster="/img/display/sorte-gif-attente.webp" src="/img/display/sorte-gif.mp4"></video></div>
+          <div class="corps"><h3><span class="fr">Un GIF</span><span class="en">A GIF</span></h3>
+            <p><span class="fr">Chaque image à son bon moment, comme son auteur l'a voulu. Au ralenti ou plus vite, si tu préfères.</span><span class="en">Each frame at its right time, as its author meant it. Slower or faster, if you prefer.</span></p></div>
+        </article>
+        <article class="sorte">
+          <div class="image fondu"><img loading="lazy" width="480" height="270" src="/img/display/sorte-diaporama-1.webp" data-src-fr="/img/display/sorte-diaporama-1.webp" data-src-en="/img/display/sorte-diaporama-1.webp" alt="Des montagnes au bord d'un lac" data-alt-fr="Des montagnes au bord d'un lac" data-alt-en="Mountains by a lake"><img loading="lazy" width="480" height="270" src="/img/display/sorte-diaporama-2.webp" data-src-fr="/img/display/sorte-diaporama-2.webp" data-src-en="/img/display/sorte-diaporama-2.webp" alt="Le même lac, une autre lumière" data-alt-fr="Le même lac, une autre lumière" data-alt-en="The same lake, in another light"><img loading="lazy" width="480" height="270" src="/img/display/sorte-diaporama-3.webp" data-src-fr="/img/display/sorte-diaporama-3.webp" data-src-en="/img/display/sorte-diaporama-3.webp" alt="Le même lac, le soir" data-alt-fr="Le même lac, le soir" data-alt-en="The same lake, in the evening"><span class="genre"><span class="fr">DIAPORAMA</span><span class="en">SLIDESHOW</span></span></div>
+          <div class="corps"><h3><span class="fr">Un diaporama</span><span class="en">A slideshow</span></h3>
+            <p><span class="fr">Un dossier de photos qui défile&nbsp;: toutes les 5 ou 15&nbsp;minutes, chaque heure ou chaque jour, mélangées ou dans l'ordre.</span><span class="en">A folder of photos that takes turns: every 5 or 15&nbsp;minutes, every hour or every day, shuffled or in order.</span></p></div>
+        </article>
+        <article class="sorte">
+          <div class="image bureau chacun"><span class="genre"><span class="fr">CHACUN LE SIEN</span><span class="en">ONE EACH</span></span>
+            <div class="moniteur"><img loading="lazy" width="480" height="270" src="/img/display/sorte-photo.webp" alt=""></div><div class="moniteur grand"><video class="film" muted loop playsinline preload="none" width="480" height="270" aria-hidden="true" tabindex="-1" poster="/img/display/sorte-video-attente.webp" src="/img/display/sorte-video.mp4"></video></div><div class="moniteur"><img loading="lazy" width="480" height="270" src="/img/display/sorte-diaporama-1.webp" alt=""></div></div>
+          <div class="corps"><h3><span class="fr">Un par moniteur</span><span class="en">One per monitor</span></h3>
+            <p><span class="fr">Une photo à gauche, une vidéo au milieu, un diaporama à droite&nbsp;: chaque moniteur a le sien, taillé à sa forme.</span><span class="en">A photo on the left, a video in the middle, a slideshow on the right: each monitor has its own, cut to its shape.</span></p></div>
+        </article>
+        <article class="sorte">
+          <div class="image bureau etendu"><span class="genre"><span class="fr">ÉTENDU</span><span class="en">SPANNED</span></span>
+            <div class="nappe"><img loading="lazy" width="640" height="268" src="/img/display/sorte-etendu.webp" data-src-fr="/img/display/sorte-etendu.webp" data-src-en="/img/display/sorte-etendu.webp" alt="Un seul coucher de soleil sur trois moniteurs" data-alt-fr="Un seul coucher de soleil sur trois moniteurs" data-alt-en="A single sunset over three monitors"><i></i><i></i><i></i></div></div>
+          <div class="corps"><h3><span class="fr">Un seul, sur plusieurs</span><span class="en">One, over several</span></h3>
+            <p><span class="fr">Coche deux moniteurs ou plus, placés comme sur ton bureau. Une vidéo étendue avance image pour image sur tous.</span><span class="en">Tick two monitors or more, placed as on your desk. A spanned video moves forward frame by frame on all of them.</span></p></div>
+        </article>
+      </div>
+
+      <div class="avertissement">
+        <h4><span class="fr">Les fonds animés demandent Windows&nbsp;11 24H2 ou plus récent</span><span class="en">Animated wallpapers need Windows&nbsp;11 24H2 or newer</span></h4>
+        <p><span class="fr">Avec un Windows plus ancien, une vidéo ou un GIF reste une image fixe. Les photos, les diaporamas et tout le reste ne changent pas. La ligne «&nbsp;Ton Windows&nbsp;», dans les Réglages, te dit où tu en es.</span><span class="en">With an older Windows, a video or a GIF stays a still picture. Photos, slideshows and everything else are the same. The “Your Windows” line, in Settings, tells you where you stand.</span></p>
+      </div>
+
+      <div class="rangee">
+        <div class="visuel"><div class="capture"><img loading="lazy" width="1200" height="760" src="/img/display/ajuster-fr.webp" data-src-fr="/img/display/ajuster-fr.webp" data-src-en="/img/display/ajuster-en.webp" alt="La page Ajuster : le cadre à glisser sur la vidéo, l'aperçu du bureau avec ses icônes, la vitesse et la lumière" data-alt-fr="La page Ajuster : le cadre à glisser sur la vidéo, l'aperçu du bureau avec ses icônes, la vitesse et la lumière" data-alt-en="The Adjust page: the frame to drag over the video, the preview of the desktop with its icons, speed and brightness"></div></div>
+        <div class="texte">
+          <h3><span class="fr">Place-le exactement comme tu veux</span><span class="en">Place it exactly the way you want</span></h3>
+          <p><span class="fr">Glisse le cadre, tourne la molette pour zoomer. Ton moniteur suit en direct.</span><span class="en">Drag the frame, turn the wheel to zoom. Your monitor follows live.</span></p>
+          <ul class="puces">
+            <li><span class="fr">Remplir l'écran, ou tout voir sans rien couper&nbsp;: autour, la même image, floue, ou du noir.</span><span class="en">Fill the screen, or see it all without cutting anything: around it, the same picture, blurred, or black.</span></li>
+            <li><span class="fr">Plus sombre, pour que tes icônes se lisent bien.</span><span class="en">Darker, so your icons read well.</span></li>
+            <li><span class="fr">Tes fichiers ne changent jamais&nbsp;: il retient seulement tes choix.</span><span class="en">Your files never change: it only remembers your choices.</span></li>
+            <li><span class="fr">«&nbsp;Annuler&nbsp;» remet tout comme avant, et ton ancien fond revient d'un clic.</span><span class="en">“Cancel” puts everything back, and your old wallpaper returns in one click.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rangee inverse">
+        <div class="visuel"><div class="capture"><img loading="lazy" width="1200" height="760" src="/img/display/etendu-fr.webp" data-src-fr="/img/display/etendu-fr.webp" data-src-en="/img/display/etendu-en.webp" alt="Une aurore boréale étendue sur deux moniteurs, le troisième garde son fond à lui" data-alt-fr="Une aurore boréale étendue sur deux moniteurs, le troisième garde son fond à lui" data-alt-en="An aurora borealis spanned over two monitors, the third one keeps its own wallpaper"></div></div>
+        <div class="texte">
+          <h3><span class="fr">Il sait se faire oublier</span><span class="en">It knows how to stay out of the way</span></h3>
+          <p><span class="fr">Un beau fond ne doit rien coûter à tes jeux ni à ta batterie.</span><span class="en">A nice wallpaper shouldn't cost your games or your battery anything.</span></p>
+          <ul class="puces">
+            <li><span class="fr">En pause sous une fenêtre agrandie, sur batterie, et pendant un jeu qu'Aurora reconnaît.</span><span class="en">Paused under a maximized window, on battery, and during a game Aurora recognizes.</span></li>
+            <li><span class="fr">C'est ta carte graphique qui travaille&nbsp;: deux vidéos à la fois ont pris environ 1&nbsp;% du processeur sur mon PC. Ce que ça coûte sur le tien est écrit dans la fenêtre.</span><span class="en">Your graphics card does the work: two videos at once took about 1% of the processor on my PC. What it costs on yours is written in the window.</span></li>
+            <li><span class="fr">Une vidéo étendue est lue une seule fois pour tous tes moniteurs.</span><span class="en">A spanned video is read only once for all your monitors.</span></li>
+            <li><span class="fr">Fermer la fenêtre n'arrête rien&nbsp;: il reste près de l'horloge.</span><span class="en">Closing the window stops nothing: it stays by the clock.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="boitier">
+    <div class="wrap">
+      <div class="entete">
+        <div class="tag"><span class="fr">DANS TON BOÎTIER</span><span class="en">INSIDE YOUR CASE</span></div>
+        <h2><span class="fr">Le petit écran et le refroidisseur aussi</span><span class="en">The little screen and the cooler too</span></h2>
+        <p><span class="fr">Branche-le&nbsp;: Aurora Display le reconnaît tout seul, et un onglet apparaît. Rien de tout ça chez toi&nbsp;? Tu ne verras que tes fonds d'écran.</span><span class="en">Plug it in: Aurora Display recognizes it on its own, and a tab appears. None of that at your place? You'll only see your wallpapers.</span></p>
+      </div>
+
+      <div class="rangee">
+        <div class="afficheurs">
+          <div class="afficheur"><img loading="lazy" width="248" height="147" src="/img/display/peerless-fr.webp" data-src-fr="/img/display/peerless-fr.webp" data-src-en="/img/display/peerless-en.webp" alt="L'afficheur du Peerless Assassin 120 Digital : le processeur à 54 degrés, la carte graphique à 43" data-alt-fr="L'afficheur du Peerless Assassin 120 Digital : le processeur à 54 degrés, la carte graphique à 43" data-alt-en="The Peerless Assassin 120 Digital's display: the processor at 54 degrees, the graphics card at 43">
+            <div><b>Peerless Assassin 120 Digital</b><p><span class="fr">Le processeur et la carte graphique, l'un sous l'autre&nbsp;: la température et la charge.</span><span class="en">The processor and the graphics card, one above the other: temperature and load.</span></p></div></div>
+          <div class="afficheur"><img loading="lazy" width="254" height="147" src="/img/display/x120-fr.webp" data-src-fr="/img/display/x120-fr.webp" data-src-en="/img/display/x120-en.webp" alt="L'afficheur de l'Assassin X 120 R Digital : un seul nombre à la fois" data-alt-fr="L'afficheur de l'Assassin X 120 R Digital : un seul nombre à la fois" data-alt-en="The Assassin X 120 R Digital's display: one number at a time">
+            <div><b>Assassin X 120 R Digital</b><p><span class="fr">Un nombre à la fois&nbsp;: le processeur, la carte graphique, ou les deux à tour de rôle.</span><span class="en">One number at a time: the processor, the graphics card, or both taking turns.</span></p></div></div>
+        </div>
+        <div class="texte">
+          <h3><span class="fr">Les refroidisseurs Digital de Thermalright</span><span class="en">Thermalright's Digital coolers</span></h3>
+          <p><span class="fr">Leurs chiffres montrent ce qu'Aurora lit, dans ta couleur.</span><span class="en">Their digits show what Aurora reads, in your color.</span></p>
+          <ul class="puces">
+            <li><span class="fr">«&nbsp;Suit la chaleur&nbsp;»&nbsp;: la couleur change avec la température. Ou la tienne, prise sur une roue&nbsp;; ou l'arc-en-ciel.</span><span class="en">“Follows the heat”: the color changes with the temperature. Or your own, picked on a wheel; or the rainbow.</span></li>
+            <li><span class="fr">En °C ou en °F, de faible à vive, et éteint la nuit si tu veux.</span><span class="en">In °C or °F, from dim to bright, and off at night if you like.</span></li>
+            <li><span class="fr">Leurs ventilateurs ne sont jamais touchés&nbsp;: ils restent à ta carte mère.</span><span class="en">Their fans are never touched: they stay with your motherboard.</span></li>
+            <li><span class="fr">Il leur faut Aurora ouverte, gratuite elle aussi&nbsp;: c'est elle qui lit les températures.</span><span class="en">They need Aurora open, free as well: that's what reads the temperatures.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rangee inverse">
+        <div class="visuel"><div class="capture"><img loading="lazy" width="1200" height="760" src="/img/display/boitier-fr.webp" data-src-fr="/img/display/boitier-fr.webp" data-src-en="/img/display/boitier-en.webp" alt="L'onglet Le boîtier : un Trofeo Vision, un HydroShift et un Peerless 120, et les contenus en dessous" data-alt-fr="L'onglet Le boîtier : un Trofeo Vision, un HydroShift et un Peerless 120, et les contenus en dessous" data-alt-en="The Case tab: a Trofeo Vision, a HydroShift and a Peerless 120, with the content below"></div></div>
+        <div class="texte">
+          <h3><span class="fr">Le petit écran de ton boîtier</span><span class="en">The little screen in your case</span></h3>
+          <p><span class="fr">Il montre les mêmes contenus que tes fonds, l'heure, ou l'état de ton PC.</span><span class="en">It shows the same content as your wallpapers, the time, or how your PC is doing.</span></p>
+          <ul class="puces">
+            <li><span class="fr">Chaque contenu se cadre à sa forme&nbsp;: une longue bande ou un carré.</span><span class="en">Each item is framed to its shape: a long strip or a square.</span></li>
+            <li><span class="fr">Il remplace TRCC et <span class="nb">L-Connect&nbsp;3</span> pour l'image. Il te propose de les fermer, et sait les remettre comme avant.</span><span class="en">It replaces TRCC and <span class="nb">L-Connect&nbsp;3</span> for the picture. It offers to close them, and can put them back as before.</span></li>
+            <li><span class="fr">Après une veille ou un câble débranché, l'image revient toute seule.</span><span class="en">After sleep or an unplugged cable, the picture comes back on its own.</span></li>
+            <li><span class="fr">Seulement des images&nbsp;: ta pompe et tes ventilateurs ne sont jamais réglés.</span><span class="en">Only pictures: your pump and fans are never controlled.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rangee">
+        <div class="visuel"><div class="capture"><img loading="lazy" width="1200" height="760" src="/img/display/aurora-fr.webp" data-src-fr="/img/display/aurora-fr.webp" data-src-en="/img/display/aurora-en.webp" alt="Le tableau de bord d'Aurora sur le petit écran : le processeur, la carte graphique, la mémoire et la musique" data-alt-fr="Le tableau de bord d'Aurora sur le petit écran : le processeur, la carte graphique, la mémoire et la musique" data-alt-en="Aurora's dashboard on the little screen: processor, graphics card, memory and music"></div></div>
+        <div class="texte">
+          <h3><span class="fr">Le tableau de bord d'Aurora</span><span class="en">Aurora's dashboard</span></h3>
+          <p><span class="fr">Avec <a href="/aurora/">Aurora</a> ouverte, ton petit écran te dit comment va ton PC.</span><span class="en">With <a href="/aurora/">Aurora</a> open, your little screen tells you how your PC is doing.</span></p>
+          <ul class="puces">
+            <li><span class="fr">Le processeur, la carte graphique, la mémoire, et leurs deux dernières minutes.</span><span class="en">The processor, the graphics card, the memory, and their last two minutes.</span></li>
+            <li><span class="fr">La musique qui joue avec sa pochette, ou les FPS de ton jeu.</span><span class="en">The music that's playing with its cover, or your game's FPS.</span></li>
+            <li><span class="fr">Aurora fermée&nbsp;? L'heure prend la place. Jamais de vieux chiffres.</span><span class="en">Aurora closed? The time takes over. Never old numbers.</span></li>
+            <li><span class="fr">L'heure en 24&nbsp;h ou en 12&nbsp;h, et tu choisis chaque panneau.</span><span class="en">The dashboard on the screen itself is in French for now; the window is in English.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ecrans-reconnus">
+    <div class="wrap">
+      <div class="entete">
+        <div class="tag"><span class="fr">ÉCRANS RECONNUS</span><span class="en">SUPPORTED SCREENS</span></div>
+        <h2><span class="fr">Ce que j'ai essayé pour vrai</span><span class="en">What I've tried for real</span></h2>
+        <p><span class="fr">Un écran qu'il ne connaît pas ne reçoit rien. Alors voici la liste, sans l'étirer.</span><span class="en">A screen it doesn't know gets nothing. So here's the list, without stretching it.</span></p>
+      </div>
+      <div class="materiel">
+        <div><b><span class="fr">Tes moniteurs</span><span class="en">Your monitors</span></b><p><span class="fr">Tous&nbsp;: les fonds d'écran marchent avec n'importe quel moniteur de Windows.</span><span class="en">All of them: wallpapers work with any monitor in Windows.</span></p><span class="etat"><span class="fr">TOUS</span><span class="en">ALL</span></span></div>
+        <div><b>Thermalright Peerless Assassin 120 Digital</b><p><span class="fr">Refroidisseur à chiffres, en USB.</span><span class="en">Cooler with digits, over USB.</span></p><span class="etat"><span class="fr">ESSAYÉ</span><span class="en">TESTED</span></span></div>
+        <div><b>Thermalright Assassin X 120 R Digital</b><p><span class="fr">Refroidisseur à chiffres, en USB.</span><span class="en">Cooler with digits, over USB.</span></p><span class="etat"><span class="fr">ESSAYÉ</span><span class="en">TESTED</span></span></div>
+        <div><b>Thermalright Trofeo Vision <span class="fr">9,16&nbsp;po</span><span class="en">9.16&nbsp;in</span></b><p><span class="fr">La longue bande, 1920 × 462, en USB.</span><span class="en">The long strip, 1920 × 462, over USB.</span></p><span class="etat"><span class="fr">ESSAYÉ</span><span class="en">TESTED</span></span></div>
+        <div><b>Lian Li HydroShift LCD</b><p><span class="fr">L'écran carré de la pompe, 480 × 480, en USB.</span><span class="en">The square screen on the pump, 480 × 480, over USB.</span></p><span class="etat"><span class="fr">ESSAYÉ</span><span class="en">TESTED</span></span></div>
+        <div><b><span class="fr">Un écran de boîtier en HDMI ou DisplayPort</span><span class="en">A case screen over HDMI or DisplayPort</span></b><p><span class="fr">Windows le voit comme un moniteur&nbsp;: il devrait marcher. Essayé sur un vrai moniteur, pas encore sur un écran de boîtier.</span><span class="en">Windows sees it as a monitor: it should work. Tested on a regular monitor, not yet on a case screen.</span></p><span class="etat moyen"><span class="fr">DEVRAIT MARCHER</span><span class="en">SHOULD WORK</span></span></div>
+      </div>
+      <div class="avenir">
+        <i class="point"></i>
+        <div>
+          <h3><span class="fr">D'autres écrans s'en viennent</span><span class="en">More screens are on the way</span></h3>
+          <p><span class="fr">Le développement continue pour ajouter de nouveaux écrans et de nouveaux refroidisseurs. Chacun arrive par une mise à jour, une fois essayé sur le vrai matériel. Le tien n'est pas dans la liste&nbsp;? <a href="mailto:contact@auroraapp.ca">Écris-moi son modèle</a>&nbsp;: ça m'aide à choisir le prochain.</span><span class="en">Development continues, to add new screens and new coolers. Each one arrives through an update, once tested on the real hardware. Yours isn't on the list? <a href="mailto:contact@auroraapp.ca">Write me its model</a>: it helps me pick the next one.</span></p>
+        </div>
+      </div>
+      <p class="legende"><span class="fr">Thermalright, Lian Li, TRCC et L-Connect sont les marques de leurs propriétaires. Aurora Display n'est ni fait ni approuvé par eux.</span><span class="en">Thermalright, Lian Li, TRCC and L-Connect are their owners' trademarks. Aurora Display is neither made nor approved by them.</span></p>
+    </div>
+  </section>
+
+  <section id="tout-seul">
+    <div class="wrap">
+      <div class="entete">
+        <div class="tag"><span class="fr">TOUT SEUL</span><span class="en">ON ITS OWN</span></div>
+        <h2><span class="fr">Tu choisis une fois, il s'occupe du reste</span><span class="en">You choose once, it does the rest</span></h2>
+      </div>
+      <div class="rangee">
+        <div class="visuel"><div class="capture"><img loading="lazy" width="1200" height="760" src="/img/display/automatique-fr.webp" data-src-fr="/img/display/automatique-fr.webp" data-src-en="/img/display/automatique-en.webp" alt="L'onglet Automatique : une alerte, un jeu, la nuit, le PC qui ne sert pas" data-alt-fr="L'onglet Automatique : une alerte, un jeu, la nuit, le PC qui ne sert pas" data-alt-en="The Automatic tab: an alert, a game, the night, the PC not in use"></div></div>
+        <div class="texte">
+          <h3><span class="fr">Des règles qui changent tout au bon moment</span><span class="en">Rules that change everything at the right time</span></h3>
+          <p><span class="fr">La nuit, du noir dans ton boîtier et une photo calme en fond. Le matin, tout revient.</span><span class="en">At night, black in your case and a calm photo as wallpaper. In the morning, everything comes back.</span></p>
+          <ul class="puces">
+            <li><span class="fr">Quatre règles sont prêtes&nbsp;: une alerte, un jeu, la nuit, et le PC qui ne sert pas. Tu peux ajouter les tiennes.</span><span class="en">Four rules are ready: an alert, a game, the night, and the PC not in use. You can add your own.</span></li>
+            <li><span class="fr">Pour chaque écran et chaque fond&nbsp;: un de tes contenus, une pause, ou «&nbsp;Ne change pas&nbsp;».</span><span class="en">For each screen and each wallpaper: some of your content, a pause, or “No change”.</span></li>
+            <li><span class="fr">Ce que tu choisis toi-même passe toujours avant.</span><span class="en">What you choose yourself always comes first.</span></li>
+            <li><span class="fr">Le jeu et l'alerte demandent Aurora ouverte&nbsp;; la nuit et le PC qui ne sert pas, rien du tout.</span><span class="en">The game and the alert need Aurora open; the night and the unused PC need nothing at all.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rangee inverse">
+        <div class="visuel"><div class="capture"><img loading="lazy" width="1200" height="760" src="/img/display/bandeau-fr.webp" data-src-fr="/img/display/bandeau-fr.webp" data-src-en="/img/display/bandeau-en.webp" alt="Le bandeau d'une nouvelle version, en haut de la fenêtre : Voir ce qui change, ou Installer" data-alt-fr="Le bandeau d'une nouvelle version, en haut de la fenêtre : Voir ce qui change, ou Installer" data-alt-en="The banner of a new version, at the top of the window: see what changes, or install"></div></div>
+        <div class="texte">
+          <h3><span class="fr">Les mises à jour, dans la fenêtre</span><span class="en">Updates, right in the window</span></h3>
+          <p><span class="fr">Comme Aurora, Backup et Files&nbsp;: une nouvelle version s'annonce par un bandeau, et rien ne s'installe sans ton clic.</span><span class="en">Like Aurora, Backup and Files: a new version shows up as a banner, and nothing installs without your click.</span></p>
+          <ul class="puces">
+            <li><span class="fr">Tu lis ce qui change avant de décider. «&nbsp;Plus tard&nbsp;» est toujours une bonne réponse.</span><span class="en">You read what changes before deciding. “Later” is always a fine answer.</span></li>
+            <li><span class="fr">L'installeur est vérifié avant de se lancer&nbsp;: sa signature, sa taille, son empreinte et son numéro.</span><span class="en">The installer is checked before it runs: its signature, size, fingerprint and number.</span></li>
+            <li><span class="fr">Il se ferme, s'installe et se rouvre tout seul. Tes contenus, tes règles et tes choix restent.</span><span class="en">It closes, installs and reopens on its own. Your content, rules and choices stay.</span></li>
+            <li><span class="fr">C'est aussi par là qu'arrivent les nouveaux écrans.</span><span class="en">It's also how new screens arrive.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="installer">
+    <div class="wrap installer">
+      <div class="entete">
+        <div class="tag"><span class="fr">INSTALLER</span><span class="en">INSTALL</span></div>
+        <h2><span class="fr">Deux minutes, et c'est fait</span><span class="en">Two minutes, and you're done</span></h2>
+        <p><span class="fr">Sans droits d'administrateur&nbsp;: il s'installe pour toi seulement.</span><span class="en">No administrator rights needed: it installs for you only.</span></p>
+      </div>
+      <ol class="etapes">
+        <li><p><span class="fr"><b>Télécharge</b> l'installeur (9,2&nbsp;Mo).</span><span class="en"><b>Download</b> the installer (9.2&nbsp;MB).</span></p></li>
+        <li><p><span class="fr"><b>Ouvre-le.</b> L'éditeur est «&nbsp;Denis Desbiens&nbsp;»&nbsp;: c'est moi.</span><span class="en"><b>Open it.</b> The publisher is “Denis Desbiens”: that's me.</span></p></li>
+        <li><p><span class="fr"><b>Ajoute une image ou une vidéo</b>, clique dessus&nbsp;: c'est ton fond. Le «&nbsp;?&nbsp;» en haut explique tout le reste.</span><span class="en"><b>Add a picture or a video</b>, click it: it's your wallpaper. The “?” at the top explains everything else.</span></p></li>
+      </ol>
+      <div class="actions">
+        <a class="bouton" href="https://github.com/Neurogis44/aurora-display-versions/releases/download/v1.3.0/AuroraDisplay-Setup-1.3.0.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+          <span class="fr">Télécharger Aurora Display 1.3.0</span><span class="en">Download Aurora Display 1.3.0</span>
+        </a>
+      </div>
+      <div class="avertissement">
+        <h4><span class="fr">Une version toute neuve</span><span class="en">A brand-new version</span></h4>
+        <p><span class="fr">Les premiers jours, Windows (SmartScreen) peut s'en méfier&nbsp;: clique <b>Informations complémentaires</b>, vérifie le nom de l'éditeur, puis <b>Exécuter quand même</b>.</span><span class="en">In the first days, Windows (SmartScreen) may be wary of it: click <b>More info</b>, check the publisher's name, then <b>Run anyway</b>.</span></p>
+      </div>
+      <div class="empreinte">
+        <p><span class="fr">Pour vérifier le fichier toi-même&nbsp;: clic droit → Propriétés → «&nbsp;Signatures numériques&nbsp;». Ou compare son empreinte, dans PowerShell&nbsp;: <code>Get-FileHash .\AuroraDisplay-Setup-1.3.0.exe -Algorithm SHA256</code></span><span class="en">To check the file yourself: right-click → Properties → “Digital Signatures”. Or compare its fingerprint, in PowerShell: <code>Get-FileHash .\AuroraDisplay-Setup-1.3.0.exe -Algorithm SHA256</code></span></p>
+        <div class="ligne">
+          <code id="empreinte">92CCC1FE714B65B5E44BA1DA049994231C56682150C7A120733F32C4C5268A0C</code>
+          <button class="copier" type="button" id="copier"><span class="fr">Copier</span><span class="en">Copy</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="wrap">
+      <div class="entete">
+        <div class="tag"><span>QUESTIONS</span></div>
+        <h2><span class="fr">Les réponses courtes</span><span class="en">The short answers</span></h2>
+      </div>
+      <div class="questions">
+        <div><h3><span class="fr">C'est vraiment gratuit&nbsp;?</span><span class="en">Is it really free?</span></h3>
+          <p><span class="fr">Oui, comme le reste de la famille&nbsp;: sans publicité, sans compte, sans rien à vendre.</span><span class="en">Yes, like the rest of the family: no ads, no account, nothing to sell.</span></p></div>
+        <div><h3><span class="fr">Il me faut un écran dans mon boîtier&nbsp;?</span><span class="en">Do I need a screen in my case?</span></h3>
+          <p><span class="fr">Non. Sans lui, Aurora Display est une application de fonds d'écran, et la fenêtre ne te parle de rien d'autre.</span><span class="en">No. Without one, Aurora Display is a wallpaper app, and the window doesn't mention anything else.</span></p></div>
+        <div><h3><span class="fr">Il me faut Aurora&nbsp;?</span><span class="en">Do I need Aurora?</span></h3>
+          <p><span class="fr">Pas pour tes fonds d'écran. Elle sert à montrer des températures, et aux règles d'un jeu ou d'une alerte.</span><span class="en">Not for your wallpapers. It's used to show temperatures, and for the game and alert rules.</span></p></div>
+        <div><h3><span class="fr">Ça ralentit mes jeux&nbsp;?</span><span class="en">Does it slow down my games?</span></h3>
+          <p><span class="fr">Une fenêtre agrandie ou un jeu en plein écran couvre le fond, qui s'arrête. Avec Aurora ouverte, tous les fonds s'arrêtent, même sur tes autres moniteurs.</span><span class="en">A maximized window or a full-screen game covers the wallpaper, which stops. With Aurora open, all the wallpapers stop, even on your other monitors.</span></p></div>
+        <div><h3><span class="fr">Est-ce que quelque chose est envoyé&nbsp;?</span><span class="en">Is anything sent?</span></h3>
+          <p><span class="fr">Une seule question, une fois par jour&nbsp;: «&nbsp;y a-t-il une nouvelle version&nbsp;?&nbsp;». Tes photos et tes vidéos restent chez toi.</span><span class="en">Just one question, once a day: “is there a new version?”. Your photos and videos stay home.</span></p></div>
+        <div><h3><span class="fr">Et si je le désinstalle&nbsp;?</span><span class="en">What if I uninstall it?</span></h3>
+          <p><span class="fr">Tes images et tes vidéos ne bougent pas. S'il avait fermé TRCC ou <span class="nb">L-Connect&nbsp;3</span>, il te propose de les remettre comme avant.</span><span class="en">Your pictures and videos don't move. If it had closed TRCC or <span class="nb">L-Connect&nbsp;3</span>, it offers to put them back as before.</span></p></div>
+      </div>
+      <p class="apres-questions"><a class="lien-suite" href="/faq/#questions-display"><span class="fr">Toutes les questions →</span><span class="en">All the questions →</span></a></p>
+    </div>
+  </section>
+</main>
+
+<!-- gabarit : bas de page (fabriqué par _outils/langues.py, ne pas modifier ici) -->
+<footer class="site-pied">
+  <div class="site-cadre site-colonnes">
+    <div class="site-qui">
+      <a class="site-marque" href="/"><img src="/favicon.svg" alt="" width="32" height="32"><span>AURORA<small class="site-par"><span class="fr">par Norylis Technologies</span><span class="en">by Norylis Technologies</span></small></span></a>
+      <p><span class="fr">Des logiciels gratuits pour Windows, en mots simples, sans compte ni publicité.</span><span class="en">Free software for Windows, in plain words, with no account and no ads.</span></p>
+      <a class="site-kofi" href="https://ko-fi.com/auroraapp" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9z"/></svg><span class="fr">Offrir un café</span><span class="en">Buy a coffee</span></a>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">Les applications</span><span class="en">The apps</span></p>
+      <ul>
+        <li><a href="/aurora/">Aurora</a></li>
+        <li><a href="/backup/">Aurora Backup</a></li>
+        <li><a href="/files/">Aurora Files</a></li>
+        <li><a href="/display/">Aurora Display</a></li>
+        <li><a href="/jeux/"><span class="fr">Aurora pour les gamers</span><span class="en">Aurora for gamers</span></a></li>
+        <li><a href="/skins/"><span class="fr">Les skins</span><span class="en">The skins</span></a></li>
+        <li><a href="/aurora/#stream-deck"><span class="fr">Le module Stream Deck</span><span class="en">The Stream Deck plugin</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">Aide</span><span class="en">Help</span></p>
+      <ul>
+        <li><a href="/faq/"><span class="fr">Questions fréquentes</span><span class="en">FAQ</span></a></li>
+        <li><span class="fr">Notes de version&nbsp;:</span><span class="en">Release notes:</span><br><a href="/aurora/versions/">Aurora</a> · <a href="/backup/versions/">Backup</a><br><a href="/files/versions/">Files</a> · <a href="/display/versions/">Display</a></li>
+        <li><a href="mailto:contact@auroraapp.ca"><span class="fr">Écrire à Denis</span><span class="en">Write to Denis</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">À propos</span><span class="en">About</span></p>
+      <ul>
+        <li><a href="/presse/"><span class="fr">Trousse de presse</span><span class="en">Press kit</span></a></li>
+        <li>Licences&nbsp;:<br><a href="/licence/">Aurora</a> · <a href="/backup/licence/">Backup</a><br><a href="/files/licence/">Files</a> · <a href="/display/licence/">Display</a></li>
+        <li><a href="/conditions/"><span class="fr">Conditions de vente</span><span class="en">Terms of sale</span></a></li>
+        <li><a href="/confidentialite/"><span class="fr">Confidentialité</span><span class="en">Privacy</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">Suivre</span><span class="en">Follow</span></p>
+      <ul>
+        <li><a href="https://discord.gg/fwftAMTeFK" rel="noopener">Discord</a></li>
+        <li><a href="https://www.youtube.com/@Auroraapp-info" rel="noopener">YouTube</a></li>
+        <li><a href="https://www.facebook.com/AuroraMoniteur" rel="noopener">Facebook</a></li>
+        <li><a href="https://alternativeto.net/software/aurora-hardware-monitor/about/" rel="noopener">AlternativeTo</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-cadre site-bas">
+    <span><span class="fr"><b class="site-droits">© 2026 Denis Desbiens · Norylis Technologies.</b> Des projets personnels, gratuits, offerts tels quels et sans garantie (voir leurs licences).</span><span class="en"><b class="site-droits">© 2026 Denis Desbiens · Norylis Technologies.</b> Personal projects, free, offered as is, with no warranty (see their licences).</span></span>
+    <span><span class="fr">Ce site compte ses visiteurs avec Cloudflare, sans cookie et sans rien qui identifie personne&nbsp;; les applications, elles, n'en savent rien.</span><span class="en">This site counts its visitors with Cloudflare, with no cookies and nothing that identifies anyone; the apps themselves know nothing about it.</span></span>
+  </div>
+</footer>
+<!-- gabarit : fin du bas de page -->
+
+<script>
+(function () {
+  var racine = document.documentElement;
+  var boutons = { fr: document.getElementById('btn-fr'), en: document.getElementById('btn-en') };
+  var titres = { fr: "Aurora Display — fonds d'écran animés gratuits pour Windows", en: "Aurora Display — Free Animated Wallpapers for Windows" };
+
+  function appliquer(choix) {
+    racine.setAttribute('data-lang', choix);
+    racine.lang = choix;
+    document.title = titres[choix];
+    boutons.fr.setAttribute('aria-pressed', String(choix === 'fr'));
+    boutons.en.setAttribute('aria-pressed', String(choix === 'en'));
+    document.querySelectorAll('[data-src-' + choix + ']').forEach(function (el) {
+      el.setAttribute('src', el.getAttribute('data-src-' + choix));
+      el.setAttribute('alt', el.getAttribute('data-alt-' + choix) || '');
+    });
+  }
+
+  // Chaque langue a sa propre adresse : le français à la racine, l'anglais sous /en/ (son lien « alternate »). La page
+  // reste dans sa langue, jamais d'après celle du navigateur (comme les autres pages du site). Un lien « ?lang=en » ou
+  // un choix déjà fait (FR, EN) mènent à l'autre adresse.
+  var ici = racine.getAttribute('data-langue-page') === 'en' ? 'en' : 'fr';
+  var lienAutre = document.querySelector('link[rel="alternate"][hreflang="' + (ici === 'en' ? 'fr' : 'en') + '"]');
+  var autre = lienAutre ? new URL(lienAutre.getAttribute('href'), location.href).pathname : null;
+  function retenir(choix) {
+    try { localStorage.setItem('aurora-langue', choix); } catch (e) { /* navigation privée */ }
+  }
+  function aller(choix) {
+    retenir(choix);
+    if (choix !== ici && autre) { location.href = autre + location.hash; }
+  }
+  var demandee = new URLSearchParams(location.search).get('lang');
+  var retenue = null;
+  try { retenue = localStorage.getItem('aurora-langue'); } catch (e) { /* idem */ }
+  var voulue = demandee === 'fr' || demandee === 'en' ? demandee : retenue;
+  if (voulue && voulue !== ici && autre) { location.replace(autre + location.hash); }
+  appliquer(ici);
+  boutons.fr.addEventListener('click', function () { aller('fr'); });
+  boutons.en.addEventListener('click', function () { aller('en'); });
+  // Un navigateur dans l'autre langue, sans choix fait : une pastille propose l'autre version.
+  var langueNavigateur = (navigator.language || 'fr').toLowerCase();
+  var autreLangue = ici === 'fr' ? langueNavigateur.indexOf('fr') !== 0 : langueNavigateur.indexOf('fr') === 0;
+  if (!voulue && autre && autreLangue) {
+    var pastille = document.createElement('a');
+    pastille.href = autre + location.hash;
+    pastille.lang = ici === 'fr' ? 'en' : 'fr';
+    pastille.textContent = ici === 'fr' ? 'English version →' : 'Version française →';
+    pastille.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:1000;padding:10px 18px;border-radius:999px;' +
+      'background:var(--accent,#ff2340);color:#fff;font:600 15px/1.2 Rajdhani,system-ui,sans-serif;text-decoration:none;' +
+      'box-shadow:0 8px 24px rgba(0,0,0,.4)';
+    pastille.addEventListener('click', function () { retenir(ici === 'fr' ? 'en' : 'fr'); });
+    document.body.appendChild(pastille);
+  }
+
+  // Les petits films des fonds d'écran : ils jouent seulement quand on les voit, et jamais si Windows demande moins
+  // d'animations (leur première image reste là).
+  var films = document.querySelectorAll('video.film');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var vus = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) {
+        if (!e.isIntersecting) { e.target.pause(); return; }
+        var debut = e.target.play();
+        if (debut) { debut.catch(function () {}); }
+      });
+    });
+    films.forEach(function (f) { vus.observe(f); });
+  }
+
+  // L'empreinte de l'installeur, copiée d'un clic.
+  var copier = document.getElementById('copier');
+  copier.addEventListener('click', function () {
+    var texte = document.getElementById('empreinte').textContent.trim();
+    var fini = function () {
+      copier.classList.add('fait');
+      setTimeout(function () { copier.classList.remove('fait'); }, 1600);
+    };
+    if (navigator.clipboard) { navigator.clipboard.writeText(texte).then(fini, function () {}); }
+  });
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "2b2e9afa214040b4842912487d06564f"}'></script>
+</body>
+</html>

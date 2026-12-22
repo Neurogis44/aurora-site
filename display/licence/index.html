@@ -1,0 +1,358 @@
+<!doctype html>
+<!-- Page écrite dans les deux langues : sa version anglaise (/en/…) et son référencement se refont avec _outils/langues.py. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Licence et vie privée — Aurora Display</title>
+<meta name="description" content="La licence d'Aurora Display, gratuit pour Windows, et tout ce qu'il envoie, garde et change : en mots simples.">
+<meta name="theme-color" content="#09090b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aurora Display — licence et vie privée">
+<meta property="og:description" content="Gratuit, et tes images restent chez toi : ce que tu peux faire d'Aurora Display, et la seule chose qu'il demande à Internet.">
+<meta property="og:image" content="https://auroraapp.ca/img/display/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- référencement : début (fabriqué par _outils/langues.py, ne pas modifier ici) -->
+<link rel="canonical" href="https://auroraapp.ca/display/licence/">
+<link rel="alternate" hreflang="fr" href="https://auroraapp.ca/display/licence/">
+<link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/display/licence/">
+<link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/display/licence/">
+<meta property="og:url" content="https://auroraapp.ca/display/licence/">
+<meta property="og:site_name" content="Aurora">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_US">
+<!-- référencement : fin -->
+<link rel="icon" href="/img/display/logo.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/polices/polices.css">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js" defer></script>
+<style>
+  /* Les couleurs du site (thème Carbone d'Aurora), comme la page Licence d'Aurora Files. */
+  html { scroll-behavior: smooth; }
+  body {
+    background:
+      radial-gradient(1200px 560px at 50% -260px, rgba(255, 35, 64, .2), transparent 70%),
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, .021) 0 3px, transparent 3px 6px),
+      repeating-linear-gradient(-45deg, rgba(0, 0, 0, .32) 0 3px, transparent 3px 6px),
+      var(--ground);
+    color: var(--text);
+    font: 500 18px/1.6 Rajdhani, "Segoe UI", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  a { color: var(--accent-hi); }
+  strong, b { color: var(--ink); font-weight: 600; }
+  h1, h2, h3 { font-family: "Chakra Petch", "Segoe UI", sans-serif; color: var(--ink); margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(34px, 6vw, 60px); line-height: 1.02; }
+  h2 { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.1; }
+  h3 { font-size: 21px; line-height: 1.2; }
+  p { margin: 0; }
+  p + p { margin-top: 12px; }
+  .nb { white-space: nowrap; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  .texte { max-width: 820px; }
+  .wrap.texte { max-width: 1120px; }
+  .wrap.texte > * { max-width: 820px; }
+  .tete { padding: 56px 0 30px; }
+  .tag { display: inline-block; font: 700 13px "Chakra Petch", sans-serif; letter-spacing: 2px; color: #fff; background: var(--accent); padding: 4px 12px; clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%); margin-bottom: 16px; }
+  .lead { max-width: 760px; margin-top: 16px; font-size: 20px; color: var(--ink); }
+  .version { margin-top: 18px; color: var(--dim); font-size: 16px; }
+  .tete .texte { margin-top: 18px; }
+  section { padding: 32px 0; border-top: 1px solid var(--edge); }
+  section h2 { margin-bottom: 12px; }
+  section h3 { margin: 22px 0 6px; }
+  .grille { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .grille.quatre { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+  .carte { background: linear-gradient(180deg, var(--panel-2), var(--panel)); box-shadow: inset 0 0 0 1px var(--edge); padding: 18px 20px; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px)); }
+  .carte h3 { margin: 0 0 10px; }
+  .carte.oui h3 { color: var(--green); }
+  .carte.non h3 { color: var(--accent-hi); }
+  .encadre { background: var(--panel); box-shadow: inset 0 0 0 1px var(--edge); border-left: 3px solid var(--accent); padding: 16px 20px; }
+  ul.liste { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  ul.liste li { position: relative; padding-left: 26px; }
+  .oui li::before { content: ""; position: absolute; left: 6px; top: .28em; width: 6px; height: 12px; border: solid var(--green); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+  .non li::before, .non li::after { content: ""; position: absolute; left: 2px; top: .78em; width: 14px; height: 2.5px; background: var(--accent-hi); }
+  .non li::before { transform: rotate(45deg); }
+  .non li::after { transform: rotate(-45deg); }
+  ul.points { margin: 10px 0 0; padding-left: 22px; }
+  ul.points li + li { margin-top: 8px; }
+  .encadre ul.points { margin-top: 0; }
+  .apres { margin-top: 12px; }
+  code { font: 600 16px Consolas, "Cascadia Mono", monospace; color: var(--ink); background: var(--panel-2); padding: 1px 6px; overflow-wrap: anywhere; }
+  @media (max-width: 560px) { body { font-size: 17px; } .tete { padding-top: 36px; } .lead { font-size: 18px; } }
+</style>
+</head>
+<body>
+<!-- gabarit : barre du haut (fabriquée par _outils/langues.py, ne pas modifier ici) -->
+<header class="site-barre">
+  <div class="site-cadre">
+    <a class="site-marque" href="/" aria-label="Aurora, l'accueil"><img src="/favicon.svg" alt="" width="32" height="32"><span>AURORA</span></a>
+    <nav class="site-famille" aria-label="Les applications">
+      <a href="/aurora/"><img src="/favicon.svg" alt="" width="22" height="22"><span class="site-nom"><b>Aurora</b><small><span class="fr">Moniteur de PC</span><span class="en">PC monitor</span></small></span></a>
+      <a href="/backup/"><img src="/img/backup/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Backup</b><small><span class="fr">Sauvegarde</span><span class="en">File backup</span></small></span></a>
+      <a href="/files/"><img src="/img/files/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Files</b><small><span class="fr">Explorateur</span><span class="en">File explorer</span></small></span></a>
+      <a href="/display/" class="site-ici" aria-current="page"><img src="/img/display/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Display</b><small><span class="fr">Fonds et écrans</span><span class="en">Wallpapers</span></small></span></a>
+      <span class="site-sep" aria-hidden="true"></span>
+      <a class="site-simple" href="/jeux/">Gamers</a>
+      <a class="site-simple" href="/skins/">Skins</a>
+      <a class="site-simple" href="/faq/"><span class="fr">Aide</span><span class="en">Help</span></a>
+    </nav>
+    <div class="site-vide"></div>
+    <a class="site-kofi" href="https://ko-fi.com/auroraapp" rel="noopener" aria-label="Offrir un café"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9z"/></svg><span class="site-libelle"><span class="fr">Offrir un café</span><span class="en">Buy a coffee</span></span></a>
+    <div class="site-langues" role="group" aria-label="Langue / Language">
+      <button id="btn-fr" type="button" aria-pressed="true">FR</button>
+      <button id="btn-en" type="button" aria-pressed="false">EN</button>
+    </div>
+    <button class="site-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-tiroir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="site-tiroir" id="site-tiroir" aria-label="Menu">
+    <a href="/aurora/"><img src="/favicon.svg" alt="" width="28" height="28"><span>Aurora<small><span class="fr">Moniteur de PC</span><span class="en">PC monitor</span></small></span></a>
+    <a href="/backup/"><img src="/img/backup/logo.svg" alt="" width="28" height="28"><span>Aurora Backup<small><span class="fr">Sauvegarde de tes fichiers</span><span class="en">Backs up your files</span></small></span></a>
+    <a href="/files/"><img src="/img/files/logo.svg" alt="" width="28" height="28"><span>Aurora Files<small><span class="fr">Explorateur de fichiers</span><span class="en">File explorer</span></small></span></a>
+    <a href="/display/" class="site-ici" aria-current="page"><img src="/img/display/logo.svg" alt="" width="28" height="28"><span>Aurora Display<small><span class="fr">Fonds d'écran et écrans de boîtier</span><span class="en">Wallpapers and case screens</span></small></span></a>
+    <hr>
+    <a href="/jeux/"><span class="fr">Aurora pour les gamers</span><span class="en">Aurora for gamers</span></a>
+    <a href="/skins/">Skins</a>
+    <a href="/faq/"><span class="fr">Aide et questions</span><span class="en">Help and FAQ</span></a>
+    <a href="https://ko-fi.com/auroraapp" rel="noopener"><span class="fr">♥ Offrir un café</span><span class="en">♥ Buy a coffee</span></a>
+  </nav>
+</header>
+<!-- gabarit : fin de la barre du haut -->
+
+<main>
+  <div class="tete">
+    <div class="wrap">
+      <div class="tag"><span class="fr">LICENCE · VIE PRIVÉE</span><span class="en">LICENCE · PRIVACY</span></div>
+      <h1><span class="fr">La licence d'Aurora Display, et ta vie privée</span><span class="en">Aurora Display's licence, and your privacy</span></h1>
+      <p class="lead"><span class="fr">Aurora Display est gratuit, et tes images restent chez toi. Voici ce que tu peux en faire, et tout ce qu'il envoie, garde et change, en mots simples.</span><span class="en">Aurora Display is free, and your pictures stay with you. Here's what you can do with it, and everything it sends, keeps and changes, in plain words.</span></p>
+      <div class="texte">
+        <p><span class="fr">Aurora Display © 2026&nbsp;Denis Desbiens. Tous droits réservés, sauf ce que cette licence te permet.</span><span class="en">Aurora Display © 2026&nbsp;Denis Desbiens. All rights reserved, except what this licence allows you.</span></p>
+        <p><span class="fr">En installant ou en utilisant Aurora Display, tu acceptes cette licence. Si tu ne l'acceptes pas, ne l'installe pas.</span><span class="en">By installing or using Aurora Display, you accept this licence. If you don't accept it, don't install it.</span></p>
+      </div>
+      <p class="version"><span class="fr">Version 1 du 22&nbsp;décembre 2026, pour Aurora Display&nbsp;1.3.0. La version française fait foi.</span><span class="en">Version 1, December&nbsp;22, 2026, for Aurora Display&nbsp;1.3.0. The French version governs.</span></p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="grille">
+        <div class="carte oui">
+          <h3><span class="fr">Ce que tu peux faire</span><span class="en">What you can do</span></h3>
+          <ul class="liste">
+            <li><span class="fr">Utiliser Aurora Display gratuitement, sur autant de PC que tu veux, à la maison comme au travail.</span><span class="en">Use Aurora Display for free, on as many PCs as you like, at home or at work.</span></li>
+            <li><span class="fr">Partager l'installeur tel quel, sans le modifier&nbsp;: le donner à un ami, le copier sur une clé USB, mettre un lien vers auroraapp.ca/display.</span><span class="en">Share the installer as is, unmodified: give it to a friend, copy it to a USB drive, link to auroraapp.ca/display.</span></li>
+            <li><span class="fr">Montrer Aurora Display dans une vidéo, un article ou une diffusion en direct, avec des captures d'écran et son logo.</span><span class="en">Show Aurora Display in a video, an article or a livestream, with screenshots and its logo.</span></li>
+          </ul>
+        </div>
+        <div class="carte non">
+          <h3><span class="fr">Ce que tu ne peux pas faire</span><span class="en">What you can't do</span></h3>
+          <ul class="liste">
+            <li><span class="fr">Vendre Aurora Display ou le faire payer, seul ou avec autre chose (un PC vendu avec Aurora Display déjà installé, un logiciel ou un service payant qui le fournit), sans mon accord écrit.</span><span class="en">Sell Aurora Display or charge for it, alone or with something else (a PC sold with Aurora Display preinstalled, paid software or a paid service that provides it), without my written permission.</span></li>
+            <li><span class="fr">Modifier Aurora Display ou son installeur, ou partager une version modifiée.</span><span class="en">Modify Aurora Display or its installer, or share a modified version.</span></li>
+            <li><span class="fr">Décompiler Aurora Display ou chercher à retrouver son code, sauf si la loi te le permet malgré cette interdiction.</span><span class="en">Decompile Aurora Display or try to recover its code, unless the law allows it despite this restriction.</span></li>
+            <li><span class="fr">Retirer le nom de l'auteur, ou présenter Aurora Display comme ton œuvre.</span><span class="en">Remove the author's name, or present Aurora Display as your own work.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap texte">
+      <h2><span class="fr">Sans garantie</span><span class="en">No warranty</span></h2>
+      <p><span class="fr">Aurora Display est offert tel quel, sans garantie d'aucune sorte, dans toute la mesure permise par la loi. Il a été mis au point et essayé avec soin, mais sur quelques PC et quelques écrans seulement.</span><span class="en">Aurora Display is provided as is, without warranty of any kind, to the fullest extent permitted by law. It was developed and tested with care, but on only a handful of PCs and screens.</span></p>
+      <p><span class="fr">À un écran de boîtier, il envoie des images et les messages qu'il faut pour les montrer, comme sa lumière&nbsp;; à un refroidisseur à chiffres, les couleurs de ses lumières. Il ne règle jamais une pompe ni un ventilateur, et ne touche jamais au logiciel interne d'un appareil. Un appareil qu'il ne connaît pas ne reçoit aucune image.</span><span class="en">To a case screen, it sends pictures and the messages needed to show them, such as its brightness; to a cooler with digits, the colors of its lights. It never controls a pump or a fan, and never touches a device's firmware. A device it doesn't know gets no picture.</span></p>
+      <p><span class="fr">Il n'est ni fait ni approuvé par les fabricants de ces appareils. Thermalright, Trofeo Vision, Peerless Assassin, TRCC, Lian Li, HydroShift et <span class="nb">L-Connect</span> sont les marques de leurs propriétaires&nbsp;; leurs noms servent seulement à dire avec quoi Aurora Display fonctionne.</span><span class="en">It's neither made nor approved by the makers of these devices. Thermalright, Trofeo Vision, Peerless Assassin, TRCC, Lian Li, HydroShift and <span class="nb">L-Connect</span> are their owners' trademarks; their names are only used to say what Aurora Display works with.</span></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap texte">
+      <h2><span class="fr">Responsabilité</span><span class="en">Liability</span></h2>
+      <p><span class="fr">Dans toute la mesure permise par la loi, l'auteur n'est pas responsable des dommages liés à l'utilisation d'Aurora Display ou à l'impossibilité de l'utiliser, comme des données perdues, du matériel endommagé, ou du temps ou des revenus perdus.</span><span class="en">To the fullest extent permitted by law, the author isn't liable for any damage arising from using Aurora Display or being unable to use it, such as lost data, damaged hardware, or lost time or income.</span></p>
+      <p><span class="fr">Rien dans cette licence ne t'enlève les droits que la loi te garantit et auxquels on ne peut pas renoncer.</span><span class="en">Nothing in this licence takes away the rights the law guarantees you and that can't be waived.</span></p>
+    </div>
+  </section>
+
+  <section id="vie-privee">
+    <div class="wrap texte">
+      <h2><span class="fr">Vie privée</span><span class="en">Privacy</span></h2>
+      <div class="encadre">
+        <ul class="points">
+          <li><span class="fr">Aurora Display ne parle à Internet que pour une chose&nbsp;: demander, au plus une fois par jour, s'il existe une nouvelle version, et la télécharger si tu le veux.</span><span class="en">Aurora Display talks to the Internet for one thing only: asking, at most once a day, whether there's a new version, and downloading it if you want it.</span></li>
+          <li><span class="fr">Jamais envoyés&nbsp;: tes images, tes vidéos, leurs noms, tes choix, tes moniteurs, tes températures, le nom de ton PC, ton nom. Pas de compte, pas de publicité, pas de télémétrie, aucun rapport de plantage.</span><span class="en">Never sent: your pictures, your videos, their names, your choices, your monitors, your temperatures, your PC's name, your name. No account, no ads, no telemetry, no crash report.</span></li>
+          <li><span class="fr">Tes fichiers ne changent jamais et ne bougent pas&nbsp;: Aurora Display retient seulement où ils sont.</span><span class="en">Your files never change and never move: Aurora Display only remembers where they are.</span></li>
+        </ul>
+      </div>
+
+      <h3><span class="fr">La vérification des mises à jour</span><span class="en">The update check</span></h3>
+      <p><span class="fr">Au plus une fois par jour, et quand tu cliques «&nbsp;Vérifier&nbsp;» dans les Réglages, Aurora Display demande à GitHub (<code>api.github.com</code>) sa dernière version publiée, dans le dépôt public où sont ses installeurs. Sa demande ne contient rien d'autre que son nom et sa version&nbsp;: comme pour toute page web, GitHub voit seulement l'adresse IP de ta connexion. S'il y a du nouveau, un bandeau te l'annonce. L'installeur ne se télécharge, de GitHub aussi, que quand tu cliques sur «&nbsp;Installer&nbsp;», et il est vérifié avant de se lancer&nbsp;: sa taille, son empreinte, sa signature au nom de Denis Desbiens et son numéro de version.</span><span class="en">At most once a day, and when you click “Check” in Settings, Aurora Display asks GitHub (<code>api.github.com</code>) for its latest published version, in the public repository that holds its installers. Its request contains nothing but its name and version: as for any web page, GitHub only sees your connection's IP address. If there's something new, a banner tells you. The installer only downloads, from GitHub too, when you click “Install”, and it's checked before it runs: its size, its fingerprint, its signature in Denis Desbiens' name and its version number.</span></p>
+
+      <h3><span class="fr">Ce qui reste chez toi</span><span class="en">What stays with you</span></h3>
+      <p><span class="fr">Tout est dans un seul dossier de ton compte, <code>%LOCALAPPDATA%\Aurora Display</code>&nbsp;:</span><span class="en">Everything is in a single folder of your account, <code>%LOCALAPPDATA%\Aurora Display</code>:</span></p>
+      <ul class="points">
+        <li><span class="fr"><b>Tes choix</b>, de petits fichiers texte&nbsp;: la liste de tes contenus (leur emplacement, jamais une copie), leur cadre, tes règles, tes réglages, et la mémoire des mises à jour.</span><span class="en"><b>Your choices</b>, small text files: the list of your content (where it is, never a copy), its framing, your rules, your settings, and the update memory.</span></li>
+        <li><span class="fr"><b>Tes écrans</b>&nbsp;: ceux déjà vus et quand, et l'identité de tes moniteurs (leur modèle et leur numéro de série, tels que Windows les donne), pour les reconnaître s'ils changent de prise.</span><span class="en"><b>Your screens</b>: the ones already seen and when, and your monitors' identity (their model and serial number, as Windows gives them), to recognize them if they change ports.</span></li>
+        <li><span class="fr"><b>Tes fonds d'écran</b> (<code>fonds</code>)&nbsp;: l'image taillée pour chaque moniteur, que Windows affiche, et une copie de ton fond d'avant, pour te le remettre.</span><span class="en"><b>Your wallpapers</b> (<code>fonds</code>): the picture cut for each monitor, which Windows displays, and a copy of your previous wallpaper, to put it back for you.</span></li>
+        <li><span class="fr"><b>Deux journaux</b>, <code>journal.txt</code> et <code>plantage.txt</code>&nbsp;: un écran perdu ou retrouvé, un contenu qui ne joue pas, une erreur. Ils restent petits, et je ne les vois que si tu me les envoies toi-même.</span><span class="en"><b>Two logs</b>, <code>journal.txt</code> and <code>plantage.txt</code>: a screen lost or found again, content that won't play, an error. They stay small, and I only see them if you send them to me yourself.</span></li>
+      </ul>
+
+      <h3><span class="fr">Ce qu'il lit</span><span class="en">What it reads</span></h3>
+      <ul class="points">
+        <li><span class="fr"><b>Aurora</b>, si tu l'as&nbsp;: les températures, la musique qui joue et le jeu en cours, chaque seconde, sur ce PC seulement (<code>127.0.0.1</code>). Il n'en garde rien et n'y change rien.</span><span class="en"><b>Aurora</b>, if you have it: the temperatures, the music that's playing and the game that's running, every second, on this PC only (<code>127.0.0.1</code>). It keeps none of it and changes nothing there.</span></li>
+        <li><span class="fr"><b>Windows</b>&nbsp;: tes moniteurs, si une fenêtre couvre ton fond, si le PC est sur batterie, et depuis combien de temps le clavier et la souris n'ont pas servi. Jamais ce que tu tapes, ni ce que montrent tes fenêtres.</span><span class="en"><b>Windows</b>: your monitors, whether a window covers your wallpaper, whether the PC is on battery, and how long the keyboard and mouse have been unused. Never what you type, nor what your windows show.</span></li>
+      </ul>
+
+      <h3><span class="fr">Ce qu'il change dans Windows</span><span class="en">What it changes in Windows</span></h3>
+      <ul class="points">
+        <li><span class="fr"><b>Ton fond d'écran</b>, quand tu en choisis un. «&nbsp;Remettre&nbsp;» ramène celui d'avant.</span><span class="en"><b>Your wallpaper</b>, when you choose one. “Restore” brings the previous one back.</span></li>
+        <li><span class="fr"><b>«&nbsp;Démarrer avec Windows&nbsp;»</b>, seulement si tu l'allumes&nbsp;: une ligne dans ton compte. Le même interrupteur la retire, et la désinstallation aussi.</span><span class="en"><b>“Start with Windows”</b>, only if you turn it on: one line in your account. The same switch removes it, and so does uninstalling.</span></li>
+        <li><span class="fr"><b>TRCC et <span class="nb">L-Connect 3</span></b>, seulement si tu le demandes et que tu dis oui à Windows&nbsp;: ils sont fermés et ne démarrent plus tout seuls. Rien n'est désinstallé, et les Réglages les remettent comme avant.</span><span class="en"><b>TRCC and <span class="nb">L-Connect 3</span></b>, only if you ask and say yes to Windows: they're closed and no longer start on their own. Nothing is uninstalled, and Settings puts them back as before.</span></li>
+      </ul>
+      <p class="apres"><span class="fr">La désinstallation te propose de remettre TRCC et <span class="nb">L-Connect 3</span> comme avant. Tes choix et ton fond d'écran restent&nbsp;: tu peux supprimer le dossier <code>%LOCALAPPDATA%\Aurora Display</code> si tu n'y reviens pas. Pour retrouver ton ancien fond, clique «&nbsp;Remettre&nbsp;» avant de désinstaller. Tes images et tes vidéos, elles, ne bougent jamais.</span><span class="en">Uninstalling offers to put TRCC and <span class="nb">L-Connect 3</span> back as before. Your choices and your wallpaper stay: you can delete the <code>%LOCALAPPDATA%\Aurora Display</code> folder if you're not coming back. To get your old wallpaper back, click “Restore” before uninstalling. Your pictures and videos never move.</span></p>
+
+      <h3><span class="fr">Ce que je reçois, et tes droits</span><span class="en">What I receive, and your rights</span></h3>
+      <p><span class="fr">Aurora Display ne m'envoie rien. Je reçois seulement ce que tu choisis de m'écrire à <a href="mailto:contact@auroraapp.ca">contact@auroraapp.ca</a>, comme le modèle de ton écran&nbsp;: je m'en sers pour te répondre et améliorer Aurora Display, jamais pour de la publicité, je ne le donne à personne, et je l'efface quand il ne sert plus.</span><span class="en">Aurora Display sends me nothing. I only receive what you choose to write to me at <a href="mailto:contact@auroraapp.ca">contact@auroraapp.ca</a>, such as your screen's model: I use it to answer you and improve Aurora Display, never for advertising, I don't give it to anyone, and I delete it once it's no longer useful.</span></p>
+      <p><span class="fr">Tu peux me demander en tout temps ce que j'ai à ton sujet, le faire corriger ou l'effacer&nbsp;: écris à la même adresse, je réponds moi-même dans les 30&nbsp;jours. Le responsable de la protection des renseignements personnels, c'est moi&nbsp;: Denis, créateur d'Aurora Display. Si ma réponse ne te satisfait pas, tu peux t'adresser à la <a href="https://www.cai.gouv.qc.ca/">Commission d'accès à l'information du Québec</a>. Le site auroraapp.ca a sa propre <a href="/confidentialite/">page Confidentialité</a>.</span><span class="en">You can ask me at any time what I have about you, have it corrected or deleted: write to the same address, I answer myself within 30&nbsp;days. The person in charge of protecting personal information is me: Denis, Aurora Display's creator. If my answer doesn't satisfy you, you can turn to Quebec's <a href="https://www.cai.gouv.qc.ca/">Commission d'accès à l'information</a>. The auroraapp.ca website has its own <a href="/confidentialite/?lang=en">privacy page</a>.</span></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grille quatre">
+        <div class="carte">
+          <h3><span class="fr">Composants d'autres auteurs</span><span class="en">Other authors' components</span></h3>
+          <p><span class="fr">Aurora Display contient des composants d'autres auteurs (des bibliothèques Rust, des polices). Chacun garde sa propre licence, qui l'emporte sur celle-ci pour ce composant. Elles sont dans le dossier «&nbsp;licences&nbsp;», à côté d'Aurora Display (<code>%LOCALAPPDATA%\Programs\Aurora Display\licences</code>), et «&nbsp;Les licences&nbsp;» des Réglages l'ouvre.</span><span class="en">Aurora Display includes components by other authors (Rust libraries, fonts). Each keeps its own licence, which prevails over this one for that component. They're in the “licences” folder next to Aurora Display (<code>%LOCALAPPDATA%\Programs\Aurora Display\licences</code>), and “The licenses” in Settings opens it.</span></p>
+        </div>
+        <div class="carte">
+          <h3><span class="fr">Fin de la licence</span><span class="en">Termination</span></h3>
+          <p><span class="fr">Si tu ne respectes pas cette licence, tu perds le droit d'utiliser Aurora Display et tu dois le désinstaller. Tes images et tes vidéos restent à toi.</span><span class="en">If you don't comply with this licence, you lose the right to use Aurora Display and must uninstall it. Your pictures and videos stay yours.</span></p>
+        </div>
+        <div class="carte">
+          <h3><span class="fr">Changements</span><span class="en">Changes</span></h3>
+          <p><span class="fr">Une nouvelle version d'Aurora Display peut venir avec une nouvelle version de cette page. Si Aurora Display se met un jour à envoyer quelque chose de nouveau, cette page changera avant, et sa date en haut aussi.</span><span class="en">A new version of Aurora Display may come with a new version of this page. If Aurora Display ever starts sending something new, this page will change first, and so will its date at the top.</span></p>
+        </div>
+        <div class="carte">
+          <h3><span class="fr">Loi applicable</span><span class="en">Governing law</span></h3>
+          <p><span class="fr">Cette licence est régie par les lois du Québec et par les lois fédérales du Canada qui s'y appliquent.</span><span class="en">This licence is governed by the laws of Quebec and the federal laws of Canada that apply there.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="site-note">
+  <div class="site-cadre">
+    <p><span class="fr">Une question sur cette page, ou une demande d'accord (vente, distribution)&nbsp;? Écris à <a href="mailto:contact@auroraapp.ca">contact@auroraapp.ca</a>.</span><span class="en">A question about this page, or a permission request (sale, distribution)? Write to <a href="mailto:contact@auroraapp.ca">contact@auroraapp.ca</a>.</span></p>
+  </div>
+</div>
+<!-- gabarit : bas de page (fabriqué par _outils/langues.py, ne pas modifier ici) -->
+<footer class="site-pied">
+  <div class="site-cadre site-colonnes">
+    <div class="site-qui">
+      <a class="site-marque" href="/"><img src="/favicon.svg" alt="" width="32" height="32"><span>AURORA<small class="site-par"><span class="fr">par Norylis Technologies</span><span class="en">by Norylis Technologies</span></small></span></a>
+      <p><span class="fr">Des logiciels gratuits pour Windows, en mots simples, sans compte ni publicité.</span><span class="en">Free software for Windows, in plain words, with no account and no ads.</span></p>
+      <a class="site-kofi" href="https://ko-fi.com/auroraapp" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9z"/></svg><span class="fr">Offrir un café</span><span class="en">Buy a coffee</span></a>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">Les applications</span><span class="en">The apps</span></p>
+      <ul>
+        <li><a href="/aurora/">Aurora</a></li>
+        <li><a href="/backup/">Aurora Backup</a></li>
+        <li><a href="/files/">Aurora Files</a></li>
+        <li><a href="/display/">Aurora Display</a></li>
+        <li><a href="/jeux/"><span class="fr">Aurora pour les gamers</span><span class="en">Aurora for gamers</span></a></li>
+        <li><a href="/skins/"><span class="fr">Les skins</span><span class="en">The skins</span></a></li>
+        <li><a href="/aurora/#stream-deck"><span class="fr">Le module Stream Deck</span><span class="en">The Stream Deck plugin</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">Aide</span><span class="en">Help</span></p>
+      <ul>
+        <li><a href="/faq/"><span class="fr">Questions fréquentes</span><span class="en">FAQ</span></a></li>
+        <li><span class="fr">Notes de version&nbsp;:</span><span class="en">Release notes:</span><br><a href="/aurora/versions/">Aurora</a> · <a href="/backup/versions/">Backup</a><br><a href="/files/versions/">Files</a> · <a href="/display/versions/">Display</a></li>
+        <li><a href="mailto:contact@auroraapp.ca"><span class="fr">Écrire à Denis</span><span class="en">Write to Denis</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">À propos</span><span class="en">About</span></p>
+      <ul>
+        <li><a href="/presse/"><span class="fr">Trousse de presse</span><span class="en">Press kit</span></a></li>
+        <li>Licences&nbsp;:<br><a href="/licence/">Aurora</a> · <a href="/backup/licence/">Backup</a><br><a href="/files/licence/">Files</a> · <a href="/display/licence/">Display</a></li>
+        <li><a href="/conditions/"><span class="fr">Conditions de vente</span><span class="en">Terms of sale</span></a></li>
+        <li><a href="/confidentialite/"><span class="fr">Confidentialité</span><span class="en">Privacy</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">Suivre</span><span class="en">Follow</span></p>
+      <ul>
+        <li><a href="https://discord.gg/fwftAMTeFK" rel="noopener">Discord</a></li>
+        <li><a href="https://www.youtube.com/@Auroraapp-info" rel="noopener">YouTube</a></li>
+        <li><a href="https://www.facebook.com/AuroraMoniteur" rel="noopener">Facebook</a></li>
+        <li><a href="https://alternativeto.net/software/aurora-hardware-monitor/about/" rel="noopener">AlternativeTo</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-cadre site-bas">
+    <span><span class="fr"><b class="site-droits">© 2026 Denis Desbiens · Norylis Technologies.</b> Des projets personnels, gratuits, offerts tels quels et sans garantie (voir leurs licences).</span><span class="en"><b class="site-droits">© 2026 Denis Desbiens · Norylis Technologies.</b> Personal projects, free, offered as is, with no warranty (see their licences).</span></span>
+    <span><span class="fr">Ce site compte ses visiteurs avec Cloudflare, sans cookie et sans rien qui identifie personne&nbsp;; les applications, elles, n'en savent rien.</span><span class="en">This site counts its visitors with Cloudflare, with no cookies and nothing that identifies anyone; the apps themselves know nothing about it.</span></span>
+  </div>
+</footer>
+<!-- gabarit : fin du bas de page -->
+
+<script>
+(function () {
+  var racine = document.documentElement;
+  var boutons = { fr: document.getElementById('btn-fr'), en: document.getElementById('btn-en') };
+  var titres = { fr: "Licence et vie privée — Aurora Display", en: "Licence and privacy — Aurora Display" };
+
+  function appliquer(choix) {
+    racine.setAttribute('data-lang', choix);
+    racine.lang = choix;
+    document.title = titres[choix];
+    boutons.fr.setAttribute('aria-pressed', String(choix === 'fr'));
+    boutons.en.setAttribute('aria-pressed', String(choix === 'en'));
+  }
+
+  // Chaque langue a sa propre adresse : le français à la racine, l'anglais sous /en/ (son lien « alternate »). La page
+  // reste dans sa langue, jamais d'après celle du navigateur : les robots des moteurs de recherche lisent en anglais, et
+  // prenaient les pages françaises pour des pages anglaises. Un lien « ?lang=en » (courriels, Readme anglais) ou un choix
+  // déjà fait (FR, EN) mènent à l'autre adresse.
+  var ici = racine.getAttribute('data-langue-page') === 'en' ? 'en' : 'fr';
+  var lienAutre = document.querySelector('link[rel="alternate"][hreflang="' + (ici === 'en' ? 'fr' : 'en') + '"]');
+  var autre = lienAutre ? new URL(lienAutre.getAttribute('href'), location.href).pathname : null;
+  function retenir(choix) {
+    try { localStorage.setItem('aurora-langue', choix); } catch (e) { /* navigation privée */ }
+  }
+  function aller(choix) {
+    retenir(choix);
+    if (choix !== ici && autre) { location.href = autre + location.hash; }
+  }
+  var demandee = new URLSearchParams(location.search).get('lang');
+  var retenue = null;
+  try { retenue = localStorage.getItem('aurora-langue'); } catch (e) { /* idem */ }
+  var voulue = demandee === 'fr' || demandee === 'en' ? demandee : retenue;
+  if (voulue && voulue !== ici && autre) { location.replace(autre + location.hash); }
+  appliquer(ici);
+  boutons.fr.addEventListener('click', function () { aller('fr'); });
+  boutons.en.addEventListener('click', function () { aller('en'); });
+  // Un navigateur dans l'autre langue, sans choix fait : une pastille propose l'autre version.
+  var langueNavigateur = (navigator.language || 'fr').toLowerCase();
+  var autreLangue = ici === 'fr' ? langueNavigateur.indexOf('fr') !== 0 : langueNavigateur.indexOf('fr') === 0;
+  if (!voulue && autre && autreLangue) {
+    var pastille = document.createElement('a');
+    pastille.href = autre + location.hash;
+    pastille.lang = ici === 'fr' ? 'en' : 'fr';
+    pastille.textContent = ici === 'fr' ? 'English version →' : 'Version française →';
+    pastille.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:1000;padding:10px 18px;border-radius:999px;' +
+      'background:var(--accent,#ff2340);color:#fff;font:600 15px/1.2 Rajdhani,system-ui,sans-serif;text-decoration:none;' +
+      'box-shadow:0 8px 24px rgba(0,0,0,.4)';
+    pastille.addEventListener('click', function () { retenir(ici === 'fr' ? 'en' : 'fr'); });
+    document.body.appendChild(pastille);
+  }
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "2b2e9afa214040b4842912487d06564f"}'></script>
+</body>
+</html>

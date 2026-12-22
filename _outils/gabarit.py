@@ -1,6 +1,6 @@
 """Ce qui est pareil sur toutes les pages d'auroraapp.ca (12/12/2026, la refonte du site).
 
-La barre de la famille en haut, la barre de l'application sur la page d'Aurora, d'Aurora Backup et d'Aurora Files, et le
+La barre de la famille en haut, la barre de l'application sur la page d'Aurora, d'Aurora Backup, d'Aurora Files et d'Aurora Display, et le
 bas de page sont écrits une seule fois, ici. _outils/langues.py les pose dans chaque page française entre deux marques,
 comme le bloc de référencement, puis fabrique la page anglaise avec le reste : ils ne peuvent plus diverger d'une page à
 l'autre. Leur style est dans css/site.css, ce qui bouge (le menu du téléphone, la section en cours, le bouton « Remonter
@@ -36,6 +36,8 @@ ADRESSES = {
     "aurora": "/aurora/",
     "backup": "/backup/",
     "files": "/files/",
+    # Aurora Display (22/12/2026, sa page d'après la maquette approuvée).
+    "display": "/display/",
     # La page « Aurora pour les gamers » (20/12/2026, maquette approuvée) : en anglais à /en/gaming/ (langues.py).
     "jeux": "/jeux/",
     "skins": "/skins/",
@@ -49,7 +51,7 @@ SUIVRE = [
     ("AlternativeTo", "https://alternativeto.net/software/aurora-hardware-monitor/about/"),
 ]
 
-# Les trois applications : leur logo, leur nom, leur rôle (court dans la barre, long dans le menu du téléphone), et ce
+# Les quatre applications : leur logo, leur nom, leur rôle (court dans la barre, long dans le menu du téléphone), et ce
 # qui permet de lire leur version dans leur page (la même ligne que leur fiche pour les moteurs de recherche).
 APPLICATIONS = {
     "aurora": {
@@ -72,6 +74,13 @@ APPLICATIONS = {
         "nom": "Aurora Files",
         "role": ("Explorateur", "File explorer"),
         "role_long": ("Explorateur de fichiers", "File explorer"),
+    },
+    "display": {
+        "logo": "/img/display/logo.svg",
+        "court": "Display",
+        "nom": "Aurora Display",
+        "role": ("Fonds et écrans", "Wallpapers"),
+        "role_long": ("Fonds d'écran et écrans de boîtier", "Wallpapers and case screens"),
     },
 }
 
@@ -99,6 +108,14 @@ SECTIONS_DE_FILES = [
     ("#installer", "Installer", "Install"),
     ("#questions", "Questions", "Questions"),
     ("/files/versions/", "Versions", "Versions"),
+]
+SECTIONS_DE_DISPLAY = [
+    ("#fonds", "Tes fonds d'écran", "Your wallpapers"),
+    ("#boitier", "Ton boîtier", "Your case"),
+    ("#ecrans-reconnus", "Écrans reconnus", "Supported screens"),
+    ("#installer", "Installer", "Install"),
+    ("#questions", "Questions", "Questions"),
+    ("/display/versions/", "Versions", "Versions"),
 ]
 PAGES = {
     "index.html": {"ici": "accueil"},
@@ -141,6 +158,19 @@ PAGES = {
         "courant": "/files/versions/",
         "version_depuis": "files/index.html",
     },
+    "display/index.html": {
+        "ici": "display",
+        "application": "display",
+        "sections": SECTIONS_DE_DISPLAY,
+    },
+    "display/versions/index.html": {
+        "ici": "display",
+        "application": "display",
+        "sections": SECTIONS_DE_DISPLAY,
+        "page": "/display/",
+        "courant": "/display/versions/",
+        "version_depuis": "display/index.html",
+    },
     "faq/index.html": {"ici": "aide"},
     "jeux/index.html": {"ici": "jeux"},
     "skins/index.html": {"ici": "skins", "polices_des_skins": True},
@@ -150,6 +180,7 @@ PAGES = {
     "confidentialite/index.html": {"ici": None},
     "backup/licence/index.html": {"ici": "backup"},
     "files/licence/index.html": {"ici": "files"},
+    "display/licence/index.html": {"ici": "display"},
     # La page « introuvable » : GitHub Pages la montre pour toute adresse qui n'existe pas. Seulement son gabarit : ni
     # page anglaise (elle change de langue sur place), ni référencement, ni place dans sitemap.xml.
     "404.html": {"ici": None},
@@ -297,20 +328,23 @@ def pied(fin: str) -> str:
         f'<a href="{ADRESSES["aurora"]}">Aurora</a>',
         f'<a href="{ADRESSES["backup"]}">Aurora Backup</a>',
         f'<a href="{ADRESSES["files"]}">Aurora Files</a>',
+        f'<a href="{ADRESSES["display"]}">Aurora Display</a>',
         f'<a href="{ADRESSES["jeux"]}">{deux("Aurora pour les gamers", "Aurora for gamers")}</a>',
         f'<a href="{ADRESSES["skins"]}">{deux("Les skins", "The skins")}</a>',
         f'<a href="{ADRESSES["aurora"]}#stream-deck">{deux("Le module Stream Deck", "The Stream Deck plugin")}</a>',
     ]
+    # Quatre applications ne tiennent pas sur une ligne : deux par deux, pour qu'aucun « · » ne traîne au bout.
+    versions = [f'<a href="{ADRESSES[cle]}versions/">{app["court"]}</a>' for cle, app in APPLICATIONS.items()]
+    deux_par_deux = "<br>".join(" · ".join(versions[i:i + 2]) for i in range(0, len(versions), 2))
     aide = [
         f'<a href="{ADRESSES["aide"]}">{deux("Questions fréquentes", "FAQ")}</a>',
-        deux("Notes de version&nbsp;:", "Release notes:") + "<br>" + " · ".join(
-            f'<a href="{ADRESSES[cle]}versions/">{app["court"]}</a>' for cle, app in APPLICATIONS.items()),
+        deux("Notes de version&nbsp;:", "Release notes:") + "<br>" + deux_par_deux,
         f'<a href="mailto:contact@auroraapp.ca">{deux("Écrire à Denis", "Write to Denis")}</a>',
     ]
     a_propos = [
         f'<a href="/presse/">{deux("Trousse de presse", "Press kit")}</a>',
-        'Licences&nbsp;:<br><a href="/licence/">Aurora</a> · <a href="/backup/licence/">Backup</a> · '
-        '<a href="/files/licence/">Files</a>',
+        'Licences&nbsp;:<br><a href="/licence/">Aurora</a> · <a href="/backup/licence/">Backup</a><br>'
+        '<a href="/files/licence/">Files</a> · <a href="/display/licence/">Display</a>',
         f'<a href="/conditions/">{deux("Conditions de vente", "Terms of sale")}</a>',
         f'<a href="/confidentialite/">{deux("Confidentialité", "Privacy")}</a>',
     ]
@@ -358,7 +392,7 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
           "December"]
 
 # Le même jour, la plus jeune application d'abord.
-ORDRE_DU_JOUR = {"files": 2, "backup": 1, "aurora": 0}
+ORDRE_DU_JOUR = {"display": 3, "files": 2, "backup": 1, "aurora": 0}
 
 
 def date_lisible(iso: str) -> str:
@@ -387,7 +421,8 @@ def telechargement(cle: str, fin: str) -> str:
     entier, decimale = lu["taille"]
     lignes = [
         '<div class="pied-app">',
-        f'  <a class="bouton moyen" href="{ADRESSES[cle]}">{deux("Découvrir " + app["court"], "Discover " + app["court"])}</a>',
+        # Quatre cartes de large : « Découvrir » laisse sa place à « Télécharger » ; le nom reste pour les lecteurs d'écran.
+        f'  <a class="bouton moyen" href="{ADRESSES[cle]}">{deux("Découvrir", "Discover")}<span class="site-cache"> {app["nom"]}</span></a>',
         f'  <a class="telecharger" href="{lu["lien"]}">{FLECHE}{deux("Télécharger", "Download")}</a>',
         "</div>",
         '<p class="ligne-meta">' + deux(

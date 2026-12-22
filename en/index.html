@@ -5,11 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aurora — Free PC Monitor, Backup and File Explorer for Windows</title>
-<meta name="description" content="Three free programs for Windows: Aurora watches your PC, Aurora Backup backs up your files, Aurora Files keeps them at hand. No account.">
+<meta name="description" content="Four free programs for Windows: Aurora watches your PC, Backup backs up your files, Files keeps them at hand, Display dresses up your screens. No account.">
 <meta name="theme-color" content="#09090b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Aurora — your PC, in plain words">
-<meta property="og:description" content="Three free programs for Windows: Aurora watches your PC, Aurora Backup keeps your files safe, Aurora Files puts them at your fingertips. No account, no ads.">
+<meta property="og:description" content="Four free programs for Windows: Aurora watches your PC, Aurora Backup keeps your files safe, Aurora Files puts them at your fingertips, Aurora Display dresses up your screens. No account, no ads.">
 <meta property="og:image" content="https://auroraapp.ca/img/v1/partage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <!-- référencement : début (fabriqué par _outils/langues.py, ne pas modifier ici) -->
@@ -158,23 +158,25 @@
   .hero .intro { max-width: 860px; }
   .bouton.moyen { font-size: 16px; padding: 13px 20px; }
 
-  /* Les trois applications, côte à côte. */
-  .apps { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); margin-top: clamp(40px, 6vw, 60px); text-align: left; }
-  @media (max-width: 1020px) { .apps { grid-template-columns: 1fr; max-width: 640px; margin-inline: auto; } }
+  /* Les quatre applications : quatre de large, deux par deux, puis une sous l'autre au téléphone (22/12/2026). */
+  .large { width: min(1360px, 100% - 32px); margin-inline: auto; }
+  .apps { display: grid; gap: 18px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(40px, 6vw, 60px); text-align: left; }
+  @media (max-width: 1160px) { .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 860px; margin-inline: auto; } }
+  @media (max-width: 680px) { .apps { grid-template-columns: minmax(0, 1fr); } }
   .app { position: relative; display: grid; grid-template-rows: auto 1fr; background: linear-gradient(180deg, var(--panel-2), var(--panel));
          box-shadow: inset 0 0 0 1px var(--edge); transition: box-shadow .25s, transform .25s; }
   .app:hover { box-shadow: inset 0 0 0 1px rgba(255, 35, 64, .55), 0 30px 70px -30px rgba(255, 35, 64, .45); transform: translateY(-3px); }
   .app .vignette { display: block; aspect-ratio: 16 / 9.4; overflow: hidden; border-bottom: 1px solid var(--edge); background: #000; }
   .app .vignette img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
   .app:hover .vignette img { transform: scale(1.035); }
-  .app .corps { display: flex; flex-direction: column; gap: 14px; padding: 22px; }
-  .app .tete { display: flex; align-items: center; gap: 13px; }
-  .app .tete img { width: 46px; height: 46px; }
-  .app .tete h3 { font-size: 25px; }
+  .app .corps { display: flex; flex-direction: column; gap: 14px; padding: 20px; }
+  .app .tete { display: flex; align-items: center; gap: 12px; }
+  .app .tete img { width: 42px; height: 42px; }
+  .app .tete h3 { font-size: 22px; }
   .app .tete h3 a { color: inherit; text-decoration: none; }
-  .app .genre { display: block; font: 600 12.5px/1.3 "Chakra Petch", sans-serif; letter-spacing: 1.6px; color: var(--accent-hi); text-transform: uppercase; }
-  .app .corps > p { font-size: 17.5px; line-height: 1.5; }
-  .app .puces { gap: 6px; font-size: 16.5px; }
+  .app .genre { display: block; font: 600 12px/1.3 "Chakra Petch", sans-serif; letter-spacing: 1.3px; color: var(--accent-hi); text-transform: uppercase; }
+  .app .corps > p { font-size: 17px; line-height: 1.5; }
+  .app .puces { gap: 6px; font-size: 16px; }
   .app .puces li { grid-template-columns: 16px 1fr; gap: 8px; }
   .app .puces li::before { width: 10px; height: 10px; margin-top: 7px; }
   .app .pied-app { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: auto; padding-top: 4px; }
@@ -260,6 +262,7 @@
       <a href="/en/aurora/"><img src="/favicon.svg" alt="" width="22" height="22"><span class="site-nom"><b>Aurora</b><small><span class="en">PC monitor</span></small></span></a>
       <a href="/en/backup/"><img src="/img/backup/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Backup</b><small><span class="en">File backup</span></small></span></a>
       <a href="/en/files/"><img src="/img/files/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Files</b><small><span class="en">File explorer</span></small></span></a>
+      <a href="/en/display/"><img src="/img/display/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Display</b><small><span class="en">Wallpapers</span></small></span></a>
       <span class="site-sep" aria-hidden="true"></span>
       <a class="site-simple" href="/en/gaming/">Gamers</a>
       <a class="site-simple" href="/en/skins/">Skins</a>
@@ -277,6 +280,7 @@
     <a href="/en/aurora/"><img src="/favicon.svg" alt="" width="28" height="28"><span>Aurora<small><span class="en">PC monitor</span></small></span></a>
     <a href="/en/backup/"><img src="/img/backup/logo.svg" alt="" width="28" height="28"><span>Aurora Backup<small><span class="en">Backs up your files</span></small></span></a>
     <a href="/en/files/"><img src="/img/files/logo.svg" alt="" width="28" height="28"><span>Aurora Files<small><span class="en">File explorer</span></small></span></a>
+    <a href="/en/display/"><img src="/img/display/logo.svg" alt="" width="28" height="28"><span>Aurora Display<small><span class="en">Wallpapers and case screens</span></small></span></a>
     <hr>
     <a href="/en/gaming/"><span class="en">Aurora for gamers</span></a>
     <a href="/en/skins/">Skins</a>
@@ -292,14 +296,15 @@
       <div class="intro centre">
         <span class="nouveau revele"><i class="point"></i><span class="en">FREE · NO ACCOUNT · FOR WINDOWS 10 AND 11</span></span>
         <h1 class="revele d1"><span class="en">Your PC, <span class="rouge">in&nbsp;plain&nbsp;words.</span></span></h1>
-        <p class="lead revele d2"><span class="en">Three free programs: <b>Aurora</b> watches your PC, <b>Aurora Backup</b> keeps your files safe, <b>Aurora Files</b> puts them at your fingertips. No ads, and nothing is sent unless you ask.</span></p>
+        <p class="lead revele d2"><span class="en">Four free programs: <b>Aurora</b> watches your PC, <b>Aurora Backup</b> keeps your files safe, <b>Aurora Files</b> puts them at your fingertips, <b>Aurora Display</b> dresses up your screens. No ads, and nothing is sent unless you ask.</span></p>
       </div>
-
+    </div>
+    <div class="large">
       <div class="apps" id="applications">
           <article class="app revele">
             <a class="vignette" href="/en/aurora/" tabindex="-1" aria-hidden="true"><img loading="lazy" width="1500" height="845" src="/img/v1/vue-en.webp" data-src-fr="/img/v1/vue-fr.webp" data-src-en="/img/v1/vue-en.webp" alt="Aurora's overview." data-alt-fr="La vue d'ensemble d'Aurora." data-alt-en="Aurora's overview."></a>
             <div class="corps">
-              <div class="tete"><img src="/favicon.svg" alt="" width="46" height="46"><div><h3><a href="/en/aurora/">Aurora</a></h3><span class="genre"><span class="en">PC monitor</span></span></div></div>
+              <div class="tete"><img src="/favicon.svg" alt="" width="42" height="42"><div><h3><a href="/en/aurora/">Aurora</a></h3><span class="genre"><span class="en">PC monitor</span></span></div></div>
               <p><span class="en">Your PC live and day after day: it tells you <b>whether it's doing well, what to do and what changed</b>.</span></p>
               <ul class="puces">
                 <li><span><span class="en">The Health tab, in plain words</span></span></li>
@@ -308,7 +313,7 @@
               </ul>
               <!-- gabarit : la carte d'Aurora (fabriqué par _outils/langues.py, ne pas modifier ici) -->
               <div class="pied-app">
-                <a class="bouton moyen" href="/en/aurora/"><span class="en">Discover Aurora</span></a>
+                <a class="bouton moyen" href="/en/aurora/"><span class="en">Discover</span><span class="site-cache"> Aurora</span></a>
                 <a class="telecharger" href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/download/v2.6.0/Aurora-Setup-2.6.0.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg><span class="en">Download</span></a>
               </div>
               <p class="ligne-meta"><span class="en">Version <b>2.6.0</b> · 42.8&nbsp;MB · signed</span></p>
@@ -319,7 +324,7 @@
           <article class="app revele d1">
             <a class="vignette" href="/en/backup/" tabindex="-1" aria-hidden="true"><img loading="lazy" width="1180" height="629" src="/img/backup/accueil-en.webp" data-src-fr="/img/backup/accueil-fr.webp" data-src-en="/img/backup/accueil-en.webp" alt="Aurora Backup's home screen: your files are safe, the last backup, what's protected and where" data-alt-fr="L'accueil d'Aurora Backup : tes fichiers sont à l'abri, la dernière sauvegarde, ce qui est protégé et où" data-alt-en="Aurora Backup's home screen: your files are safe, the last backup, what's protected and where"></a>
             <div class="corps">
-              <div class="tete"><img src="/img/backup/logo.svg" alt="" width="46" height="46"><div><h3><a href="/en/backup/">Aurora Backup</a></h3><span class="genre"><span class="en">File backup</span></span></div></div>
+              <div class="tete"><img src="/img/backup/logo.svg" alt="" width="42" height="42"><div><h3><a href="/en/backup/">Aurora Backup</a></h3><span class="genre"><span class="en">File backup</span></span></div></div>
               <p><span class="en">Your files copied to another drive, <b>on its own, once a day</b>. Nothing is ever deleted.</span></p>
               <ul class="puces">
                 <li><span><span class="en">An older version in two clicks</span></span></li>
@@ -328,7 +333,7 @@
               </ul>
               <!-- gabarit : la carte d'Aurora Backup (fabriqué par _outils/langues.py, ne pas modifier ici) -->
               <div class="pied-app">
-                <a class="bouton moyen" href="/en/backup/"><span class="en">Discover Backup</span></a>
+                <a class="bouton moyen" href="/en/backup/"><span class="en">Discover</span><span class="site-cache"> Aurora Backup</span></a>
                 <a class="telecharger" href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/download/backup-v1.7.0/AuroraBackup-Setup-1.7.0.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg><span class="en">Download</span></a>
               </div>
               <p class="ligne-meta"><span class="en">Version <b>1.7.0</b> · 8.2&nbsp;MB · signed</span></p>
@@ -337,10 +342,9 @@
           </article>
 
           <article class="app revele d2">
-            <span class="badge"><i class="point"></i><span class="en">NEW</span></span>
             <a class="vignette" href="/en/files/" tabindex="-1" aria-hidden="true"><img loading="lazy" width="1200" height="740" src="/img/files/accueil-en.webp" data-src-fr="/img/files/accueil-fr.webp" data-src-en="/img/files/accueil-en.webp" alt="Aurora Files' home screen: search, your folders, your drives and what you opened recently" data-alt-fr="L'accueil d'Aurora Files : la recherche, tes dossiers, tes disques et ce que tu as ouvert récemment" data-alt-en="Aurora Files' home screen: search, your folders, your drives and what you opened recently"></a>
             <div class="corps">
-              <div class="tete"><img src="/img/files/logo.svg" alt="" width="46" height="46"><div><h3><a href="/en/files/">Aurora Files</a></h3><span class="genre"><span class="en">File explorer</span></span></div></div>
+              <div class="tete"><img src="/img/files/logo.svg" alt="" width="42" height="42"><div><h3><a href="/en/files/">Aurora Files</a></h3><span class="genre"><span class="en">File explorer</span></span></div></div>
               <p><span class="en">A simple, good-looking explorer: <b>tabs, two sides, the preview</b>, and search across the whole PC as you type.</span></p>
               <ul class="puces">
                 <li><span><span class="en">Deleting means the Recycle Bin</span></span></li>
@@ -349,11 +353,32 @@
               </ul>
               <!-- gabarit : la carte d'Aurora Files (fabriqué par _outils/langues.py, ne pas modifier ici) -->
               <div class="pied-app">
-                <a class="bouton moyen" href="/en/files/"><span class="en">Discover Files</span></a>
+                <a class="bouton moyen" href="/en/files/"><span class="en">Discover</span><span class="site-cache"> Aurora Files</span></a>
                 <a class="telecharger" href="https://github.com/Neurogis44/aurora-files-versions/releases/download/v1.7.0/AuroraFiles-Setup-1.7.0.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg><span class="en">Download</span></a>
               </div>
               <p class="ligne-meta"><span class="en">Version <b>1.7.0</b> · 10.1&nbsp;MB · signed</span></p>
               <!-- gabarit : fin de la carte d'Aurora Files -->
+            </div>
+          </article>
+
+          <article class="app revele d3">
+            <span class="badge"><i class="point"></i><span class="en">NEW</span></span>
+            <a class="vignette" href="/en/display/" tabindex="-1" aria-hidden="true"><img loading="lazy" width="1200" height="760" src="/img/display/fonds-en.webp" data-src-fr="/img/display/fonds-fr.webp" data-src-en="/img/display/fonds-en.webp" alt="Aurora Display: three monitors, an animated aurora borealis on the main one, a sunset on the one above" data-alt-fr="Aurora Display : trois moniteurs, une aurore boréale animée sur le principal, un coucher de soleil sur celui du haut" data-alt-en="Aurora Display: three monitors, an animated aurora borealis on the main one, a sunset on the one above"></a>
+            <div class="corps">
+              <div class="tete"><img src="/img/display/logo.svg" alt="" width="42" height="42"><div><h3><a href="/en/display/">Aurora Display</a></h3><span class="genre"><span class="en">Wallpapers</span></span></div></div>
+              <p><span class="en">A photo, a video, a GIF or a slideshow <b>behind your icons</b>, and the little screen in your case.</span></p>
+              <ul class="puces">
+                <li><span><span class="en">One per monitor, or one spanned</span></span></li>
+                <li><span><span class="en">Coolers with digits too</span></span></li>
+                <li><span><span class="en">Paused during your games</span></span></li>
+              </ul>
+              <!-- gabarit : la carte d'Aurora Display (fabriqué par _outils/langues.py, ne pas modifier ici) -->
+              <div class="pied-app">
+                <a class="bouton moyen" href="/en/display/"><span class="en">Discover</span><span class="site-cache"> Aurora Display</span></a>
+                <a class="telecharger" href="https://github.com/Neurogis44/aurora-display-versions/releases/download/v1.3.0/AuroraDisplay-Setup-1.3.0.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg><span class="en">Download</span></a>
+              </div>
+              <p class="ligne-meta"><span class="en">Version <b>1.3.0</b> · 9.2&nbsp;MB · signed</span></p>
+              <!-- gabarit : fin de la carte d'Aurora Display -->
             </div>
           </article>
       </div>
@@ -366,7 +391,7 @@
       <div class="entete revele">
         <div class="tag"><span><span class="en">THE SAME PROMISE</span></span></div>
         <h2><span class="en">What they have in common</span></h2>
-        <p><span class="en">Three programs, one way of doing things.</span></p>
+        <p><span class="en">Four programs, one way of doing things.</span></p>
       </div>
       <div class="promesses revele">
           <div><span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9z"/></svg></span><h4><span class="en">Free, for real</span></h4><p><span class="en">No trial, no ads, nothing to unlock to use them.</span></p></div>
@@ -429,11 +454,12 @@
       <div class="revele">
         <!-- gabarit : quoi de neuf (fabriqué par _outils/langues.py, ne pas modifier ici) -->
         <div class="journal">
+          <a class="entree" href="/en/display/versions/#v-1-3-0"><time datetime="2026-12-22"><span class="en">December 22, 2026</span></time><img src="/img/display/logo.svg" alt="" width="40" height="40"><span class="quoi"><small>Aurora Display 1.3.0</small><b><span class="en">Your cooler with digits, and help in the window</span></b><span><span class="en">The first version offered to everyone. Without a screen in your case, your wallpapers come first.</span></span></span><span class="fleche" aria-hidden="true">›</span></a>
           <a class="entree" href="/en/files/versions/#v-1-7-0"><time datetime="2026-12-22"><span class="en">December 22, 2026</span></time><img src="/img/files/logo.svg" alt="" width="40" height="40"><span class="quoi"><small>Aurora Files 1.7.0</small><b><span class="en">Your photos, by date</span></b><span><span class="en">And OneDrive in its place, and what's taking up space on every drive.</span></span></span><span class="fleche" aria-hidden="true">›</span></a>
           <a class="entree" href="/en/backup/versions/#v-1-7-0"><time datetime="2026-12-22"><span class="en">December 22, 2026</span></time><img src="/img/backup/logo.svg" alt="" width="40" height="40"><span class="quoi"><small>Aurora Backup 1.7.0</small><b><span class="en">The ransomware alarm, the weekly check</span></b><span><span class="en">Your files get scrambled all at once? Nothing is copied. And every week, part of your copy is reread.</span></span></span><span class="fleche" aria-hidden="true">›</span></a>
           <a class="entree" href="/en/aurora/versions/#v-2-6-0"><time datetime="2026-12-19"><span class="en">December 19, 2026</span></time><img src="/favicon.svg" alt="" width="40" height="40"><span class="quoi"><small>Aurora 2.6.0</small><b><span class="en">Aurora sees your phone, and who's on the Internet</span></b><span><span class="en">Plugged in over USB, your phone shows up in the Drives panel. And “Apps”, in the Network panel, shows every program talking to the Internet.</span></span></span><span class="fleche" aria-hidden="true">›</span></a>
         </div>
-        <p class="apres-journal"><span class="en">Every version:</span> <a href="/en/aurora/versions/">Aurora</a> · <a href="/en/backup/versions/">Aurora Backup</a> · <a href="/en/files/versions/">Aurora Files</a></p>
+        <p class="apres-journal"><span class="en">Every version:</span> <a href="/en/aurora/versions/">Aurora</a> · <a href="/en/backup/versions/">Aurora Backup</a> · <a href="/en/files/versions/">Aurora Files</a> · <a href="/en/display/versions/">Aurora Display</a></p>
         <!-- gabarit : fin de quoi de neuf -->
       </div>
     </div>
@@ -448,11 +474,11 @@
           <source media="(max-width: 640px)" srcset="/img/norylis/bande-telephone.webp" width="1210" height="440">
           <img src="/img/norylis/bande.webp" width="1672" height="530" loading="lazy" decoding="async" alt="Norylis Technologies — Innovate, create, build tomorrow." data-alt-fr="Norylis Technologies — Innover, créer, bâtir demain." data-alt-en="Norylis Technologies — Innovate, create, build tomorrow.">
         </picture>
-        <figcaption><span class="en">Aurora, Aurora Backup and Aurora Files are made by <b>Norylis Technologies</b>.</span></figcaption>
+        <figcaption><span class="en">Aurora, Aurora Backup, Aurora Files and Aurora Display are made by <b>Norylis Technologies</b>.</span></figcaption>
       </figure>
       <div class="mot revele">
         <blockquote>
-          <p><span class="en">I built my own PCs for years, and I always wanted to know what goes on inside — not with columns of numbers, but in plain words. Aurora is the tool I wanted for myself. Backup and Files came from the same wish.</span></p>
+          <p><span class="en">I built my own PCs for years, and I always wanted to know what goes on inside — not with columns of numbers, but in plain words. Aurora is the tool I wanted for myself. Backup, Files and Display came from the same wish.</span></p>
           <p><span class="en">They are free, and they will stay that way. I want them to be for everyone, not just people who know their PC inside out.</span></p>
           <div class="signe"><span class="rond" aria-hidden="true">D</span><span><b>Denis</b><small><span class="en">Aurora's creator</span> · <span class="site-cie">Norylis Technologies</span></small></span></div>
         </blockquote>
@@ -485,6 +511,7 @@
         <li><a href="/en/aurora/">Aurora</a></li>
         <li><a href="/en/backup/">Aurora Backup</a></li>
         <li><a href="/en/files/">Aurora Files</a></li>
+        <li><a href="/en/display/">Aurora Display</a></li>
         <li><a href="/en/gaming/"><span class="en">Aurora for gamers</span></a></li>
         <li><a href="/en/skins/"><span class="en">The skins</span></a></li>
         <li><a href="/en/aurora/#stream-deck"><span class="en">The Stream Deck plugin</span></a></li>
@@ -494,7 +521,7 @@
       <p class="site-titre"><span class="en">Help</span></p>
       <ul>
         <li><a href="/en/faq/"><span class="en">FAQ</span></a></li>
-        <li><span class="en">Release notes:</span><br><a href="/en/aurora/versions/">Aurora</a> · <a href="/en/backup/versions/">Backup</a> · <a href="/en/files/versions/">Files</a></li>
+        <li><span class="en">Release notes:</span><br><a href="/en/aurora/versions/">Aurora</a> · <a href="/en/backup/versions/">Backup</a><br><a href="/en/files/versions/">Files</a> · <a href="/en/display/versions/">Display</a></li>
         <li><a href="mailto:contact@auroraapp.ca"><span class="en">Write to Denis</span></a></li>
       </ul>
     </div>
@@ -502,7 +529,7 @@
       <p class="site-titre"><span class="en">About</span></p>
       <ul>
         <li><a href="/en/presse/"><span class="en">Press kit</span></a></li>
-        <li>Licences&nbsp;:<br><a href="/en/licence/">Aurora</a> · <a href="/en/backup/licence/">Backup</a> · <a href="/en/files/licence/">Files</a></li>
+        <li>Licences&nbsp;:<br><a href="/en/licence/">Aurora</a> · <a href="/en/backup/licence/">Backup</a><br><a href="/en/files/licence/">Files</a> · <a href="/en/display/licence/">Display</a></li>
         <li><a href="/en/conditions/"><span class="en">Terms of sale</span></a></li>
         <li><a href="/en/confidentialite/"><span class="en">Privacy</span></a></li>
       </ul>
