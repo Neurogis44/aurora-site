@@ -5,11 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aurora Backup — Free Backup for Windows, No Hassle</title>
-<meta name="description" content="Aurora Backup copies your files to another drive, on its own, once a day. Nothing is ever overwritten or deleted. Free, no account.">
+<meta name="description" content="Aurora Backup copies your files to another drive, on its own, once a day. Nothing is overwritten, or deleted without your consent. Free, no account.">
 <meta name="theme-color" content="#09090b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Aurora Backup — your files, safe">
-<meta property="og:description" content="A backup you can forget about: your files copied to another drive, on its own, once a day, and nothing is ever deleted. Free, no account, no ads.">
+<meta property="og:description" content="A backup you can forget about: your files copied to another drive, on its own, once a day, and nothing is deleted without your consent. Free, no account, no ads.">
 <meta property="og:image" content="https://auroraapp.ca/img/backup/partage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <!-- référencement : début (fabriqué par _outils/langues.py, ne pas modifier ici) -->
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="Aurora">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="fr_CA">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aurora Backup","description":"Aurora Backup copies your files to another drive, on its own, once a day. Nothing is ever overwritten or deleted. Free, no account.","url":"https://auroraapp.ca/en/backup/","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.7.0","fileSize":"8.2 MB","downloadUrl":"https://github.com/Neurogis44/aurora-mises-a-jour/releases/download/backup-v1.7.0/AuroraBackup-Setup-1.7.0.exe","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@type":"Person","name":"Denis"},"image":"https://auroraapp.ca/img/backup/partage.jpg","screenshot":"https://auroraapp.ca/img/backup/accueil-en.webp"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aurora Backup","description":"Aurora Backup copies your files to another drive, on its own, once a day. Nothing is overwritten, or deleted without your consent. Free, no account.","url":"https://auroraapp.ca/en/backup/","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.8.0","fileSize":"8.4 MB","downloadUrl":"https://github.com/Neurogis44/aurora-mises-a-jour/releases/download/backup-v1.8.0/AuroraBackup-Setup-1.8.0.exe","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@type":"Person","name":"Denis"},"image":"https://auroraapp.ca/img/backup/partage.jpg","screenshot":"https://auroraapp.ca/img/backup/accueil-en.webp"}</script>
 <!-- référencement : fin -->
 <link rel="icon" href="/img/backup/logo.svg" type="image/svg+xml">
 <link rel="alternate icon" href="/favicon.ico" sizes="any">
@@ -192,7 +192,7 @@
 </header>
 <div class="app-barre">
   <div class="site-cadre">
-    <a class="app-nom" href="#haut"><img src="/img/backup/logo.svg" alt="" width="26" height="26">Aurora Backup <small>1.7.0</small></a>
+    <a class="app-nom" href="#haut"><img src="/img/backup/logo.svg" alt="" width="26" height="26">Aurora Backup <small>1.8.0</small></a>
     <nav aria-label="On this page">
       <a href="#ce-qu-elle-fait"><span class="en">What it does</span></a>
       <a href="#rien-n-est-efface"><span class="en">Nothing is deleted</span></a>
@@ -214,10 +214,10 @@
         <h1><span class="en">Your files, <span class="rouge">safe.</span></span></h1>
         <p class="lead">
           
-          <span class="en">Aurora Backup copies your files to another drive, <b>on its own, once a day</b>. Nothing is ever overwritten or deleted: an older version is two clicks away. No hassle, free, no account.</span>
+          <span class="en">Aurora Backup copies your files to another drive, <b>on its own, once a day</b>. Nothing is overwritten, and nothing is deleted without your consent: an older version is two clicks away. No hassle, free, no account.</span>
         </p>
         <div class="actions">
-          <a class="bouton" href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/download/backup-v1.7.0/AuroraBackup-Setup-1.7.0.exe">
+          <a class="bouton" href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/download/backup-v1.8.0/AuroraBackup-Setup-1.8.0.exe">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
             <span class="en">Download Aurora Backup</span>
           </a>
@@ -225,10 +225,10 @@
         </div>
         <p class="meta">
           
-          <span class="en">Version <b>1.7.0</b> · 8.2&nbsp;MB · signed by Denis Desbiens · Windows 10&nbsp;and 11</span>
+          <span class="en">Version <b>1.8.0</b> · 8.4&nbsp;MB · signed by Denis Desbiens · Windows 10&nbsp;and 11</span>
         </p>
         <div class="faits">
-          <span class="en">Nothing is ever deleted</span>
+          <span class="en">Nothing is deleted without your consent</span>
           <span class="en">Every copy checked</span>
           <span class="en">Your files never leave home</span>
           <span class="en">No account, no ads</span>
@@ -375,6 +375,7 @@
           <ul class="puces">
             <li><span class="en">Each zip is read back and compared before anything is erased.</span></li>
             <li><span class="en">A file whose date alone has changed is no longer copied again.</span></li>
+            <li><span class="en">A big file that only grows, like a log, is no longer kept twice.</span></li>
             <li><span class="en">From the next day, after a week, only when the drive fills up, or never: your choice.</span></li>
             <li><span class="en">Your up-to-date copy stays plain files that open without Aurora Backup.</span></li>
           </ul>
@@ -423,7 +424,7 @@
     <div class="wrap">
       <div class="entete">
         <div class="tag"><span class="en">YOUR FILES FIRST</span></div>
-        <h2><span class="en">Nothing is ever deleted</span></h2>
+        <h2><span class="en">Nothing is deleted without your consent</span></h2>
         <p><span class="en">A backup that loses a file is worse than no backup. So it plays it safe.</span></p>
       </div>
       <div class="grille">
@@ -457,14 +458,14 @@
         <p><span class="en">No administrator rights needed: it installs for you only.</span></p>
       </div>
       <ol class="etapes">
-        <li><p><span class="en"><b>Download</b> the installer (8.2&nbsp;MB).</span></p></li>
+        <li><p><span class="en"><b>Download</b> the installer (8.4&nbsp;MB).</span></p></li>
         <li><p><span class="en"><b>Open it.</b> Windows shows “Verified publisher: Denis Desbiens”.</span></p></li>
         <li><p><span class="en"><b>Choose</b> what to protect and where, then “Let's go”: the first copy starts.</span></p></li>
       </ol>
       <div class="actions">
-        <a class="bouton" href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/download/backup-v1.7.0/AuroraBackup-Setup-1.7.0.exe">
+        <a class="bouton" href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/download/backup-v1.8.0/AuroraBackup-Setup-1.8.0.exe">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
-          <span class="en">Download Aurora Backup 1.7.0</span>
+          <span class="en">Download Aurora Backup 1.8.0</span>
         </a>
       </div>
       <div class="avertissement">
@@ -472,9 +473,9 @@
         <p><span class="en">In the first days, Windows (SmartScreen) may be wary of it: click <b>More info</b>, check the publisher's name, then <b>Run anyway</b>.</span></p>
       </div>
       <div class="empreinte">
-        <p><span class="en">To check the file yourself: right-click → Properties → “Digital Signatures”. Or compare its fingerprint, in PowerShell: <code>Get-FileHash .\AuroraBackup-Setup-1.7.0.exe -Algorithm SHA256</code></span></p>
+        <p><span class="en">To check the file yourself: right-click → Properties → “Digital Signatures”. Or compare its fingerprint, in PowerShell: <code>Get-FileHash .\AuroraBackup-Setup-1.8.0.exe -Algorithm SHA256</code></span></p>
         <div class="ligne">
-          <code id="empreinte">172E0B36DEDE8D8424AF8368459D5DA9FCEA0DB97488733DDA76D358DD207B18</code>
+          <code id="empreinte">C81F578A89C03405F75AD0B5E8D58195FD38BD51A0D7E57FBC48F04EE9F82C93</code>
           <button class="copier" type="button" id="copier"><span class="en">Copy</span></button>
         </div>
       </div>

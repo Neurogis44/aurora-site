@@ -249,7 +249,7 @@
 </header>
 <div class="app-barre">
   <div class="site-cadre">
-    <a class="app-nom" href="/en/backup/"><img src="/img/backup/logo.svg" alt="" width="26" height="26">Aurora Backup <small>1.7.0</small></a>
+    <a class="app-nom" href="/en/backup/"><img src="/img/backup/logo.svg" alt="" width="26" height="26">Aurora Backup <small>1.8.0</small></a>
     <nav aria-label="On this page">
       <a href="/en/backup/#ce-qu-elle-fait"><span class="en">What it does</span></a>
       <a href="/en/backup/#rien-n-est-efface"><span class="en">Nothing is deleted</span></a>
@@ -275,9 +275,25 @@
   </div>
   <div class="wrap">
     <div class="versions">
-      <p class="annee"><span class="en">SERIES 1 · 11 VERSIONS</span></p>
-      <details class="version" id="v-1-7-0" open>
-        <summary><span class="numero">1.7.0</span><time datetime="2026-12-22"><span class="en">December 22, 2026</span></time><h2 class="titre"><span class="en">The ransomware alarm, the weekly check</span> <span class="neuf"><span class="en">CURRENT</span></span><small><span class="en">Your files get scrambled all at once? Nothing is copied. And every week, part of your copy is reread.</span></small></h2></summary>
+      <p class="annee"><span class="en">SERIES 1 · 12 VERSIONS</span></p>
+      <details class="version" id="v-1-8-0" open>
+        <summary><span class="numero">1.8.0</span><time datetime="2026-12-23"><span class="en">December 23, 2026</span></time><h2 class="titre"><span class="en">Big files, without duplicates</span> <span class="neuf"><span class="en">CURRENT</span></span><small><span class="en">A big file that grows is no longer kept twice, and you can keep fewer versions of the very big ones.</span></small></h2></summary>
+        <div class="dedans">
+          <ul class="puces">
+            <li><span><span class="en">A big file (10&nbsp;MB and up) that only grows, like a log or some mailboxes, is no longer kept twice. Its older version is the beginning of the new one: “Find a file” restores it as before, identical. Nothing goes away until the new version has been reread on the drive and compared.</span></span></li>
+            <li><span><span class="en">The duplicates already on your drive melt away on their own at your first backup, reread and compared first. That backup may take longer than usual.</span></span></li>
+            <li><span><span class="en">New: keep fewer versions of very big files (100&nbsp;MB and up) that change often. When it would free a lot of space, the home screen offers it. If you say yes, the most recent version of each day stays for 3&nbsp;days, then one a week for a month, then one a month. Nothing goes away without your yes, you can also keep them all, and it can be changed in Settings.</span></span></li>
+            <li><span><span class="en">A damaged copy never takes the place of a good version.</span></span></li>
+            <li><span><span class="en">The read-me file on your drive (LISEZ-MOI) now says what can be erased, and when.</span></span></li>
+            <li><span><span class="en">Adding a password to an existing copy: a rare case is fixed, when a folder in the copy pointed elsewhere on the PC.</span></span></li>
+            <li><span><span class="en">Update every PC in the family: an older version doesn't see, in “Find a file”, the older versions that are no longer kept twice (nothing in them is damaged).</span></span></li>
+          </ul>
+          <p class="garantie"><span class="en">Backup engine: it sorts the big files at the end of a backup. Your existing backups can still be read.</span></p>
+          <p class="bas"><a href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/tag/backup-v1.8.0" rel="noopener"><span class="en">This version on GitHub ↗</span></a></p>
+        </div>
+      </details>
+      <details class="version" id="v-1-7-0">
+        <summary><span class="numero">1.7.0</span><time datetime="2026-12-22"><span class="en">December 22, 2026</span></time><h2 class="titre"><span class="en">The ransomware alarm, the weekly check</span><small><span class="en">Your files get scrambled all at once? Nothing is copied. And every week, part of your copy is reread.</span></small></h2></summary>
         <div class="dedans">
           <ul class="puces">
             <li><span><span class="en">New: the ransomware alarm. A virus that demands a ransom scrambles your files so you can't open them any more. Before each backup, Aurora Backup checks whether many of your files have stopped opening all at once: if so, nothing is copied, your copy stays as it was, and the window tells you what to do, one step at a time. If you changed them yourself, “Everything is fine” lets the backup carry on.</span></span></li>

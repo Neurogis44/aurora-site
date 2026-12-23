@@ -169,17 +169,17 @@ PAGES = [
         "titre": ("Aurora Backup — sauvegarde gratuite pour Windows, sans prise de tête",
                   "Aurora Backup — Free Backup for Windows, No Hassle"),
         "description": (
-            "Aurora Backup copie tes fichiers sur un autre disque, toute seule, une fois par jour. Rien n'est jamais "
-            "écrasé ni effacé. Gratuite, sans compte.",
-            "Aurora Backup copies your files to another drive, on its own, once a day. Nothing is ever overwritten or "
-            "deleted. Free, no account.",
+            "Aurora Backup copie tes fichiers sur un autre disque, toute seule, une fois par jour. Rien n'est "
+            "écrasé, ni effacé sans ton accord. Gratuite, sans compte.",
+            "Aurora Backup copies your files to another drive, on its own, once a day. Nothing is overwritten, or "
+            "deleted without your consent. Free, no account.",
         ),
         "partage": ("Aurora Backup — tes fichiers, à l'abri", "Aurora Backup — your files, safe"),
         "partage_description": (
             "Une sauvegarde qui se fait oublier : tes fichiers copiés sur un autre disque, toute seule, une fois par jour, "
-            "et rien n'est jamais effacé. Gratuite, sans compte, sans publicité.",
+            "et rien n'est effacé sans ton accord. Gratuite, sans compte, sans publicité.",
             "A backup you can forget about: your files copied to another drive, on its own, once a day, and nothing is "
-            "ever deleted. Free, no account, no ads.",
+            "deleted without your consent. Free, no account, no ads.",
         ),
     },
     {
