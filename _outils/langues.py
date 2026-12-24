@@ -209,10 +209,10 @@ PAGES = [
         ),
         "partage": ("Aurora Backup — licence et vie privée", "Aurora Backup — licence and privacy"),
         "partage_description": (
-            "Gratuite, et tes fichiers restent chez toi : ce que tu peux faire d'Aurora Backup, et la seule chose qu'elle "
-            "demande à Internet.",
-            "Free, and your files stay with you: what you can do with Aurora Backup, and the only thing it asks the "
-            "Internet.",
+            "Gratuite, et tes fichiers restent chez toi, sauf si tu choisis ton nuage : ce que tu peux faire d'Aurora Backup, "
+            "et tout ce qu'elle envoie.",
+            "Free, and your files stay with you, unless you choose your cloud: what you can do with Aurora Backup, and "
+            "everything it sends.",
         ),
     },
     {
