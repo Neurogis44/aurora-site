@@ -249,7 +249,7 @@
 </header>
 <div class="app-barre">
   <div class="site-cadre">
-    <a class="app-nom" href="/en/backup/"><img src="/img/backup/logo.svg" alt="" width="26" height="26">Aurora Backup <small>1.8.0</small></a>
+    <a class="app-nom" href="/en/backup/"><img src="/img/backup/logo.svg" alt="" width="26" height="26">Aurora Backup <small>1.9.0</small></a>
     <nav aria-label="On this page">
       <a href="/en/backup/#ce-qu-elle-fait"><span class="en">What it does</span></a>
       <a href="/en/backup/#rien-n-est-efface"><span class="en">Nothing is deleted</span></a>
@@ -275,9 +275,29 @@
   </div>
   <div class="wrap">
     <div class="versions">
-      <p class="annee"><span class="en">SERIES 1 · 12 VERSIONS</span></p>
-      <details class="version" id="v-1-8-0" open>
-        <summary><span class="numero">1.8.0</span><time datetime="2026-12-23"><span class="en">December 23, 2026</span></time><h2 class="titre"><span class="en">Big files, without duplicates</span> <span class="neuf"><span class="en">CURRENT</span></span><small><span class="en">A big file that grows is no longer kept twice, and you can keep fewer versions of the very big ones.</span></small></h2></summary>
+      <p class="annee"><span class="en">SERIES 1 · 13 VERSIONS</span></p>
+      <details class="version" id="v-1-9-0" open>
+        <summary><span class="numero">1.9.0</span><time datetime="2026-12-24"><span class="en">December 24, 2026</span></time><h2 class="titre"><span class="en">A copy in your cloud, locked</span> <span class="neuf"><span class="en">CURRENT</span></span><small><span class="en">What matters also in your OneDrive or your Google Drive, and a new backup drive in two clicks.</span></small></h2></summary>
+        <div class="dedans">
+          <ul class="puces">
+            <li><span><span class="en">New: a copy of what matters in your cloud, your personal OneDrive or your Google Drive, already on your PC. Each file is locked before it leaves, and so is its name: without your password or your recovery key, nobody can open it. It stays off until you choose it, comes on top of your drive, and runs on its own once a day, even when the drive is unplugged.</span></span></li>
+            <li><span><span class="en">“Find a file” opens that copy too. And on a new PC, even without your drive, what you had put there goes back where it was.</span></span></li>
+            <li><span><span class="en">New: change or remove a backup drive, even when it's unplugged. Its copy stays on it, nothing there is erased; the window first tells you whether the other drive has everything.</span></span></li>
+            <li><span><span class="en">New: format a drive inside the PC, by typing its letter to confirm. The Windows one is always refused.</span></span></li>
+            <li><span><span class="en">New: format a backup drive, if that's really what you want. The window tells you what you would lose, and waits for a second checkbox.</span></span></li>
+            <li><span><span class="en">Fixed: before formatting, the window could say your copy stayed on your drive, even for a protected folder that had never been backed up yet. It now really looks for its copy, and warns you if there isn't one.</span></span></li>
+            <li><span><span class="en">Fixed: Google Drive presents itself to Windows as a drive, and Aurora Backup offered it like the others; your copy would have gone there without being locked. It's no longer offered as a drive. If you had already chosen it, your backup carries on, and the home screen tells you.</span></span></li>
+            <li><span><span class="en">A drive you plug in, rename or format shows up by itself: no need to close and reopen the window any more.</span></span></li>
+            <li><span><span class="en">“Start over with a new key” also makes your cloud copy again. The old one is only deleted once the new one has been received in full, or sooner, if space runs out and your drive has everything.</span></span></li>
+            <li><span><span class="en">The Advanced and Settings tabs are reorganised, and help has one more topic: your copy in your cloud.</span></span></li>
+            <li><span><span class="en">Two security passes, right down to the part that asks for Windows' permission to clone or format: it checks even more closely that the drive is the one you chose, and no longer accepts a working folder prepared by another program.</span></span></li>
+          </ul>
+          <p class="garantie"><span class="en">Backup engine: it can also put your files back from your cloud. Your existing backups can still be read.</span></p>
+          <p class="bas"><a href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/tag/backup-v1.9.0" rel="noopener"><span class="en">This version on GitHub ↗</span></a></p>
+        </div>
+      </details>
+      <details class="version" id="v-1-8-0">
+        <summary><span class="numero">1.8.0</span><time datetime="2026-12-23"><span class="en">December 23, 2026</span></time><h2 class="titre"><span class="en">Big files, without duplicates</span><small><span class="en">A big file that grows is no longer kept twice, and you can keep fewer versions of the very big ones.</span></small></h2></summary>
         <div class="dedans">
           <ul class="puces">
             <li><span><span class="en">A big file (10&nbsp;MB and up) that only grows, like a log or some mailboxes, is no longer kept twice. Its older version is the beginning of the new one: “Find a file” restores it as before, identical. Nothing goes away until the new version has been reread on the drive and compared.</span></span></li>
