@@ -249,7 +249,7 @@
 </header>
 <div class="app-barre">
   <div class="site-cadre">
-    <a class="app-nom" href="/backup/"><img src="/img/backup/logo.svg" alt="" width="26" height="26">Aurora Backup <small>1.9.0</small></a>
+    <a class="app-nom" href="/backup/"><img src="/img/backup/logo.svg" alt="" width="26" height="26">Aurora Backup <small>1.9.1</small></a>
     <nav aria-label="Sur cette page">
       <a href="/backup/#ce-qu-elle-fait"><span class="fr">Ce qu'elle fait</span><span class="en">What it does</span></a>
       <a href="/backup/#rien-n-est-efface"><span class="fr">Rien n'est effacé</span><span class="en">Nothing is deleted</span></a>
@@ -275,9 +275,25 @@
   </div>
   <div class="wrap">
     <div class="versions">
-      <p class="annee"><span class="fr">LA SÉRIE 1 · 13 VERSIONS</span><span class="en">SERIES 1 · 13 VERSIONS</span></p>
-      <details class="version" id="v-1-9-0" open>
-        <summary><span class="numero">1.9.0</span><time datetime="2026-12-24"><span class="fr">24 décembre 2026</span><span class="en">December 24, 2026</span></time><h2 class="titre"><span class="fr">Une copie dans ton nuage, verrouillée</span><span class="en">A copy in your cloud, locked</span> <span class="neuf"><span class="fr">ACTUELLE</span><span class="en">CURRENT</span></span><small><span class="fr">L'important aussi dans ton OneDrive ou ton Google Drive, et changer de disque de sauvegarde en deux clics.</span><span class="en">What matters also in your OneDrive or your Google Drive, and a new backup drive in two clicks.</span></small></h2></summary>
+      <p class="annee"><span class="fr">LA SÉRIE 1 · 14 VERSIONS</span><span class="en">SERIES 1 · 14 VERSIONS</span></p>
+      <details class="version" id="v-1-9-1" open>
+        <summary><span class="numero">1.9.1</span><time datetime="2026-12-25"><span class="fr">25 décembre 2026</span><span class="en">December 25, 2026</span></time><h2 class="titre"><span class="fr">Une carte mémoire échangée est reconnue</span><span class="en">A swapped memory card is noticed</span> <span class="neuf"><span class="fr">ACTUELLE</span><span class="en">CURRENT</span></span><small><span class="fr">Si tu changes de carte avant de formater ou de cloner, tout s'arrête. Et plus de sécurité dans les travaux sur les disques.</span><span class="en">If you swap cards before formatting or cloning, everything stops. And more security in the jobs that work on drives.</span></small></h2></summary>
+        <div class="dedans">
+          <ul class="puces">
+            <li><span><span class="fr">Corrigé&nbsp;: deux cartes mémoire pareilles, l'une après l'autre dans le même lecteur. Si tu changeais de carte entre ton choix et ton «&nbsp;oui&nbsp;» à Windows, c'est l'autre carte qui pouvait être effacée. Maintenant, Aurora Backup relit la carte juste avant d'écrire&nbsp;: si ce n'est plus celle que tu as choisie, elle s'arrête et rien n'est effacé. Le plus sûr reste de ne pas changer de carte à ce moment-là.</span><span class="en">Fixed: two identical memory cards, one after the other in the same reader. If you swapped cards between your choice and your “yes” to Windows, the other card could be erased. Now, Aurora Backup rereads the card just before writing: if it's no longer the one you chose, it stops and nothing is erased. The safest is still not to swap cards at that moment.</span></span></li>
+            <li><span><span class="fr">C'est vrai pour formater, cloner, déménager Windows et remettre une image. Et si la carte change pendant que tu lis la question, la fenêtre te demande de choisir de nouveau.</span><span class="en">This covers formatting, cloning, moving Windows and restoring an image. And if the card changes while you're reading the question, the window asks you to choose again.</span></span></li>
+            <li><span><span class="fr">Quatre points de sécurité corrigés dans la partie qui demande la permission de Windows&nbsp;: un programme malveillant ne peut plus lui faire charger un fichier posé à côté d'elle, ni détourner un dossier pendant qu'elle travaille. Il fallait déjà un virus dans ton compte, et ton «&nbsp;oui&nbsp;» à Windows&nbsp;; une sauvegarde ordinaire n'était pas touchée.</span><span class="en">Four security issues fixed in the part that asks for Windows' permission: a malicious program can no longer make it load a file placed next to it, or redirect a folder while it's working. It already took a virus in your account, and your “yes” to Windows; an ordinary backup wasn't affected.</span></span></li>
+            <li><span><span class="fr">Cloner, formater et déménager Windows relisent tes disques chaque fois que tu les ouvres.</span><span class="en">Clone, format and move Windows reread your drives every time you open them.</span></span></li>
+            <li><span><span class="fr">Corrigé&nbsp;: dans «&nbsp;Déménager Windows&nbsp;», un disque externe endormi ne fige plus la fenêtre.</span><span class="en">Fixed: in “Move Windows”, a sleeping external drive no longer freezes the window.</span></span></li>
+            <li><span><span class="fr">Corrigé&nbsp;: la date de sortie d'une version suit l'heure de ton PC. Publiée un soir, elle ne se dit plus sortie le lendemain.</span><span class="en">Fixed: a version's release date follows your PC's own time zone. Published in the evening, it no longer shows the next day's date.</span></span></li>
+            <li><span><span class="fr">Rien d'autre ne change à l'écran.</span><span class="en">Nothing else changes on screen.</span></span></li>
+          </ul>
+          <p class="garantie"><span class="fr">Moteur de sauvegarde&nbsp;: inchangé.</span><span class="en">Backup engine: unchanged.</span></p>
+          <p class="bas"><a href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/tag/backup-v1.9.1" rel="noopener"><span class="fr">Cette version sur GitHub ↗</span><span class="en">This version on GitHub ↗</span></a></p>
+        </div>
+      </details>
+      <details class="version" id="v-1-9-0">
+        <summary><span class="numero">1.9.0</span><time datetime="2026-12-24"><span class="fr">24 décembre 2026</span><span class="en">December 24, 2026</span></time><h2 class="titre"><span class="fr">Une copie dans ton nuage, verrouillée</span><span class="en">A copy in your cloud, locked</span><small><span class="fr">L'important aussi dans ton OneDrive ou ton Google Drive, et changer de disque de sauvegarde en deux clics.</span><span class="en">What matters also in your OneDrive or your Google Drive, and a new backup drive in two clicks.</span></small></h2></summary>
         <div class="dedans">
           <ul class="puces">
             <li><span><span class="fr">Nouveau&nbsp;: une copie de l'important dans ton nuage, ton OneDrive de la maison ou ton Google Drive, déjà sur ton PC. Chaque fichier est verrouillé avant de partir, et son nom aussi&nbsp;: sans ton mot de passe ou ta clé de secours, personne ne peut l'ouvrir. Elle est éteinte tant que tu ne la choisis pas, vient en plus de ton disque, et se fait toute seule une fois par jour, même quand il est débranché.</span><span class="en">New: a copy of what matters in your cloud, your personal OneDrive or your Google Drive, already on your PC. Each file is locked before it leaves, and so is its name: without your password or your recovery key, nobody can open it. It stays off until you choose it, comes on top of your drive, and runs on its own once a day, even when the drive is unplugged.</span></span></li>
