@@ -143,7 +143,7 @@
         <p><span class="en">Aurora Files © 2026&nbsp;Denis Desbiens. All rights reserved, except what this licence allows you.</span></p>
         <p><span class="en">By installing or using Aurora Files, you accept this licence. If you don't accept it, don't install it.</span></p>
       </div>
-      <p class="version"><span class="en">Version 1, December 12, 2026, for Aurora Files&nbsp;1.1.1, reviewed December 20, 2026 (“Delete for good”, the button's name). The French version governs.</span></p>
+      <p class="version"><span class="en">Version 2, December 24, 2026, for Aurora Files&nbsp;1.9.0. The French version governs.</span></p>
     </div>
   </div>
 
@@ -175,8 +175,9 @@
     <div class="wrap texte">
       <h2><span class="en">No warranty</span></h2>
       <p><span class="en">Aurora Files is provided as is, without warranty of any kind, to the fullest extent permitted by law. It was developed and tested with care, but on only a handful of PCs. Keep a backup of what really matters, on another drive.</span></p>
-      <p><span class="en">Delete sends to the Windows Recycle Bin. Deleting for good only comes after a question in red that says what will be lost: with Shift&nbsp;+&nbsp;Delete, or when the Recycle Bin can't keep it (a USB drive, a network folder, a file too big for it). Ctrl&nbsp;+&nbsp;Z undoes what you did in Aurora Files: a move, a rename, a copy, a trip to the Recycle Bin. A copy is written alongside, then takes its name, and nothing is written over a file without asking you.</span></p>
-      <p><span class="en">What you delete for good after the question, and what you do with another program, Aurora Files can't undo. You take these actions at your own risk.</span></p>
+      <p><span class="en">Delete sends to the Windows Recycle Bin. Deleting for good only comes after a question in red that says what will be lost: with Shift&nbsp;+&nbsp;Delete, or when the Recycle Bin can't keep it (a USB drive, a network folder, a file too big for it, a phone). A OneDrive file that's only online goes to OneDrive's recycle bin, on the web, after a question. Ctrl&nbsp;+&nbsp;Z undoes what you did in Aurora Files: a move, a rename, a copy, a trip to the Recycle Bin. A copy is written alongside, then takes its name, and nothing is written over a file without asking you.</span></p>
+      <p><span class="en">Formatting a USB drive, a memory card or an external drive erases everything on it, and Ctrl&nbsp;+&nbsp;Z doesn't bring it back. Aurora Files first tells you what will be lost, waits for you to tick a box, then Windows asks for your permission. The Windows drive and those inside your PC are always refused.</span></p>
+      <p><span class="en">What you delete for good or format after the question, and what you do with another program, Aurora Files can't undo. You take these actions at your own risk.</span></p>
     </div>
   </section>
 
@@ -195,7 +196,7 @@
         <ul class="points">
           <li><span class="en">Aurora Files talks to the Internet for one thing only: at most once a day, asking whether there's a new version.</span></li>
           <li><span class="en">Never sent: your files, their names, your folders, the list of your files, your searches, your PC name, your name. No account, no ads, no telemetry, no crash report.</span></li>
-          <li><span class="en">Your files stay where they are: Aurora Files only copies or moves them where you tell it to, on your drives or your home network.</span></li>
+          <li><span class="en">Your files stay where they are: Aurora Files only copies or moves them where you tell it to, on your drives, your plugged-in phone, your home network or, if you've installed them, your OneDrive and your Google Drive.</span></li>
         </ul>
       </div>
 
@@ -204,17 +205,21 @@
 
       <h3><span class="en">What stays with you</span></h3>
       <ul class="points">
-        <li><span class="en"><b>Your settings</b>, in <code>%LOCALAPPDATA%\Aurora Files</code>, small text files: your choices (theme, language, hidden files), your quick access, each folder's view, your tabs to reopen, the network devices you've opened and the update memory.</span></li>
-        <li><span class="en"><b>The list of your files</b>, in the same folder (<code>listes</code>): the name, size and date of each file on your drives, never their contents. It powers instant search and folder sizes, never leaves your PC, and uninstalling erases it.</span></li>
+        <li><span class="en"><b>Your settings</b>, in <code>%LOCALAPPDATA%\Aurora Files</code>, small text files: your choices (theme, language, hidden files), your quick access, each folder's view, your tabs to reopen, the network devices you've opened, where your Google Drive is on this PC and the update memory.</span></li>
+        <li><span class="en"><b>The list of your files</b>, in the same folder (<code>listes</code>): the name, size and date of each file on your drives, never their contents, plus the day your photos were taken if you sort them by date. It powers instant search and folder sizes, never leaves your PC, and uninstalling erases it.</span></li>
+        <li><span class="en"><b>Your color labels</b>, in the same folder (<code>etiquettes.txt</code>, with the previous list next to it): their names and colors and, for each labeled file or folder, its location, size, date, the number Windows gives it and the name of its drive. Nothing is written in your files, and this list never leaves your PC.</span></li>
+        <li><span class="en"><b>What you open in an archive or a phone</b>: a copy, kept in the same folder, removed when you reopen Aurora Files later. If you changed it, it goes to the Recycle Bin. An archive's password is never written anywhere.</span></li>
         <li><span class="en"><b>Copies in progress</b>: during a copy, a small log (<code>copies en cours</code>) notes its temporary files, to remove any a power cut might leave behind. It's erased when the copy ends.</span></li>
         <li><span class="en"><b>What it reads from Windows</b>, keeping nothing: your recently opened files (the ones Windows remembers), thumbnails and previews (through Windows' own readers). For an online-only OneDrive photo, Windows asks OneDrive for its thumbnail, as in File Explorer, without downloading the photo.</span></li>
         <li><span class="en"><b>In Windows</b>, only if you choose, in Settings, to have your folders open with Aurora Files: a few lines in your account, never for the whole PC, and never another program's. The same setting removes them, and so does uninstalling.</span></li>
       </ul>
-      <p style="margin-top:12px"><span class="en">Uninstalling erases the list of your files and removes those lines. Your settings stay: you can delete the <code>%LOCALAPPDATA%\Aurora Files</code> folder if you're not coming back. Your files never move.</span></p>
+      <p style="margin-top:12px"><span class="en">Uninstalling erases the list of your files and removes those lines. Your settings and your labels stay: you can delete the <code>%LOCALAPPDATA%\Aurora Files</code> folder if you're not coming back. Your files never move.</span></p>
 
       <h3><span class="en">A network folder</span></h3>
       <p><span class="en">When you open a NAS or another PC's share, Aurora Files goes through Windows, over your home network, like File Explorer. That folder's password is typed in Windows' own window: Aurora Files never sees it. It only remembers the names of the devices you've opened, to show them to you again.</span></p>
 
+      <h3><span class="en">OneDrive and Google Drive</span></h3>
+      <p><span class="en">Aurora Files never signs in to your account, and reads neither your email address nor your password. It talks to the OneDrive or Google Drive program installed on your PC, which handles sending and receiving your files. Looking at a folder downloads nothing. An online file only comes down when you ask: opening it, showing its preview, copying it, “Keep on this PC”.</span></p>
       <h3><span class="en">What I receive, and your rights</span></h3>
       <p><span class="en">Aurora Files sends me nothing. I only receive what you choose to write to me at <a href="mailto:contact@auroraapp.ca">contact@auroraapp.ca</a>: I use it to answer you, never for advertising, I don't give it to anyone, and I delete it once it's no longer useful.</span></p>
       <p><span class="en">You can ask me at any time what I have about you, have it corrected or deleted: write to the same address, I answer myself within 30&nbsp;days. The person in charge of protecting personal information is me: Denis, Aurora Files' creator. If my answer doesn't satisfy you, you can turn to Quebec's <a href="https://www.cai.gouv.qc.ca/">Commission d'accès à l'information</a>. The auroraapp.ca website has its own <a href="/en/confidentialite/">privacy page</a>.</span></p>
