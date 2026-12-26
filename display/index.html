@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="Aurora">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:locale:alternate" content="en_US">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aurora Display","description":"Une photo, une vidéo, un GIF ou un diaporama derrière tes icônes, et le petit écran de ton boîtier. Gratuit pour Windows, sans compte.","url":"https://auroraapp.ca/display/","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.7.0","fileSize":"9.5 MB","downloadUrl":"https://github.com/Neurogis44/aurora-display-versions/releases/download/v1.7.0/AuroraDisplay-Setup-1.7.0.exe","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@type":"Person","name":"Denis"},"image":"https://auroraapp.ca/img/display/partage.jpg","screenshot":"https://auroraapp.ca/img/display/fonds-fr.webp"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aurora Display","description":"Une photo, une vidéo, un GIF ou un diaporama derrière tes icônes, et le petit écran de ton boîtier. Gratuit pour Windows, sans compte.","url":"https://auroraapp.ca/display/","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.8.0","fileSize":"9.7 MB","downloadUrl":"https://github.com/Neurogis44/aurora-display-versions/releases/download/v1.8.0/AuroraDisplay-Setup-1.8.0.exe","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@type":"Person","name":"Denis"},"image":"https://auroraapp.ca/img/display/partage.jpg","screenshot":"https://auroraapp.ca/img/display/fonds-fr.webp"}</script>
 <!-- référencement : fin -->
 <link rel="icon" href="/img/display/logo.svg" type="image/svg+xml">
 <link rel="alternate icon" href="/favicon.ico" sizes="any">
@@ -170,6 +170,22 @@
   .afficheur p { font-size: 16.5px; line-height: 1.45; color: var(--dim); }
   @media (max-width: 480px) { .afficheur { grid-template-columns: minmax(0, 1fr); } }
 
+  /* Les quatre styles du tableau : la longue bande, puis le même sur un écran carré. */
+  .les-styles { margin-top: clamp(64px, 9vw, 110px); display: grid; gap: 26px; }
+  .les-styles .annonce { display: grid; gap: 12px; justify-items: center; text-align: center; }
+  .les-styles .annonce p { font-size: 19px; max-width: 700px; }
+  .quatre { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .style { display: grid; grid-template-rows: auto 1fr; background: linear-gradient(180deg, var(--panel-2), var(--panel)); box-shadow: inset 0 0 0 1px var(--edge); }
+  .style .bande { width: calc(100% - 2px); height: auto; margin: 1px 1px 0; background: #000; }
+  .style .bas { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 18px; align-items: center; padding: 16px 20px 18px 16px; }
+  .style .carre { width: 132px; height: 132px; background: #000; box-shadow: 0 0 0 1px var(--edge-2); }
+  .style h4 { margin: 0 0 6px; color: var(--ink); font: 700 21px/1.2 "Chakra Petch", sans-serif; }
+  .style p { font-size: 16.5px; line-height: 1.5; }
+  .les-styles .legende { margin-top: 0; }
+  .les-styles + .rangee { margin-top: clamp(64px, 9vw, 110px); }
+  @media (max-width: 820px) { .quatre { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 420px) { .style .bas { grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding: 14px; } .style .carre { width: 104px; height: 104px; } }
+
   /* La liste des écrans : essayé pour vrai, ou pas. */
   .materiel { display: grid; gap: 1px; background: var(--edge); box-shadow: 0 0 0 1px var(--edge); }
   .materiel > div { background: var(--panel); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.6fr) 158px; gap: 6px 22px; align-items: center; padding: 16px 20px; }
@@ -250,7 +266,7 @@
 </header>
 <div class="app-barre">
   <div class="site-cadre">
-    <a class="app-nom" href="#haut"><img src="/img/display/logo.svg" alt="" width="26" height="26">Aurora Display <small>1.7.0</small></a>
+    <a class="app-nom" href="#haut"><img src="/img/display/logo.svg" alt="" width="26" height="26">Aurora Display <small>1.8.0</small></a>
     <nav aria-label="Sur cette page">
       <a href="#fonds"><span class="fr">Tes fonds d'écran</span><span class="en">Your wallpapers</span></a>
       <a href="#boitier"><span class="fr">Ton boîtier</span><span class="en">Your case</span></a>
@@ -276,15 +292,15 @@
           <span class="en">Aurora Display puts <b>a photo, a video, a GIF or a slideshow behind your icons</b>, on one monitor or spanned over several. And if your case has its own little screen or a cooler with digits, it looks after that too. Free, no account.</span>
         </p>
         <div class="actions">
-          <a class="bouton" href="https://github.com/Neurogis44/aurora-display-versions/releases/download/v1.7.0/AuroraDisplay-Setup-1.7.0.exe">
+          <a class="bouton" href="https://github.com/Neurogis44/aurora-display-versions/releases/download/v1.8.0/AuroraDisplay-Setup-1.8.0.exe">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
             <span class="fr">Télécharger Aurora Display</span><span class="en">Download Aurora Display</span>
           </a>
           <a class="bouton discret" href="#fonds"><span class="fr">Voir ce qu'il fait</span><span class="en">See what it does</span></a>
         </div>
         <p class="meta">
-          <span class="fr">Version <b>1.7.0</b> · 9,5&nbsp;Mo · signé par Denis Desbiens · Windows 10&nbsp;et 11</span>
-          <span class="en">Version <b>1.7.0</b> · 9.5&nbsp;MB · signed by Denis Desbiens · Windows 10&nbsp;and 11</span>
+          <span class="fr">Version <b>1.8.0</b> · 9,7&nbsp;Mo · signé par Denis Desbiens · Windows 10&nbsp;et 11</span>
+          <span class="en">Version <b>1.8.0</b> · 9.7&nbsp;MB · signed by Denis Desbiens · Windows 10&nbsp;and 11</span>
         </p>
         <div class="faits">
           <span class="fr">Un fond par moniteur, ou un seul sur plusieurs</span><span class="en">One wallpaper per monitor, or one over several</span>
@@ -371,6 +387,7 @@
             <li><span class="fr">En pause sous une fenêtre agrandie, sur batterie, et pendant un jeu qu'Aurora reconnaît.</span><span class="en">Paused under a maximized window, on battery, and during a game Aurora recognizes.</span></li>
             <li><span class="fr">C'est ta carte graphique qui travaille&nbsp;: deux vidéos à la fois ont pris environ 1&nbsp;% du processeur sur mon PC. Ce que ça coûte sur le tien est écrit dans la fenêtre.</span><span class="en">Your graphics card does the work: two videos at once took about 1% of the processor on my PC. What it costs on yours is written in the window.</span></li>
             <li><span class="fr">Une vidéo étendue est lue une seule fois pour tous tes moniteurs.</span><span class="en">A spanned video is read only once for all your monitors.</span></li>
+            <li><span class="fr">Un moniteur ajouté, déplacé ou mis debout&nbsp;? Tes fonds animés retrouvent leur place tout seuls.</span><span class="en">A monitor added, moved or turned upright? Your animated wallpapers find their place again on their own.</span></li>
             <li><span class="fr">Fermer la fenêtre n'arrête rien&nbsp;: il reste près de l'horloge.</span><span class="en">Closing the window stops nothing: it stays by the clock.</span></li>
           </ul>
         </div>
@@ -420,7 +437,7 @@
       </div>
 
       <div class="rangee">
-        <div class="visuel"><div class="capture"><img loading="lazy" width="1200" height="760" src="/img/display/aurora-fr.webp" data-src-fr="/img/display/aurora-fr.webp" data-src-en="/img/display/aurora-en.webp" alt="Le tableau de bord d'Aurora sur le petit écran : le processeur, la carte graphique, la mémoire et la musique" data-alt-fr="Le tableau de bord d'Aurora sur le petit écran : le processeur, la carte graphique, la mémoire et la musique" data-alt-en="Aurora's dashboard on the little screen: processor, graphics card, memory and music"></div></div>
+        <div class="visuel"><div class="capture"><img loading="lazy" width="1200" height="760" src="/img/display/aurora-fr.webp" data-src-fr="/img/display/aurora-fr.webp" data-src-en="/img/display/aurora-en.webp" alt="Le tableau de bord d'Aurora sur le petit écran, et ses quatre styles à droite : Panneaux, Cadrans, Épuré et Courbes" data-alt-fr="Le tableau de bord d'Aurora sur le petit écran, et ses quatre styles à droite : Panneaux, Cadrans, Épuré et Courbes" data-alt-en="Aurora's dashboard on the little screen, and its four styles on the right: Panels, Dials, Minimal and Curves"></div></div>
         <div class="texte">
           <h3><span class="fr">Le tableau de bord d'Aurora</span><span class="en">Aurora's dashboard</span></h3>
           <p><span class="fr">Avec <a href="/aurora/">Aurora</a> ouverte, ton petit écran te dit comment va ton PC.</span><span class="en">With <a href="/aurora/">Aurora</a> open, your little screen tells you how your PC is doing.</span></p>
@@ -429,9 +446,35 @@
             <li><span class="fr">Avec un HydroShift&nbsp;LCD, la vitesse de sa pompe&nbsp;: en rouge si elle s'arrête.</span><span class="en">With a HydroShift&nbsp;LCD, its pump's speed: in red if it stops.</span></li>
             <li><span class="fr">La musique qui joue avec sa pochette, ou les FPS de ton jeu.</span><span class="en">The music that's playing with its cover, or your game's FPS.</span></li>
             <li><span class="fr">Aurora fermée&nbsp;? L'heure prend la place. Jamais de vieux chiffres.</span><span class="en">Aurora closed? The time takes over. Never old numbers.</span></li>
-            <li><span class="fr">En français ou en anglais, l'heure en 24&nbsp;h ou en 12&nbsp;h, et tu choisis chaque panneau.</span><span class="en">In English or in French, the time in 24&nbsp;h or 12&nbsp;h, and you choose each panel.</span></li>
+            <li><span class="fr">En français ou en anglais, l'heure en 24&nbsp;h ou en 12&nbsp;h, et tu choisis ce qu'il montre.</span><span class="en">In English or in French, the time in 24&nbsp;h or 12&nbsp;h, and you choose what it shows.</span></li>
           </ul>
         </div>
+      </div>
+
+      <div class="les-styles" id="styles">
+        <div class="annonce">
+          <h3><span class="fr">Quatre styles pour ce tableau</span><span class="en">Four styles for this dashboard</span></h3>
+          <p><span class="fr">Choisis le tien dans l'onglet Aurora, un pour chaque écran. Chacun est dessiné pour la forme de l'écran, pas seulement étiré.</span><span class="en">Pick yours in the Aurora tab, one for each screen. Each is drawn for the screen's shape, not just stretched.</span></p>
+        </div>
+        <div class="quatre">
+          <article class="style">
+            <img class="bande" loading="lazy" width="1120" height="270" src="/img/display/style-panneaux-bande-fr.webp" data-src-fr="/img/display/style-panneaux-bande-fr.webp" data-src-en="/img/display/style-panneaux-bande-en.webp" alt="Le style Panneaux sur une longue bande : des cases pour le processeur, la carte graphique, la mémoire et la musique" data-alt-fr="Le style Panneaux sur une longue bande : des cases pour le processeur, la carte graphique, la mémoire et la musique" data-alt-en="The Panels style on a long strip: boxes for the processor, the graphics card, the memory and the music">
+            <div class="bas"><img class="carre" loading="lazy" width="320" height="320" src="/img/display/style-panneaux-carre-fr.webp" data-src-fr="/img/display/style-panneaux-carre-fr.webp" data-src-en="/img/display/style-panneaux-carre-en.webp" alt="Le style Panneaux sur un écran carré" data-alt-fr="Le style Panneaux sur un écran carré" data-alt-en="The Panels style on a square screen"><div><h4><span class="fr">Panneaux</span><span class="en">Panels</span></h4><p><span class="fr">Chaque chose dans sa case. C'est le style du départ, et tu choisis les cases à montrer.</span><span class="en">Each thing in its own box. It's the one you start with, and you choose which boxes to show.</span></p></div></div>
+          </article>
+          <article class="style">
+            <img class="bande" loading="lazy" width="1120" height="270" src="/img/display/style-cadrans-bande-fr.webp" data-src-fr="/img/display/style-cadrans-bande-fr.webp" data-src-en="/img/display/style-cadrans-bande-en.webp" alt="Le style Cadrans sur une longue bande : deux grands cadrans, le processeur et la carte graphique, l'heure au milieu" data-alt-fr="Le style Cadrans sur une longue bande : deux grands cadrans, le processeur et la carte graphique, l'heure au milieu" data-alt-en="The Dials style on a long strip: two big dials, the processor and the graphics card, with the time in the middle">
+            <div class="bas"><img class="carre" loading="lazy" width="320" height="320" src="/img/display/style-cadrans-carre-fr.webp" data-src-fr="/img/display/style-cadrans-carre-fr.webp" data-src-en="/img/display/style-cadrans-carre-en.webp" alt="Le style Cadrans sur un écran carré" data-alt-fr="Le style Cadrans sur un écran carré" data-alt-en="The Dials style on a square screen"><div><h4><span class="fr">Cadrans</span><span class="en">Dials</span></h4><p><span class="fr">Deux grands cadrans, comme dans une voiture. Un coup d'œil, et tu sais si ça chauffe.</span><span class="en">Two big dials, like in a car. One glance, and you know if it's getting hot.</span></p></div></div>
+          </article>
+          <article class="style">
+            <img class="bande" loading="lazy" width="1120" height="270" src="/img/display/style-epure-bande-fr.webp" data-src-fr="/img/display/style-epure-bande-fr.webp" data-src-en="/img/display/style-epure-bande-en.webp" alt="Le style Épuré sur une longue bande : l'heure et les températures en très gros chiffres" data-alt-fr="Le style Épuré sur une longue bande : l'heure et les températures en très gros chiffres" data-alt-en="The Minimal style on a long strip: the time and the temperatures in very big numbers">
+            <div class="bas"><img class="carre" loading="lazy" width="320" height="320" src="/img/display/style-epure-carre-fr.webp" data-src-fr="/img/display/style-epure-carre-fr.webp" data-src-en="/img/display/style-epure-carre-en.webp" alt="Le style Épuré sur un écran carré" data-alt-fr="Le style Épuré sur un écran carré" data-alt-en="The Minimal style on a square screen"><div><h4><span class="fr">Épuré</span><span class="en">Minimal</span></h4><p><span class="fr">De très gros chiffres, presque rien autour. Il est fait pour se lire de loin.</span><span class="en">Very big numbers, almost nothing around them. It's made to be read from afar.</span></p></div></div>
+          </article>
+          <article class="style">
+            <img class="bande" loading="lazy" width="1120" height="270" src="/img/display/style-courbes-bande-fr.webp" data-src-fr="/img/display/style-courbes-bande-fr.webp" data-src-en="/img/display/style-courbes-bande-en.webp" alt="Le style Courbes sur une longue bande : les courbes de température des deux dernières minutes, d'un bout à l'autre" data-alt-fr="Le style Courbes sur une longue bande : les courbes de température des deux dernières minutes, d'un bout à l'autre" data-alt-en="The Curves style on a long strip: the temperature curves of the last two minutes, from one end to the other">
+            <div class="bas"><img class="carre" loading="lazy" width="320" height="320" src="/img/display/style-courbes-carre-fr.webp" data-src-fr="/img/display/style-courbes-carre-fr.webp" data-src-en="/img/display/style-courbes-carre-en.webp" alt="Le style Courbes sur un écran carré" data-alt-fr="Le style Courbes sur un écran carré" data-alt-en="The Curves style on a square screen"><div><h4><span class="fr">Courbes</span><span class="en">Curves</span></h4><p><span class="fr">Les deux dernières minutes, en grand&nbsp;: tu vois la chaleur monter et redescendre.</span><span class="en">The last two minutes, drawn large: you see the heat go up and come back down.</span></p></div></div>
+          </article>
+        </div>
+        <p class="legende"><span class="fr">Ces images viennent de l'application, avec un exemple. Essayé pour vrai sur la longue bande, le carré et le petit rectangle&nbsp;; dessiné aussi pour les autres formes, à essayer.</span><span class="en">These pictures come from the app, with an example. Tested for real on the long strip, the square and the small rectangle; drawn for the other shapes too, still to be tried.</span></p>
       </div>
 
       <div class="rangee inverse" id="par-dessus">
@@ -530,14 +573,14 @@
         <p><span class="fr">Sans droits d'administrateur&nbsp;: il s'installe pour toi seulement.</span><span class="en">No administrator rights needed: it installs for you only.</span></p>
       </div>
       <ol class="etapes">
-        <li><p><span class="fr"><b>Télécharge</b> l'installeur (9,5&nbsp;Mo).</span><span class="en"><b>Download</b> the installer (9.5&nbsp;MB).</span></p></li>
+        <li><p><span class="fr"><b>Télécharge</b> l'installeur (9,7&nbsp;Mo).</span><span class="en"><b>Download</b> the installer (9.7&nbsp;MB).</span></p></li>
         <li><p><span class="fr"><b>Ouvre-le.</b> L'éditeur est «&nbsp;Denis Desbiens&nbsp;»&nbsp;: c'est moi.</span><span class="en"><b>Open it.</b> The publisher is “Denis Desbiens”: that's me.</span></p></li>
         <li><p><span class="fr"><b>Ajoute une image ou une vidéo</b>, clique dessus&nbsp;: c'est ton fond. Le «&nbsp;?&nbsp;» en haut explique tout le reste.</span><span class="en"><b>Add a picture or a video</b>, click it: it's your wallpaper. The “?” at the top explains everything else.</span></p></li>
       </ol>
       <div class="actions">
-        <a class="bouton" href="https://github.com/Neurogis44/aurora-display-versions/releases/download/v1.7.0/AuroraDisplay-Setup-1.7.0.exe">
+        <a class="bouton" href="https://github.com/Neurogis44/aurora-display-versions/releases/download/v1.8.0/AuroraDisplay-Setup-1.8.0.exe">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
-          <span class="fr">Télécharger Aurora Display 1.7.0</span><span class="en">Download Aurora Display 1.7.0</span>
+          <span class="fr">Télécharger Aurora Display 1.8.0</span><span class="en">Download Aurora Display 1.8.0</span>
         </a>
       </div>
       <div class="avertissement">
@@ -545,9 +588,9 @@
         <p><span class="fr">Les premiers jours, Windows (SmartScreen) peut s'en méfier&nbsp;: clique <b>Informations complémentaires</b>, vérifie le nom de l'éditeur, puis <b>Exécuter quand même</b>.</span><span class="en">In the first days, Windows (SmartScreen) may be wary of it: click <b>More info</b>, check the publisher's name, then <b>Run anyway</b>.</span></p>
       </div>
       <div class="empreinte">
-        <p><span class="fr">Pour vérifier le fichier toi-même&nbsp;: clic droit → Propriétés → «&nbsp;Signatures numériques&nbsp;». Ou compare son empreinte, dans PowerShell&nbsp;: <code>Get-FileHash .\AuroraDisplay-Setup-1.7.0.exe -Algorithm SHA256</code></span><span class="en">To check the file yourself: right-click → Properties → “Digital Signatures”. Or compare its fingerprint, in PowerShell: <code>Get-FileHash .\AuroraDisplay-Setup-1.7.0.exe -Algorithm SHA256</code></span></p>
+        <p><span class="fr">Pour vérifier le fichier toi-même&nbsp;: clic droit → Propriétés → «&nbsp;Signatures numériques&nbsp;». Ou compare son empreinte, dans PowerShell&nbsp;: <code>Get-FileHash .\AuroraDisplay-Setup-1.8.0.exe -Algorithm SHA256</code></span><span class="en">To check the file yourself: right-click → Properties → “Digital Signatures”. Or compare its fingerprint, in PowerShell: <code>Get-FileHash .\AuroraDisplay-Setup-1.8.0.exe -Algorithm SHA256</code></span></p>
         <div class="ligne">
-          <code id="empreinte">C155142B06E9FF24432077C183111D4DE471831942930331B653D6B936751250</code>
+          <code id="empreinte">CCB801786C9BDEEF57DA1DCE1E93C6CFDE74D77745709F6BCFC91499EAF3811F</code>
           <button class="copier" type="button" id="copier"><span class="fr">Copier</span><span class="en">Copy</span></button>
         </div>
       </div>
