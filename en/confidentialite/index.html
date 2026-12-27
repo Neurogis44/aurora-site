@@ -126,7 +126,7 @@
       <div class="tag"><span class="en">PRIVACY</span></div>
       <h1><span class="en">What Aurora sends, and what it keeps</span></h1>
       <p class="lead"><span class="en">Aurora watches your PC on your PC. No account, no ads, no telemetry: none of your readings go to the Internet. Here, in plain words, is everything that does leave, and why.</span></p>
-      <p class="version"><span class="en">Version of October 5, 2026, for Aurora&nbsp;1.0.12 and the auroraapp.ca website. The French version governs.</span></p>
+      <p class="version"><span class="en">Version of December 26, 2026, for Aurora&nbsp;2.8.0 and the auroraapp.ca website. The French version governs.</span></p>
     </div>
   </div>
 
@@ -135,7 +135,7 @@
       <h2><span class="en">In short</span></h2>
       <div class="encadre">
         <ul>
-          <li><span class="en">Aurora talks to the Internet for three things only: checking once a day whether there's a new version (you can turn it off), the speed test when you click it, and your message to support when you send it.</span></li>
+          <li><span class="en">Aurora talks to the Internet for three things only: its updates (one check a day, which you can turn off, and the download when you click “Install”), the speed test when you click it, and your message to support when you send it.</span></li>
           <li><span class="en">Never sent: your readings and history, your games, your files and their names, your music, your PC name, your user name, serial numbers. No identifier, no crash report.</span></li>
           <li><span class="en">Everything else stays on your PC, or on your home network if you turn that on.</span></li>
         </ul>
@@ -147,9 +147,11 @@
     <div class="wrap">
       <h2><span class="en">What Aurora sends to the Internet</span></h2>
 
-      <h3><span class="en">The update check</span></h3>
-      <p><span class="en">Once a day (the first time 90&nbsp;seconds after startup), Aurora reads a small public file on GitHub, <code>raw.githubusercontent.com</code>, that holds the latest version number. Its request contains nothing but Aurora's name and version: as for any web page, GitHub only sees your connection's IP address. If there's something new, a banner tells you; nothing downloads or installs on its own.</span></p>
-      <p><span class="en">You can turn it off in Settings, startup and updates panel: Aurora then contacts no website on its own.</span></p>
+      <h3><span class="en">Aurora's updates</span></h3>
+      <p><span class="en">Once a day (the first time 90&nbsp;seconds after startup), and when you click “Check now” in Settings, Aurora reads a small public file on GitHub, <code>raw.githubusercontent.com</code>, that holds the latest version number and what it brings. If there's something new, a banner tells you.</span></p>
+      <p><span class="en"><b>If you click “Install”</b> (since 2.8.0), Aurora downloads the installer from GitHub, checks its size, its fingerprint and its signature, then installs it. For the signature, Windows may ask Microsoft whether the certificate is still valid. Before 2.8.0, the banner only opens the download page.</span></p>
+      <p><span class="en">These requests contain nothing but Aurora's name and version: as for any web page, GitHub only sees your connection's IP address. <b>Nothing downloads and nothing installs without your click.</b></span></p>
+      <p><span class="en">You can turn the daily check off in Settings, startup and updates panel: Aurora then contacts no website on its own.</span></p>
 
       <h3><span class="en">The speed test</span></h3>
       <p><span class="en">Only when you click it. Aurora downloads and uploads empty data (zeros) to Cloudflare's test servers, <code>speed.cloudflare.com</code>, which see your IP address. The result isn't sent anywhere: it stays on your PC (the last 24&nbsp;tests).</span></p>
