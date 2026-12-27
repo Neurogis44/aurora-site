@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="Aurora">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:locale:alternate" content="en_US">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aurora Display","description":"Une photo, une vidéo, un GIF ou un diaporama derrière tes icônes, et le petit écran de ton boîtier. Gratuit pour Windows, sans compte.","url":"https://auroraapp.ca/display/","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.8.0","fileSize":"9.7 MB","downloadUrl":"https://github.com/Neurogis44/aurora-display-versions/releases/download/v1.8.0/AuroraDisplay-Setup-1.8.0.exe","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@type":"Person","name":"Denis"},"image":"https://auroraapp.ca/img/display/partage.jpg","screenshot":"https://auroraapp.ca/img/display/fonds-fr.webp"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aurora Display","description":"Une photo, une vidéo, un GIF ou un diaporama derrière tes icônes, et le petit écran de ton boîtier. Gratuit pour Windows, sans compte.","url":"https://auroraapp.ca/display/","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.9.0","fileSize":"9.8 MB","downloadUrl":"https://github.com/Neurogis44/aurora-display-versions/releases/download/v1.9.0/AuroraDisplay-Setup-1.9.0.exe","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@type":"Person","name":"Denis"},"image":"https://auroraapp.ca/img/display/partage.jpg","screenshot":"https://auroraapp.ca/img/display/fonds-fr.webp"}</script>
 <!-- référencement : fin -->
 <link rel="icon" href="/img/display/logo.svg" type="image/svg+xml">
 <link rel="alternate icon" href="/favicon.ico" sizes="any">
@@ -182,6 +182,8 @@
   .style h4 { margin: 0 0 6px; color: var(--ink); font: 700 21px/1.2 "Chakra Petch", sans-serif; }
   .style p { font-size: 16.5px; line-height: 1.5; }
   .les-styles .legende { margin-top: 0; }
+  .les-styles .legende a { color: inherit; }
+  .les-styles + .les-styles { margin-top: clamp(64px, 9vw, 110px); }
   .les-styles + .rangee { margin-top: clamp(64px, 9vw, 110px); }
   @media (max-width: 820px) { .quatre { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 420px) { .style .bas { grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding: 14px; } .style .carre { width: 104px; height: 104px; } }
@@ -266,7 +268,7 @@
 </header>
 <div class="app-barre">
   <div class="site-cadre">
-    <a class="app-nom" href="#haut"><img src="/img/display/logo.svg" alt="" width="26" height="26">Aurora Display <small>1.8.0</small></a>
+    <a class="app-nom" href="#haut"><img src="/img/display/logo.svg" alt="" width="26" height="26">Aurora Display <small>1.9.0</small></a>
     <nav aria-label="Sur cette page">
       <a href="#fonds"><span class="fr">Tes fonds d'écran</span><span class="en">Your wallpapers</span></a>
       <a href="#boitier"><span class="fr">Ton boîtier</span><span class="en">Your case</span></a>
@@ -292,15 +294,15 @@
           <span class="en">Aurora Display puts <b>a photo, a video, a GIF or a slideshow behind your icons</b>, on one monitor or spanned over several. And if your case has its own little screen or a cooler with digits, it looks after that too. Free, no account.</span>
         </p>
         <div class="actions">
-          <a class="bouton" href="https://github.com/Neurogis44/aurora-display-versions/releases/download/v1.8.0/AuroraDisplay-Setup-1.8.0.exe">
+          <a class="bouton" href="https://github.com/Neurogis44/aurora-display-versions/releases/download/v1.9.0/AuroraDisplay-Setup-1.9.0.exe">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
             <span class="fr">Télécharger Aurora Display</span><span class="en">Download Aurora Display</span>
           </a>
           <a class="bouton discret" href="#fonds"><span class="fr">Voir ce qu'il fait</span><span class="en">See what it does</span></a>
         </div>
         <p class="meta">
-          <span class="fr">Version <b>1.8.0</b> · 9,7&nbsp;Mo · signé par Denis Desbiens · Windows 10&nbsp;et 11</span>
-          <span class="en">Version <b>1.8.0</b> · 9.7&nbsp;MB · signed by Denis Desbiens · Windows 10&nbsp;and 11</span>
+          <span class="fr">Version <b>1.9.0</b> · 9,8&nbsp;Mo · signé par Denis Desbiens · Windows 10&nbsp;et 11</span>
+          <span class="en">Version <b>1.9.0</b> · 9.8&nbsp;MB · signed by Denis Desbiens · Windows 10&nbsp;and 11</span>
         </p>
         <div class="faits">
           <span class="fr">Un fond par moniteur, ou un seul sur plusieurs</span><span class="en">One wallpaper per monitor, or one over several</span>
@@ -387,7 +389,7 @@
             <li><span class="fr">En pause sous une fenêtre agrandie, sur batterie, et pendant un jeu qu'Aurora reconnaît.</span><span class="en">Paused under a maximized window, on battery, and during a game Aurora recognizes.</span></li>
             <li><span class="fr">C'est ta carte graphique qui travaille&nbsp;: deux vidéos à la fois ont pris environ 1&nbsp;% du processeur sur mon PC. Ce que ça coûte sur le tien est écrit dans la fenêtre.</span><span class="en">Your graphics card does the work: two videos at once took about 1% of the processor on my PC. What it costs on yours is written in the window.</span></li>
             <li><span class="fr">Une vidéo étendue est lue une seule fois pour tous tes moniteurs.</span><span class="en">A spanned video is read only once for all your monitors.</span></li>
-            <li><span class="fr">Un moniteur ajouté, déplacé ou mis debout&nbsp;? Tes fonds animés retrouvent leur place tout seuls.</span><span class="en">A monitor added, moved or turned upright? Your animated wallpapers find their place again on their own.</span></li>
+            <li><span class="fr">Un moniteur ajouté, déplacé ou mis debout&nbsp;? Tes fonds animés retrouvent leur place tout seuls, et les Paramètres d'affichage de Windows sont à un clic.</span><span class="en">A monitor added, moved or turned upright? Your animated wallpapers find their place again on their own, and Windows' Display settings are one click away.</span></li>
             <li><span class="fr">Fermer la fenêtre n'arrête rien&nbsp;: il reste près de l'horloge.</span><span class="en">Closing the window stops nothing: it stays by the clock.</span></li>
           </ul>
         </div>
@@ -477,6 +479,25 @@
         <p class="legende"><span class="fr">Ces images viennent de l'application, avec un exemple. Essayé pour vrai sur la longue bande, le carré et le petit rectangle&nbsp;; dessiné aussi pour les autres formes, à essayer.</span><span class="en">These pictures come from the app, with an example. Tested for real on the long strip, the square and the small rectangle; drawn for the other shapes too, still to be tried.</span></p>
       </div>
 
+      <div class="les-styles" id="fin-de-partie">
+        <div class="annonce">
+          <h3><span class="fr">La fin de partie</span><span class="en">The end of a game</span></h3>
+          <p><span class="fr">Tu fermes ton jeu, et ton petit écran te montre comment ça s'est passé. Quelques minutes plus tard, ton contenu revient tout seul.</span><span class="en">You close your game, and your little screen shows you how it went. A few minutes later, your content comes back on its own.</span></p>
+        </div>
+        <article class="style">
+          <img class="bande" loading="lazy" width="1600" height="385" src="/img/display/bilan-bande-fr.webp" data-src-fr="/img/display/bilan-bande-fr.webp" data-src-en="/img/display/bilan-bande-en.webp" alt="Le bilan d'une partie sur une longue bande : une heure 42 de jeu, 118 images par seconde en moyenne, leur courbe, et les températures les plus hautes" data-alt-fr="Le bilan d'une partie sur une longue bande : une heure 42 de jeu, 118 images par seconde en moyenne, leur courbe, et les températures les plus hautes" data-alt-en="A game's summary on a long strip: one hour 42 of play, 118 frames per second on average, their curve, and the highest temperatures">
+        </article>
+        <div class="quatre">
+          <article class="style">
+            <div class="bas"><img class="carre" loading="lazy" width="320" height="320" src="/img/display/bilan-carre-fr.webp" data-src-fr="/img/display/bilan-carre-fr.webp" data-src-en="/img/display/bilan-carre-en.webp" alt="Le bilan d'une partie sur un écran carré" data-alt-fr="Le bilan d'une partie sur un écran carré" data-alt-en="A game's summary on a square screen"><div><h4><span class="fr">Ta partie d'un coup d'œil</span><span class="en">Your game at a glance</span></h4><p><span class="fr">Le temps joué, les images par seconde en moyenne et dans les pires moments, et la courbe de toute la partie.</span><span class="en">The time played, the frames per second on average and at the worst moments, and the curve of the whole game.</span></p></div></div>
+          </article>
+          <article class="style">
+            <div class="bas"><img class="carre" loading="lazy" width="320" height="320" src="/img/display/bilan-chaud-fr.webp" data-src-fr="/img/display/bilan-chaud-fr.webp" data-src-en="/img/display/bilan-chaud-en.webp" alt="Le bilan d'une partie qui a chauffé : le processeur en ambre, la carte graphique en alerte, en rouge" data-alt-fr="Le bilan d'une partie qui a chauffé : le processeur en ambre, la carte graphique en alerte, en rouge" data-alt-en="The summary of a game that ran hot: the processor in amber, the graphics card in alert, in red"><div><h4><span class="fr">Ce qui a chauffé</span><span class="en">What got hot</span></h4><p><span class="fr">Le plus chaud du processeur et de la carte graphique. S'il y a eu une alerte pendant que tu jouais, le bilan te le dit.</span><span class="en">The highest temperature of the processor and the graphics card. If there was an alert while you were playing, the summary tells you.</span></p></div></div>
+          </article>
+        </div>
+        <p class="legende"><span class="fr">Pour l'allumer&nbsp;: onglet Automatique, «&nbsp;Quand une partie finit&nbsp;». Elle est éteinte au départ, et demande <a href="/aurora/">Aurora</a> 2.3.0 ou plus, ouverte. Ces images viennent de l'application, avec des parties inventées. Essayé pour vrai sur la longue bande&nbsp;; dessiné aussi pour les autres formes, à essayer.</span><span class="en">To turn it on: Automatic tab, “When a game ends”. It is off at first, and needs <a href="/aurora/">Aurora</a> 2.3.0 or later, open. These pictures come from the app, with made-up games. Tested for real on the long strip; drawn for the other shapes too, still to be tried.</span></p>
+      </div>
+
       <div class="rangee inverse" id="par-dessus">
         <div class="visuel"><div class="capture"><img loading="lazy" width="1200" height="760" src="/img/display/dessus-fr.webp" data-src-fr="/img/display/dessus-fr.webp" data-src-en="/img/display/dessus-en.webp" alt="La page Ajuster : un coucher de soleil sur un écran carré, avec la pompe, le processeur, la carte graphique et l'heure en bas de l'image" data-alt-fr="La page Ajuster : un coucher de soleil sur un écran carré, avec la pompe, le processeur, la carte graphique et l'heure en bas de l'image" data-alt-en="The Adjust page: a sunset on a square screen, with the pump, the processor, the graphics card and the time at the bottom of the picture"></div></div>
         <div class="texte">
@@ -536,15 +557,15 @@
         <h2><span class="fr">Tu choisis une fois, il s'occupe du reste</span><span class="en">You choose once, it does the rest</span></h2>
       </div>
       <div class="rangee">
-        <div class="visuel"><div class="capture"><img loading="lazy" width="1200" height="760" src="/img/display/automatique-fr.webp" data-src-fr="/img/display/automatique-fr.webp" data-src-en="/img/display/automatique-en.webp" alt="L'onglet Automatique : une alerte, un jeu, la nuit, le PC qui ne sert pas" data-alt-fr="L'onglet Automatique : une alerte, un jeu, la nuit, le PC qui ne sert pas" data-alt-en="The Automatic tab: an alert, a game, the night, the PC not in use"></div></div>
+        <div class="visuel"><div class="capture"><img loading="lazy" width="1200" height="760" src="/img/display/automatique-fr.webp" data-src-fr="/img/display/automatique-fr.webp" data-src-en="/img/display/automatique-en.webp" alt="L'onglet Automatique : une alerte, un jeu, la fin d'une partie, la nuit, le PC qui ne sert pas" data-alt-fr="L'onglet Automatique : une alerte, un jeu, la fin d'une partie, la nuit, le PC qui ne sert pas" data-alt-en="The Automatic tab: an alert, a game, the end of a game, the night, the PC not in use"></div></div>
         <div class="texte">
           <h3><span class="fr">Des règles qui changent tout au bon moment</span><span class="en">Rules that change everything at the right time</span></h3>
           <p><span class="fr">La nuit, du noir dans ton boîtier et une photo calme en fond. Le matin, tout revient.</span><span class="en">At night, black in your case and a calm photo as wallpaper. In the morning, everything comes back.</span></p>
           <ul class="puces">
-            <li><span class="fr">Quatre règles sont prêtes&nbsp;: une alerte, un jeu, la nuit, et le PC qui ne sert pas. Tu peux ajouter les tiennes.</span><span class="en">Four rules are ready: an alert, a game, the night, and the PC not in use. You can add your own.</span></li>
+            <li><span class="fr">Cinq règles sont prêtes&nbsp;: une alerte, un jeu, <a href="#fin-de-partie">la fin d'une partie</a>, la nuit, et le PC qui ne sert pas. Tu peux ajouter les tiennes.</span><span class="en">Five rules are ready: an alert, a game, <a href="#fin-de-partie">the end of a game</a>, the night, and the PC not in use. You can add your own.</span></li>
             <li><span class="fr">Pour chaque écran et chaque fond&nbsp;: un de tes contenus, une pause, ou «&nbsp;Ne change pas&nbsp;».</span><span class="en">For each screen and each wallpaper: some of your content, a pause, or “No change”.</span></li>
             <li><span class="fr">Ce que tu choisis toi-même passe toujours avant.</span><span class="en">What you choose yourself always comes first.</span></li>
-            <li><span class="fr">Le jeu et l'alerte demandent Aurora ouverte&nbsp;; la nuit et le PC qui ne sert pas, rien du tout.</span><span class="en">The game and the alert need Aurora open; the night and the unused PC need nothing at all.</span></li>
+            <li><span class="fr">Le jeu, sa fin et l'alerte demandent Aurora ouverte&nbsp;; la nuit et le PC qui ne sert pas, rien du tout.</span><span class="en">The game, its end and the alert need Aurora open; the night and the unused PC need nothing at all.</span></li>
           </ul>
         </div>
       </div>
@@ -573,14 +594,14 @@
         <p><span class="fr">Sans droits d'administrateur&nbsp;: il s'installe pour toi seulement.</span><span class="en">No administrator rights needed: it installs for you only.</span></p>
       </div>
       <ol class="etapes">
-        <li><p><span class="fr"><b>Télécharge</b> l'installeur (9,7&nbsp;Mo).</span><span class="en"><b>Download</b> the installer (9.7&nbsp;MB).</span></p></li>
+        <li><p><span class="fr"><b>Télécharge</b> l'installeur (9,8&nbsp;Mo).</span><span class="en"><b>Download</b> the installer (9.8&nbsp;MB).</span></p></li>
         <li><p><span class="fr"><b>Ouvre-le.</b> L'éditeur est «&nbsp;Denis Desbiens&nbsp;»&nbsp;: c'est moi.</span><span class="en"><b>Open it.</b> The publisher is “Denis Desbiens”: that's me.</span></p></li>
         <li><p><span class="fr"><b>Ajoute une image ou une vidéo</b>, clique dessus&nbsp;: c'est ton fond. Le «&nbsp;?&nbsp;» en haut explique tout le reste.</span><span class="en"><b>Add a picture or a video</b>, click it: it's your wallpaper. The “?” at the top explains everything else.</span></p></li>
       </ol>
       <div class="actions">
-        <a class="bouton" href="https://github.com/Neurogis44/aurora-display-versions/releases/download/v1.8.0/AuroraDisplay-Setup-1.8.0.exe">
+        <a class="bouton" href="https://github.com/Neurogis44/aurora-display-versions/releases/download/v1.9.0/AuroraDisplay-Setup-1.9.0.exe">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
-          <span class="fr">Télécharger Aurora Display 1.8.0</span><span class="en">Download Aurora Display 1.8.0</span>
+          <span class="fr">Télécharger Aurora Display 1.9.0</span><span class="en">Download Aurora Display 1.9.0</span>
         </a>
       </div>
       <div class="avertissement">
@@ -588,9 +609,9 @@
         <p><span class="fr">Les premiers jours, Windows (SmartScreen) peut s'en méfier&nbsp;: clique <b>Informations complémentaires</b>, vérifie le nom de l'éditeur, puis <b>Exécuter quand même</b>.</span><span class="en">In the first days, Windows (SmartScreen) may be wary of it: click <b>More info</b>, check the publisher's name, then <b>Run anyway</b>.</span></p>
       </div>
       <div class="empreinte">
-        <p><span class="fr">Pour vérifier le fichier toi-même&nbsp;: clic droit → Propriétés → «&nbsp;Signatures numériques&nbsp;». Ou compare son empreinte, dans PowerShell&nbsp;: <code>Get-FileHash .\AuroraDisplay-Setup-1.8.0.exe -Algorithm SHA256</code></span><span class="en">To check the file yourself: right-click → Properties → “Digital Signatures”. Or compare its fingerprint, in PowerShell: <code>Get-FileHash .\AuroraDisplay-Setup-1.8.0.exe -Algorithm SHA256</code></span></p>
+        <p><span class="fr">Pour vérifier le fichier toi-même&nbsp;: clic droit → Propriétés → «&nbsp;Signatures numériques&nbsp;». Ou compare son empreinte, dans PowerShell&nbsp;: <code>Get-FileHash .\AuroraDisplay-Setup-1.9.0.exe -Algorithm SHA256</code></span><span class="en">To check the file yourself: right-click → Properties → “Digital Signatures”. Or compare its fingerprint, in PowerShell: <code>Get-FileHash .\AuroraDisplay-Setup-1.9.0.exe -Algorithm SHA256</code></span></p>
         <div class="ligne">
-          <code id="empreinte">CCB801786C9BDEEF57DA1DCE1E93C6CFDE74D77745709F6BCFC91499EAF3811F</code>
+          <code id="empreinte">99060609A8B935896F97A29D4968991FF7AB47886DB9B1B0663BCD608FF089D3</code>
           <button class="copier" type="button" id="copier"><span class="fr">Copier</span><span class="en">Copy</span></button>
         </div>
       </div>
@@ -609,7 +630,7 @@
         <div><h3><span class="fr">Il me faut un écran dans mon boîtier&nbsp;?</span><span class="en">Do I need a screen in my case?</span></h3>
           <p><span class="fr">Non. Sans lui, Aurora Display est une application de fonds d'écran, et la fenêtre ne te parle de rien d'autre.</span><span class="en">No. Without one, Aurora Display is a wallpaper app, and the window doesn't mention anything else.</span></p></div>
         <div><h3><span class="fr">Il me faut Aurora&nbsp;?</span><span class="en">Do I need Aurora?</span></h3>
-          <p><span class="fr">Pas pour tes fonds d'écran. Elle sert à montrer des températures, et aux règles d'un jeu ou d'une alerte.</span><span class="en">Not for your wallpapers. It's used to show temperatures, and for the game and alert rules.</span></p></div>
+          <p><span class="fr">Pas pour tes fonds d'écran. Elle sert à montrer des températures et le bilan de tes parties, et aux règles d'un jeu ou d'une alerte.</span><span class="en">Not for your wallpapers. It's used to show temperatures and your games' summary, and for the game and alert rules.</span></p></div>
         <div><h3><span class="fr">Ça ralentit mes jeux&nbsp;?</span><span class="en">Does it slow down my games?</span></h3>
           <p><span class="fr">Une fenêtre agrandie ou un jeu en plein écran couvre le fond, qui s'arrête. Avec Aurora ouverte, tous les fonds s'arrêtent, même sur tes autres moniteurs.</span><span class="en">A maximized window or a full-screen game covers the wallpaper, which stops. With Aurora open, all the wallpapers stop, even on your other monitors.</span></p></div>
         <div><h3><span class="fr">Est-ce que quelque chose est envoyé&nbsp;?</span><span class="en">Is anything sent?</span></h3>
