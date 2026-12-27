@@ -249,7 +249,7 @@
 </header>
 <div class="app-barre">
   <div class="site-cadre">
-    <a class="app-nom" href="/backup/"><img src="/img/backup/logo.svg" alt="" width="26" height="26">Aurora Backup <small>1.9.1</small></a>
+    <a class="app-nom" href="/backup/"><img src="/img/backup/logo.svg" alt="" width="26" height="26">Aurora Backup <small>1.9.2</small></a>
     <nav aria-label="Sur cette page">
       <a href="/backup/#ce-qu-elle-fait"><span class="fr">Ce qu'elle fait</span><span class="en">What it does</span></a>
       <a href="/backup/#rien-n-est-efface"><span class="fr">Rien n'est effacé</span><span class="en">Nothing is deleted</span></a>
@@ -275,9 +275,25 @@
   </div>
   <div class="wrap">
     <div class="versions">
-      <p class="annee"><span class="fr">LA SÉRIE 1 · 14 VERSIONS</span><span class="en">SERIES 1 · 14 VERSIONS</span></p>
-      <details class="version" id="v-1-9-1" open>
-        <summary><span class="numero">1.9.1</span><time datetime="2026-12-25"><span class="fr">25 décembre 2026</span><span class="en">December 25, 2026</span></time><h2 class="titre"><span class="fr">Une carte mémoire échangée est reconnue</span><span class="en">A swapped memory card is noticed</span> <span class="neuf"><span class="fr">ACTUELLE</span><span class="en">CURRENT</span></span><small><span class="fr">Si tu changes de carte avant de formater ou de cloner, tout s'arrête. Et plus de sécurité dans les travaux sur les disques.</span><span class="en">If you swap cards before formatting or cloning, everything stops. And more security in the jobs that work on drives.</span></small></h2></summary>
+      <p class="annee"><span class="fr">LA SÉRIE 1 · 15 VERSIONS</span><span class="en">SERIES 1 · 15 VERSIONS</span></p>
+      <details class="version" id="v-1-9-2" open>
+        <summary><span class="numero">1.9.2</span><time datetime="2026-12-27"><span class="fr">27 décembre 2026</span><span class="en">December 27, 2026</span></time><h2 class="titre"><span class="fr">La fenêtre s'ajuste à ta liste de dossiers</span><span class="en">The window adjusts to your list of folders</span> <span class="neuf"><span class="fr">ACTUELLE</span><span class="en">CURRENT</span></span><small><span class="fr">Tes dossiers et les boutons restent bien en vue. Et remettre un fichier n'écrase plus celui qui apparaît entre-temps.</span><span class="en">Your folders and the buttons stay in view. And restoring a file no longer overwrites one that shows up meanwhile.</span></small></h2></summary>
+        <div class="dedans">
+          <ul class="puces">
+            <li><span><span class="fr">Corrigé&nbsp;: remettre un fichier n'écrase plus celui qui apparaît au même endroit pendant la copie. Celui de ton PC est gardé, comme promis.</span><span class="en">Fixed: restoring a file no longer overwrites one that shows up in the same place during the copy. The one on your PC is kept, as promised.</span></span></li>
+            <li><span><span class="fr">La fenêtre s'ajuste à ta liste de dossiers protégés&nbsp;: elle s'ouvre assez haute pour les montrer, jusqu'à la hauteur de ton écran.</span><span class="en">The window adjusts to your list of protected folders: it opens tall enough to show them, up to the height of your screen.</span></span></li>
+            <li><span><span class="fr">Corrigé&nbsp;: à partir de 8&nbsp;dossiers protégés, le dernier n'est plus coupé en bas de la liste.</span><span class="en">Fixed: with 8&nbsp;protected folders or more, the last one is no longer cut off at the bottom of the list.</span></span></li>
+            <li><span><span class="fr">Corrigé&nbsp;: les questions de l'accueil gardent leurs boutons en vue, même avec bien des dossiers ou dans une petite fenêtre.</span><span class="en">Fixed: the home screen's questions keep their buttons in view, even with many folders or in a small window.</span></span></li>
+            <li><span><span class="fr">Fermée sur un autre onglet, la fenêtre se rouvre sur l'accueil.</span><span class="en">Closed on another tab, the window reopens on the home screen.</span></span></li>
+            <li><span><span class="fr">Corrigé&nbsp;: le premier du mois s'écrit «&nbsp;le 1er&nbsp;janvier&nbsp;», et non «&nbsp;le 1&nbsp;janvier&nbsp;».</span><span class="en">Fixed, in French only: the first of the month now reads “le 1er janvier”.</span></span></li>
+            <li><span><span class="fr">Prête pour Aurora, qui pourra montrer si tes fichiers sont à l'abri. Tout reste sur ton PC.</span><span class="en">Ready for Aurora, which will be able to show whether your files are safe. Everything stays on your PC.</span></span></li>
+          </ul>
+          <p class="garantie"><span class="fr">Moteur de sauvegarde&nbsp;: seulement la remise d'un fichier, plus prudente. Tes sauvegardes déjà faites se lisent toujours.</span><span class="en">Backup engine: only restoring a file, made more careful. Your existing backups can still be read.</span></p>
+          <p class="bas"><a href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/tag/backup-v1.9.2" rel="noopener"><span class="fr">Cette version sur GitHub ↗</span><span class="en">This version on GitHub ↗</span></a></p>
+        </div>
+      </details>
+      <details class="version" id="v-1-9-1">
+        <summary><span class="numero">1.9.1</span><time datetime="2026-12-25"><span class="fr">25 décembre 2026</span><span class="en">December 25, 2026</span></time><h2 class="titre"><span class="fr">Une carte mémoire échangée est reconnue</span><span class="en">A swapped memory card is noticed</span><small><span class="fr">Si tu changes de carte avant de formater ou de cloner, tout s'arrête. Et plus de sécurité dans les travaux sur les disques.</span><span class="en">If you swap cards before formatting or cloning, everything stops. And more security in the jobs that work on drives.</span></small></h2></summary>
         <div class="dedans">
           <ul class="puces">
             <li><span><span class="fr">Corrigé&nbsp;: deux cartes mémoire pareilles, l'une après l'autre dans le même lecteur. Si tu changeais de carte entre ton choix et ton «&nbsp;oui&nbsp;» à Windows, c'est l'autre carte qui pouvait être effacée. Maintenant, Aurora Backup relit la carte juste avant d'écrire&nbsp;: si ce n'est plus celle que tu as choisie, elle s'arrête et rien n'est effacé. Le plus sûr reste de ne pas changer de carte à ce moment-là.</span><span class="en">Fixed: two identical memory cards, one after the other in the same reader. If you swapped cards between your choice and your “yes” to Windows, the other card could be erased. Now, Aurora Backup rereads the card just before writing: if it's no longer the one you chose, it stops and nothing is erased. The safest is still not to swap cards at that moment.</span></span></li>
