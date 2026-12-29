@@ -249,7 +249,7 @@
 </header>
 <div class="app-barre">
   <div class="site-cadre">
-    <a class="app-nom" href="/en/backup/"><img src="/img/backup/logo.svg" alt="" width="26" height="26">Aurora Backup <small>1.9.2</small></a>
+    <a class="app-nom" href="/en/backup/"><img src="/img/backup/logo.svg" alt="" width="26" height="26">Aurora Backup <small>1.9.3</small></a>
     <nav aria-label="On this page">
       <a href="/en/backup/#ce-qu-elle-fait"><span class="en">What it does</span></a>
       <a href="/en/backup/#rien-n-est-efface"><span class="en">Nothing is deleted</span></a>
@@ -275,9 +275,25 @@
   </div>
   <div class="wrap">
     <div class="versions">
-      <p class="annee"><span class="en">SERIES 1 · 15 VERSIONS</span></p>
-      <details class="version" id="v-1-9-2" open>
-        <summary><span class="numero">1.9.2</span><time datetime="2026-12-27"><span class="en">December 27, 2026</span></time><h2 class="titre"><span class="en">The window adjusts to your list of folders</span> <span class="neuf"><span class="en">CURRENT</span></span><small><span class="en">Your folders and the buttons stay in view. And restoring a file no longer overwrites one that shows up meanwhile.</span></small></h2></summary>
+      <p class="annee"><span class="en">SERIES 1 · 16 VERSIONS</span></p>
+      <details class="version" id="v-1-9-3" open>
+        <summary><span class="numero">1.9.3</span><time datetime="2026-12-28"><span class="en">December 28, 2026</span></time><h2 class="titre"><span class="en">Administrator rights, better guarded</span> <span class="neuf"><span class="en">CURRENT</span></span><small><span class="en">The program that gets them and every update are checked more strictly. Nothing changes on screen.</span></small></h2></summary>
+        <div class="dedans">
+          <ul class="puces">
+            <li><span><span class="en">Fixed: when Windows gives it administrator rights, Aurora Backup could still load a booby-trapped file placed next to it. Version 1.9.1 blocked some of them; now, everything comes from Windows.</span></span></li>
+            <li><span><span class="en">The program that gets those rights is checked more carefully before it starts: my whole signature, and its version. While Windows asks for your permission, nothing can take its place.</span></span></li>
+            <li><span><span class="en">Fixed: a downloaded update can no longer be swapped for another file between its check and its installation.</span></span></li>
+            <li><span><span class="en">The signature of a new version is checked more strictly, all the way up to the Microsoft certificate that vouches for it.</span></span></li>
+            <li><span><span class="en">A revoked signature is now reported as such.</span></span></li>
+            <li><span><span class="en">Taking advantage of these flaws already required a virus in your account. An ordinary backup wasn't affected.</span></span></li>
+            <li><span><span class="en">Nothing changes on screen.</span></span></li>
+          </ul>
+          <p class="garantie"><span class="en">Backup engine: unchanged.</span></p>
+          <p class="bas"><a href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/tag/backup-v1.9.3" rel="noopener"><span class="en">This version on GitHub ↗</span></a></p>
+        </div>
+      </details>
+      <details class="version" id="v-1-9-2">
+        <summary><span class="numero">1.9.2</span><time datetime="2026-12-27"><span class="en">December 27, 2026</span></time><h2 class="titre"><span class="en">The window adjusts to your list of folders</span><small><span class="en">Your folders and the buttons stay in view. And restoring a file no longer overwrites one that shows up meanwhile.</span></small></h2></summary>
         <div class="dedans">
           <ul class="puces">
             <li><span><span class="en">Fixed: restoring a file no longer overwrites one that shows up in the same place during the copy. The one on your PC is kept, as promised.</span></span></li>

@@ -249,7 +249,7 @@
 </header>
 <div class="app-barre">
   <div class="site-cadre">
-    <a class="app-nom" href="/backup/"><img src="/img/backup/logo.svg" alt="" width="26" height="26">Aurora Backup <small>1.9.2</small></a>
+    <a class="app-nom" href="/backup/"><img src="/img/backup/logo.svg" alt="" width="26" height="26">Aurora Backup <small>1.9.3</small></a>
     <nav aria-label="Sur cette page">
       <a href="/backup/#ce-qu-elle-fait"><span class="fr">Ce qu'elle fait</span><span class="en">What it does</span></a>
       <a href="/backup/#rien-n-est-efface"><span class="fr">Rien n'est effacé</span><span class="en">Nothing is deleted</span></a>
@@ -275,9 +275,25 @@
   </div>
   <div class="wrap">
     <div class="versions">
-      <p class="annee"><span class="fr">LA SÉRIE 1 · 15 VERSIONS</span><span class="en">SERIES 1 · 15 VERSIONS</span></p>
-      <details class="version" id="v-1-9-2" open>
-        <summary><span class="numero">1.9.2</span><time datetime="2026-12-27"><span class="fr">27 décembre 2026</span><span class="en">December 27, 2026</span></time><h2 class="titre"><span class="fr">La fenêtre s'ajuste à ta liste de dossiers</span><span class="en">The window adjusts to your list of folders</span> <span class="neuf"><span class="fr">ACTUELLE</span><span class="en">CURRENT</span></span><small><span class="fr">Tes dossiers et les boutons restent bien en vue. Et remettre un fichier n'écrase plus celui qui apparaît entre-temps.</span><span class="en">Your folders and the buttons stay in view. And restoring a file no longer overwrites one that shows up meanwhile.</span></small></h2></summary>
+      <p class="annee"><span class="fr">LA SÉRIE 1 · 16 VERSIONS</span><span class="en">SERIES 1 · 16 VERSIONS</span></p>
+      <details class="version" id="v-1-9-3" open>
+        <summary><span class="numero">1.9.3</span><time datetime="2026-12-28"><span class="fr">28 décembre 2026</span><span class="en">December 28, 2026</span></time><h2 class="titre"><span class="fr">Les droits d'administrateur, mieux gardés</span><span class="en">Administrator rights, better guarded</span> <span class="neuf"><span class="fr">ACTUELLE</span><span class="en">CURRENT</span></span><small><span class="fr">Le programme qui les reçoit et chaque mise à jour sont vérifiés plus sévèrement. Rien ne change à l'écran.</span><span class="en">The program that gets them and every update are checked more strictly. Nothing changes on screen.</span></small></h2></summary>
+        <div class="dedans">
+          <ul class="puces">
+            <li><span><span class="fr">Corrigé&nbsp;: au moment où Windows lui donne les droits d'administrateur, Aurora Backup pouvait encore charger un fichier piégé posé à côté d'elle. La 1.9.1 en bloquait une partie&nbsp;; maintenant, tout vient de Windows.</span><span class="en">Fixed: when Windows gives it administrator rights, Aurora Backup could still load a booby-trapped file placed next to it. Version 1.9.1 blocked some of them; now, everything comes from Windows.</span></span></li>
+            <li><span><span class="fr">Le programme qui reçoit ces droits est mieux vérifié avant de partir&nbsp;: toute ma signature, et sa version. Pendant que Windows te demande la permission, rien ne peut le remplacer.</span><span class="en">The program that gets those rights is checked more carefully before it starts: my whole signature, and its version. While Windows asks for your permission, nothing can take its place.</span></span></li>
+            <li><span><span class="fr">Corrigé&nbsp;: une mise à jour téléchargée ne peut plus être remplacée par un autre fichier entre sa vérification et son installation.</span><span class="en">Fixed: a downloaded update can no longer be swapped for another file between its check and its installation.</span></span></li>
+            <li><span><span class="fr">La signature d'une nouvelle version est vérifiée plus sévèrement, jusqu'au certificat de Microsoft qui la garantit.</span><span class="en">The signature of a new version is checked more strictly, all the way up to the Microsoft certificate that vouches for it.</span></span></li>
+            <li><span><span class="fr">Une signature révoquée est maintenant annoncée comme telle.</span><span class="en">A revoked signature is now reported as such.</span></span></li>
+            <li><span><span class="fr">Pour profiter de ces défauts, il fallait déjà un virus dans ton compte. Une sauvegarde ordinaire n'était pas touchée.</span><span class="en">Taking advantage of these flaws already required a virus in your account. An ordinary backup wasn't affected.</span></span></li>
+            <li><span><span class="fr">Rien ne change à l'écran.</span><span class="en">Nothing changes on screen.</span></span></li>
+          </ul>
+          <p class="garantie"><span class="fr">Moteur de sauvegarde&nbsp;: inchangé.</span><span class="en">Backup engine: unchanged.</span></p>
+          <p class="bas"><a href="https://github.com/Neurogis44/aurora-mises-a-jour/releases/tag/backup-v1.9.3" rel="noopener"><span class="fr">Cette version sur GitHub ↗</span><span class="en">This version on GitHub ↗</span></a></p>
+        </div>
+      </details>
+      <details class="version" id="v-1-9-2">
+        <summary><span class="numero">1.9.2</span><time datetime="2026-12-27"><span class="fr">27 décembre 2026</span><span class="en">December 27, 2026</span></time><h2 class="titre"><span class="fr">La fenêtre s'ajuste à ta liste de dossiers</span><span class="en">The window adjusts to your list of folders</span><small><span class="fr">Tes dossiers et les boutons restent bien en vue. Et remettre un fichier n'écrase plus celui qui apparaît entre-temps.</span><span class="en">Your folders and the buttons stay in view. And restoring a file no longer overwrites one that shows up meanwhile.</span></small></h2></summary>
         <div class="dedans">
           <ul class="puces">
             <li><span><span class="fr">Corrigé&nbsp;: remettre un fichier n'écrase plus celui qui apparaît au même endroit pendant la copie. Celui de ton PC est gardé, comme promis.</span><span class="en">Fixed: restoring a file no longer overwrites one that shows up in the same place during the copy. The one on your PC is kept, as promised.</span></span></li>
