@@ -249,7 +249,7 @@
 </header>
 <div class="app-barre">
   <div class="site-cadre">
-    <a class="app-nom" href="/en/files/"><img src="/img/files/logo.svg" alt="" width="26" height="26">Aurora Files <small>1.12.0</small></a>
+    <a class="app-nom" href="/en/files/"><img src="/img/files/logo.svg" alt="" width="26" height="26">Aurora Files <small>1.12.1</small></a>
     <nav aria-label="On this page">
       <a href="/en/files/#ce-qu-il-fait"><span class="en">What it does</span></a>
       <a href="/en/files/#tes-fichiers-d-abord"><span class="en">Your files first</span></a>
@@ -275,9 +275,21 @@
   </div>
   <div class="wrap">
     <div class="versions">
-      <p class="annee"><span class="en">SERIES 1 · 15 VERSIONS</span></p>
-      <details class="version" id="v-1-12-0" open>
-        <summary><span class="numero">1.12.0</span><time datetime="2026-12-27"><span class="en">December 27, 2026</span></time><h2 class="titre"><span class="en">Which program is using your file</span> <span class="neuf"><span class="en">CURRENT</span></span><small><span class="en">A file won't move? Aurora Files tells you where it's open.</span></small></h2></summary>
+      <p class="annee"><span class="en">SERIES 1 · 16 VERSIONS</span></p>
+      <details class="version correctif" id="v-1-12-1" open>
+        <summary><span class="numero">1.12.1</span><time datetime="2026-12-28"><span class="en">December 28, 2026</span></time><h2 class="titre"><span class="en">Safer updates</span> <span class="neuf"><span class="en">CURRENT</span></span><small><span class="en">Aurora Files checks what it installs even more closely, and two small flaws are fixed.</span></small></h2></summary>
+        <div class="dedans">
+          <ul class="puces">
+            <li><span><span class="en"><b>Safer updates.</b> Before installing a new version or formatting a USB drive, Aurora Files checks the program's signature. It now recognizes the Microsoft authority behind it by its fingerprint, no longer just by its name: an imitation is refused.</span></span></li>
+            <li><span><span class="en"><b>Fixed:</b> “Install”, clicked right after “Stop”, starts the update again instead of doing nothing.</span></span></li>
+            <li><span><span class="en"><b>Fixed:</b> a file deleted, then brought back with Ctrl&nbsp;+&nbsp;Z, is always selected when it returns.</span></span></li>
+          </ul>
+          <p class="garantie"><span class="en"><b>Your files:</b> nothing changes for them.</span></p>
+          <p class="bas"><a href="https://github.com/Neurogis44/aurora-files-versions/releases/tag/v1.12.1" rel="noopener"><span class="en">This version on GitHub ↗</span></a></p>
+        </div>
+      </details>
+      <details class="version" id="v-1-12-0">
+        <summary><span class="numero">1.12.0</span><time datetime="2026-12-27"><span class="en">December 27, 2026</span></time><h2 class="titre"><span class="en">Which program is using your file</span><small><span class="en">A file won't move? Aurora Files tells you where it's open.</span></small></h2></summary>
         <div class="dedans">
           <ul class="puces">
             <li><span><span class="en"><b>Which program is using your file?</b> When Windows won't let you move, rename or delete a file that is open somewhere else, Aurora Files tells you which one: “open in Excel”. “Show Excel” brings its window to the front. In a folder, it names the open file.</span></span></li>

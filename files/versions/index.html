@@ -249,7 +249,7 @@
 </header>
 <div class="app-barre">
   <div class="site-cadre">
-    <a class="app-nom" href="/files/"><img src="/img/files/logo.svg" alt="" width="26" height="26">Aurora Files <small>1.12.0</small></a>
+    <a class="app-nom" href="/files/"><img src="/img/files/logo.svg" alt="" width="26" height="26">Aurora Files <small>1.12.1</small></a>
     <nav aria-label="Sur cette page">
       <a href="/files/#ce-qu-il-fait"><span class="fr">Ce qu'il fait</span><span class="en">What it does</span></a>
       <a href="/files/#tes-fichiers-d-abord"><span class="fr">Tes fichiers d'abord</span><span class="en">Your files first</span></a>
@@ -275,9 +275,21 @@
   </div>
   <div class="wrap">
     <div class="versions">
-      <p class="annee"><span class="fr">LA SÉRIE 1 · 15 VERSIONS</span><span class="en">SERIES 1 · 15 VERSIONS</span></p>
-      <details class="version" id="v-1-12-0" open>
-        <summary><span class="numero">1.12.0</span><time datetime="2026-12-27"><span class="fr">27 décembre 2026</span><span class="en">December 27, 2026</span></time><h2 class="titre"><span class="fr">Quel programme tient ton fichier</span><span class="en">Which program is using your file</span> <span class="neuf"><span class="fr">ACTUELLE</span><span class="en">CURRENT</span></span><small><span class="fr">Un fichier refuse de bouger&nbsp;? Aurora Files te dit où il est ouvert.</span><span class="en">A file won't move? Aurora Files tells you where it's open.</span></small></h2></summary>
+      <p class="annee"><span class="fr">LA SÉRIE 1 · 16 VERSIONS</span><span class="en">SERIES 1 · 16 VERSIONS</span></p>
+      <details class="version correctif" id="v-1-12-1" open>
+        <summary><span class="numero">1.12.1</span><time datetime="2026-12-28"><span class="fr">28 décembre 2026</span><span class="en">December 28, 2026</span></time><h2 class="titre"><span class="fr">La mise à jour, mieux protégée</span><span class="en">Safer updates</span> <span class="neuf"><span class="fr">ACTUELLE</span><span class="en">CURRENT</span></span><small><span class="fr">Aurora Files vérifie encore mieux ce qu'il installe, et deux petits défauts sont corrigés.</span><span class="en">Aurora Files checks what it installs even more closely, and two small flaws are fixed.</span></small></h2></summary>
+        <div class="dedans">
+          <ul class="puces">
+            <li><span><span class="fr"><b>La sécurité de la mise à jour, renforcée.</b> Avant d'installer une nouvelle version ou de formater une clé, Aurora Files vérifie la signature du programme. Il reconnaît maintenant l'autorité de Microsoft qui la garantit à son empreinte, plus seulement à son nom&nbsp;: une imitation est refusée.</span><span class="en"><b>Safer updates.</b> Before installing a new version or formatting a USB drive, Aurora Files checks the program's signature. It now recognizes the Microsoft authority behind it by its fingerprint, no longer just by its name: an imitation is refused.</span></span></li>
+            <li><span><span class="fr"><b>Corrigé&nbsp;:</b> «&nbsp;Installer&nbsp;», cliqué tout de suite après «&nbsp;Arrêter&nbsp;», recommence la mise à jour au lieu de ne rien faire.</span><span class="en"><b>Fixed:</b> “Install”, clicked right after “Stop”, starts the update again instead of doing nothing.</span></span></li>
+            <li><span><span class="fr"><b>Corrigé&nbsp;:</b> un fichier jeté puis ramené avec Ctrl&nbsp;+&nbsp;Z est toujours choisi à son retour.</span><span class="en"><b>Fixed:</b> a file deleted, then brought back with Ctrl&nbsp;+&nbsp;Z, is always selected when it returns.</span></span></li>
+          </ul>
+          <p class="garantie"><span class="fr"><b>Tes fichiers&nbsp;:</b> rien ne change pour eux.</span><span class="en"><b>Your files:</b> nothing changes for them.</span></p>
+          <p class="bas"><a href="https://github.com/Neurogis44/aurora-files-versions/releases/tag/v1.12.1" rel="noopener"><span class="fr">Cette version sur GitHub ↗</span><span class="en">This version on GitHub ↗</span></a></p>
+        </div>
+      </details>
+      <details class="version" id="v-1-12-0">
+        <summary><span class="numero">1.12.0</span><time datetime="2026-12-27"><span class="fr">27 décembre 2026</span><span class="en">December 27, 2026</span></time><h2 class="titre"><span class="fr">Quel programme tient ton fichier</span><span class="en">Which program is using your file</span><small><span class="fr">Un fichier refuse de bouger&nbsp;? Aurora Files te dit où il est ouvert.</span><span class="en">A file won't move? Aurora Files tells you where it's open.</span></small></h2></summary>
         <div class="dedans">
           <ul class="puces">
             <li><span><span class="fr"><b>Quel programme tient ton fichier&nbsp;?</b> Quand Windows refuse de bouger, de renommer ou de supprimer un fichier ouvert ailleurs, Aurora Files te dit lequel&nbsp;: «&nbsp;ouvert dans Excel&nbsp;». «&nbsp;Montrer Excel&nbsp;» amène sa fenêtre devant. Dans un dossier, il nomme le fichier ouvert.</span><span class="en"><b>Which program is using your file?</b> When Windows won't let you move, rename or delete a file that is open somewhere else, Aurora Files tells you which one: “open in Excel”. “Show Excel” brings its window to the front. In a folder, it names the open file.</span></span></li>
