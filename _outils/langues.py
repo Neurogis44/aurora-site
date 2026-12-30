@@ -4,7 +4,7 @@ Les pages du site sont écrites dans les deux langues (des <span class="fr"> et 
 racine, en français. Ce script, à relancer après chaque modification d'une page (python _outils/langues.py) :
 
   0. pose dans chaque page française ce qui est pareil partout (12/12/2026) : la barre de la famille en haut, la barre
-     de l'application sur la page d'Aurora, d'Aurora Backup et d'Aurora Files, et le bas de page, entre leurs marques
+     de l'application sur la page de chaque application, et le bas de page, entre leurs marques
      « gabarit : … » (écrits dans _outils/gabarit.py, leur style dans css/site.css) ;
   1. met à jour, dans chaque page française, son titre, sa description, l'aperçu des partages et le bloc de
      référencement entre les marques « référencement : début / fin » : son adresse canonique, celle de l'autre langue
@@ -57,17 +57,19 @@ PAGES = [
         "titre": ("Aurora — Moniteur de PC, sauvegarde et explorateur gratuits pour Windows",
                   "Aurora — Free PC Monitor, Backup and File Explorer for Windows"),
         "description": (
-            "Quatre logiciels gratuits pour Windows : Aurora surveille ton PC, Backup sauvegarde tes fichiers, Files les "
-            "range, Display habille tes écrans. Sans compte.",
-            "Four free programs for Windows: Aurora watches your PC, Backup backs up your files, Files keeps them at hand, "
-            "Display dresses up your screens. No account.",
+            "Cinq logiciels gratuits pour Windows : moniteur de PC, sauvegarde, explorateur de fichiers, fonds d'écran animés "
+            "et égaliseur de son. Sans compte ni publicité.",
+            "Five free programs for Windows: a PC monitor, file backup, a file explorer, animated wallpapers and a sound "
+            "equalizer. No account, no ads.",
         ),
         "partage": ("Aurora — ton PC, en mots simples", "Aurora — your PC, in plain words"),
         "partage_description": (
-            "Quatre logiciels gratuits pour Windows : Aurora surveille ton PC, Aurora Backup met tes fichiers à l'abri, "
-            "Aurora Files te les met sous la main, Aurora Display habille tes écrans. Sans compte ni publicité.",
-            "Four free programs for Windows: Aurora watches your PC, Aurora Backup keeps your files safe, Aurora Files "
-            "puts them at your fingertips, Aurora Display dresses up your screens. No account, no ads.",
+            "Cinq logiciels gratuits pour Windows : Aurora surveille ton PC, Aurora Backup met tes fichiers à l'abri, "
+            "Aurora Files te les met sous la main, Aurora Display habille tes écrans, Aurora Equalizer règle ton son. Sans "
+            "compte ni publicité.",
+            "Five free programs for Windows: Aurora watches your PC, Aurora Backup keeps your files safe, Aurora Files "
+            "puts them at your fingertips, Aurora Display dresses up your screens, Aurora Equalizer shapes your sound. No "
+            "account, no ads.",
         ),
     },
     {
@@ -110,18 +112,19 @@ PAGES = [
     {
         "source": "faq/index.html",
         "chemin": "/faq/",
-        "titre": ("Questions fréquentes — Aurora, Backup, Files et Display", "FAQ — Aurora, Backup, Files and Display"),
+        "titre": ("Questions fréquentes — Aurora, Backup, Files, Display et Equalizer",
+                  "FAQ — Aurora, Backup, Files, Display and Equalizer"),
         "description": (
-            "Les réponses sur Aurora, Backup, Files et Display : installation, antivirus, capteurs, jeux, sauvegardes, "
-            "fonds d'écran, vie privée, skins.",
-            "Answers about Aurora, Backup, Files and Display: installation, antivirus, sensors, games, backups, wallpapers, "
-            "privacy, skins.",
+            "Les réponses sur Aurora, Backup, Files, Display et Equalizer : installation, antivirus, capteurs, jeux, "
+            "sauvegardes, fonds d'écran, son, vie privée, skins.",
+            "Answers about Aurora, Backup, Files, Display and Equalizer: installation, antivirus, sensors, games, backups, "
+            "wallpapers, sound, privacy, skins.",
         ),
         "partage": ("Aurora — l'aide", "Aurora — help"),
         "partage_description": (
             "Installation, antivirus, capteurs, jeux, sauvegardes, vie privée : les réponses courtes, en mots simples, "
-            "pour les quatre applications.",
-            "Installation, antivirus, sensors, games, backups, privacy: short answers, in plain words, for all four apps.",
+            "pour les cinq applications.",
+            "Installation, antivirus, sensors, games, backups, privacy: short answers, in plain words, for all five apps.",
         ),
     },
     {
@@ -316,6 +319,57 @@ PAGES = [
             "Gratuit, et tes images restent chez toi : ce que tu peux faire d'Aurora Display, et la seule chose qu'il demande à "
             "Internet.",
             "Free, and your pictures stay with you: what you can do with Aurora Display, and the only thing it asks the "
+            "Internet.",
+        ),
+    },
+    {
+        "source": "equalizer/index.html",
+        "chemin": "/equalizer/",
+        "titre": ("Aurora Equalizer — égaliseur gratuit pour Windows, en un clic",
+                  "Aurora Equalizer — Free Equalizer for Windows, in One Click"),
+        "description": (
+            "Égaliseur gratuit pour Windows : des ambiances toutes faites, un réglage par programme et la correction de ton "
+            "casque. Sans compte, sans pilote.",
+            "A free equalizer for Windows: ready-made moods, settings for each program and a correction for your headphones. "
+            "No account, no driver.",
+        ),
+        "partage": ("Aurora Equalizer — un meilleur son, en un clic", "Aurora Equalizer — better sound, in one click"),
+        "partage_description": (
+            "Le son de tout ton PC, à ton goût : treize ambiances toutes faites, un réglage pour chaque programme, la "
+            "correction de ton casque, et des pubs qui crient moins fort. Gratuit, sans compte, sans pilote.",
+            "The sound of your whole PC, the way you like it: thirteen ready-made moods, settings for each program, a "
+            "correction for your headphones, and ads that shout less. Free, no account, no driver.",
+        ),
+    },
+    {
+        "source": "equalizer/versions/index.html",
+        "chemin": "/equalizer/versions/",
+        "titre": ("Les versions d'Aurora Equalizer — notes de version", "Aurora Equalizer versions — release notes"),
+        "description": (
+            "Chaque version d'Aurora Equalizer, l'égaliseur gratuit pour Windows : ce qu'elle a apporté et quand, depuis la 1.0.",
+            "Every version of Aurora Equalizer, the free equalizer for Windows: what it brought and when, since 1.0.",
+        ),
+        "partage": ("Aurora Equalizer — les versions", "Aurora Equalizer — the versions"),
+        "partage_description": (
+            "Chaque version d'Aurora Equalizer, ce qu'elle a apporté et quand. Ton Aurora Equalizer te prévient lui-même quand "
+            "une nouvelle version sort.",
+            "Every version of Aurora Equalizer, what it brought and when. Your Aurora Equalizer tells you itself when a new "
+            "version comes out.",
+        ),
+    },
+    {
+        "source": "equalizer/licence/index.html",
+        "chemin": "/equalizer/licence/",
+        "titre": ("Licence et vie privée — Aurora Equalizer", "Licence and privacy — Aurora Equalizer"),
+        "description": (
+            "La licence d'Aurora Equalizer, gratuit pour Windows, et tout ce qu'il envoie, garde et change : en mots simples.",
+            "The licence of Aurora Equalizer, free for Windows, and everything it sends, keeps and changes: in plain words.",
+        ),
+        "partage": ("Aurora Equalizer — licence et vie privée", "Aurora Equalizer — licence and privacy"),
+        "partage_description": (
+            "Gratuit, et ton son ne sort jamais de ton PC : ce que tu peux faire d'Aurora Equalizer, et la seule chose qu'il "
+            "demande à Internet.",
+            "Free, and your sound never leaves your PC: what you can do with Aurora Equalizer, and the only thing it asks the "
             "Internet.",
         ),
     },
@@ -614,6 +668,40 @@ def fiche_d_aurora_display(page_fr: str, page: dict, langue: str) -> list[dict]:
     ]
 
 
+def fiche_d_aurora_equalizer(page_fr: str, page: dict, langue: str) -> list[dict]:
+    """La fiche d'Aurora Equalizer pour sa page (/equalizer/), lue dans la page : sa version, son installeur (publié dans
+    son propre dépôt public des versions, celui que lit sa mise à jour en ligne), sa taille. Windows 11 seulement : il n'a
+    pas encore été essayé sous Windows 10, et sa page le dit."""
+    version = re.search(r"Version <b>([0-9.]+)</b>", page_fr)
+    installeur = re.search(r'href="(https://github\.com/Neurogis44/aurora-equalizer-versions/releases/download/v[^"]*\.exe)"', page_fr)
+    taille = re.search(r"([0-9]+),([0-9]+)&nbsp;Mo", page_fr)
+    if not (version and installeur and taille):
+        raise ValueError("page d'Aurora Equalizer : version, installeur ou taille introuvable")
+    if f"/v{version.group(1)}/" not in installeur.group(1):
+        raise ValueError(f"page d'Aurora Equalizer : la version {version.group(1)} ne correspond pas à l'installeur")
+    i = 0 if langue == "fr" else 1
+    return [
+        {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "name": "Aurora Equalizer",
+            "description": page["description"][i],
+            "url": adresse(page["chemin"], langue),
+            "inLanguage": langue,
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Windows 11",
+            "softwareVersion": version.group(1),
+            "fileSize": f"{taille.group(1)}.{taille.group(2)} MB",
+            "downloadUrl": installeur.group(1),
+            "isAccessibleForFree": True,
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"},
+            "author": {"@type": "Person", "name": "Denis"},
+            "image": f"{SITE}/img/equalizer/partage.jpg",
+            "screenshot": f"{SITE}/img/equalizer/tiennes-{langue}.webp",
+        },
+    ]
+
+
 def fiche_de_la_faq(page_fr: str, langue: str) -> list[dict]:
     """Les questions de la FAQ et leurs réponses, dans cette langue (chaque <details> : sa question, puis sa réponse)."""
     autre = "en" if langue == "fr" else "fr"
@@ -659,6 +747,8 @@ def bloc_de_referencement(page: dict, page_fr: str, langue: str, fin: str) -> st
         fiches = fiche_d_aurora_files(page_fr, page, langue)
     elif chemin == "/display/":
         fiches = fiche_d_aurora_display(page_fr, page, langue)
+    elif chemin == "/equalizer/":
+        fiches = fiche_d_aurora_equalizer(page_fr, page, langue)
     for fiche in fiches:
         donnees = json.dumps(fiche, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         lignes.append(f'<script type="application/ld+json">{donnees}</script>')
@@ -765,6 +855,15 @@ def page_anglaise(page_fr: str, page: dict, fin: str) -> str:
     return hors_du_code(texte, corps)
 
 
+A_POSER = re.compile(r"\[\[[A-Z-]+\]\]")
+
+
+def restes_a_poser() -> list[str]:
+    """Les pages préparées avant une sortie, où il manque encore quelque chose (« [[EMPREINTE]] »…) : à ne pas mettre en
+    ligne telles quelles."""
+    return [page["source"] for page in PAGES if A_POSER.search((RACINE / page["source"]).read_bytes().decode("utf-8"))]
+
+
 def ecrire_si_change(chemin: pathlib.Path, texte: str) -> bool:
     octets = texte.encode("utf-8")
     if chemin.exists() and chemin.read_bytes() == octets:
@@ -823,6 +922,8 @@ def main() -> None:
                          ("robots.txt", f"User-agent: *\r\nAllow: /\r\n\r\nSitemap: {SITE}/sitemap.xml\r\n"),
                          (f"{INDEXNOW_CLE}.txt", INDEXNOW_CLE)):
         print(f"{nom} : {'écrit' if ecrire_si_change(RACINE / nom, contenu) else 'inchangé'}")
+    if restes := restes_a_poser():
+        print(f"ATTENTION, à ne pas mettre en ligne : une marque « [[…]] » reste à poser dans {', '.join(restes)}")
 
 
 # Ce que veulent dire les refus d'IndexNow (sa documentation, indexnow.org).
@@ -846,6 +947,8 @@ def lire_en_ligne(url: str) -> bytes:
 def annoncer() -> None:
     """Après une publication : les pages qui ont changé depuis la dernière annonce, annoncées par IndexNow. Seulement
     celles déjà en ligne telles qu'elles sont dans le dépôt (sinon le moteur lirait l'ancienne)."""
+    if restes := restes_a_poser():
+        raise ValueError(f"une marque « [[…]] » reste à poser dans {', '.join(restes)}")
     try:
         cle_en_ligne = lire_en_ligne(f"{SITE}/{INDEXNOW_CLE}.txt").decode("utf-8").strip()
     except ValueError:

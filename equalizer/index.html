@@ -1,0 +1,629 @@
+<!doctype html>
+<!-- Page écrite dans les deux langues : sa version anglaise (/en/…) et son référencement se refont avec _outils/langues.py. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aurora Equalizer — égaliseur gratuit pour Windows, en un clic</title>
+<meta name="description" content="Égaliseur gratuit pour Windows : des ambiances toutes faites, un réglage par programme et la correction de ton casque. Sans compte, sans pilote.">
+<meta name="theme-color" content="#09090b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aurora Equalizer — un meilleur son, en un clic">
+<meta property="og:description" content="Le son de tout ton PC, à ton goût : treize ambiances toutes faites, un réglage pour chaque programme, la correction de ton casque, et des pubs qui crient moins fort. Gratuit, sans compte, sans pilote.">
+<meta property="og:image" content="https://auroraapp.ca/img/equalizer/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- référencement : début (fabriqué par _outils/langues.py, ne pas modifier ici) -->
+<link rel="canonical" href="https://auroraapp.ca/equalizer/">
+<link rel="alternate" hreflang="fr" href="https://auroraapp.ca/equalizer/">
+<link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/equalizer/">
+<link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/equalizer/">
+<meta property="og:url" content="https://auroraapp.ca/equalizer/">
+<meta property="og:site_name" content="Aurora">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_US">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aurora Equalizer","description":"Égaliseur gratuit pour Windows : des ambiances toutes faites, un réglage par programme et la correction de ton casque. Sans compte, sans pilote.","url":"https://auroraapp.ca/equalizer/","inLanguage":"fr","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 11","softwareVersion":"1.0.0","fileSize":"6.9 MB","downloadUrl":"https://github.com/Neurogis44/aurora-equalizer-versions/releases/download/v1.0.0/AuroraEqualizer-Setup-1.0.0.exe","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@type":"Person","name":"Denis"},"image":"https://auroraapp.ca/img/equalizer/partage.jpg","screenshot":"https://auroraapp.ca/img/equalizer/tiennes-fr.webp"}</script>
+<!-- référencement : fin -->
+<link rel="icon" href="../img/equalizer/logo.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico" sizes="any">
+<link rel="stylesheet" href="/polices/polices.css">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js" defer></script>
+<style>
+  /* Les couleurs, les polices et les morceaux du site (thème Carbone d'Aurora), repris de la page d'Aurora Files. */
+
+  html { scroll-behavior: smooth; }
+  
+  body {
+    background:
+      radial-gradient(1300px 620px at 50% -240px, rgba(255, 35, 64, .22), transparent 70%),
+      radial-gradient(900px 520px at 105% 32%, rgba(255, 35, 64, .07), transparent 70%),
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, .021) 0 3px, transparent 3px 6px),
+      repeating-linear-gradient(-45deg, rgba(0, 0, 0, .32) 0 3px, transparent 3px 6px),
+      var(--ground);
+    color: var(--text);
+    font: 500 18px/1.6 Rajdhani, "Segoe UI", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: var(--accent-hi); }
+  strong, b { color: var(--ink); font-weight: 600; }
+  h1, h2, h3 { font-family: "Chakra Petch", "Segoe UI", sans-serif; color: var(--ink); margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(44px, 8.4vw, 92px); line-height: .98; letter-spacing: .5px; font-weight: 700; }
+  h2 { font-size: clamp(28px, 4.6vw, 46px); line-height: 1.08; font-weight: 700; }
+  h3 { font-size: clamp(23px, 3vw, 30px); line-height: 1.12; font-weight: 700; }
+  p { margin: 0; }
+  .wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
+  .centre { text-align: center; margin-inline: auto; }
+  .intro { max-width: 760px; display: grid; gap: 14px; }
+
+  /* L'étiquette de section, les boutons aux coins coupés. */
+  .tag { display: inline-block; width: fit-content; transform: skewX(-12deg); background: var(--accent); padding: 4px 14px; }
+  .tag span { display: block; transform: skewX(12deg); color: #fff; font: 700 12.5px/1.5 "Chakra Petch", sans-serif; letter-spacing: 1.8px; }
+  .bouton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; cursor: pointer;
+            background: var(--accent); color: #fff; border: 0; font: 600 18px/1 "Chakra Petch", sans-serif; letter-spacing: .4px; padding: 17px 28px;
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
+  .bouton:hover { filter: brightness(1.12); }
+  .bouton svg { width: 20px; height: 20px; flex: none; }
+  .bouton.discret { background: rgba(255, 255, 255, .04); color: var(--ink); box-shadow: inset 0 0 0 1px var(--edge-2); }
+
+  /* Le haut de la page. */
+  .hero { padding-block: clamp(46px, 8vw, 96px) 0; text-align: center; }
+  .hero .intro { max-width: 880px; gap: 22px; }
+  .nouveau { display: inline-flex; align-items: center; gap: 10px; margin-inline: auto; padding: 7px 16px 7px 12px; border-radius: 999px;
+             background: rgba(255, 35, 64, .1); box-shadow: inset 0 0 0 1px rgba(255, 35, 64, .35); color: var(--ink);
+             font: 600 14px/1 "Chakra Petch", sans-serif; letter-spacing: 1.4px; text-decoration: none; }
+  .point { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pouls 2s infinite; }
+  @keyframes pouls { 0% { box-shadow: 0 0 0 0 rgba(255, 35, 64, .65); } 70% { box-shadow: 0 0 0 10px rgba(255, 35, 64, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 35, 64, 0); } }
+  .hero h1 .rouge { color: var(--accent); text-shadow: 0 0 40px rgba(255, 35, 64, .45); }
+  .hero p.lead { font-size: clamp(19px, 2.4vw, 23px); color: var(--text); max-width: 740px; margin-inline: auto; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+  .meta { color: var(--dim); font-size: 15.5px; letter-spacing: .2px; }
+  .meta b { font: 600 21px/1 Teko, sans-serif; color: var(--ink); letter-spacing: .6px; }
+  .faits { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; color: var(--dim); font-size: 16px; }
+  .faits span::before { content: "◆"; color: var(--accent); margin-right: 8px; font-size: 10px; vertical-align: 2px; }
+  .ecran { position: relative; margin: clamp(40px, 6vw, 70px) auto 0; max-width: 1100px; }
+  .ecran .cadre { position: relative; border-radius: 12px; background: #000;
+                  box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 50px 140px -30px rgba(255, 35, 64, .45), 0 36px 90px rgba(0, 0, 0, .7); }
+  @property --angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  .ecran .cadre::before { content: ""; position: absolute; inset: -1.5px; border-radius: 13px; z-index: -1;
+                          background: conic-gradient(from var(--angle), transparent 0 58%, rgba(255, 35, 64, .9) 72%, transparent 86%); animation: tourne 7s linear infinite; }
+  @keyframes tourne { to { --angle: 360deg; } }
+  .ecran .cadre img { width: 100%; border-radius: 12px; }
+  .legende { color: var(--dim); font-size: 15px; margin-top: 16px; text-align: center; }
+
+  /* Les sections. */
+  section { padding-top: clamp(80px, 11vw, 136px); }
+  .entete { display: grid; gap: 16px; justify-items: center; text-align: center; margin-bottom: clamp(36px, 5vw, 56px); }
+  .entete p { color: var(--dim); font-size: clamp(18px, 2.2vw, 21px); max-width: 700px; }
+  .rangee { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(28px, 4.5vw, 56px); align-items: center; }
+  .rangee + .rangee { margin-top: clamp(64px, 9vw, 110px); }
+  .rangee.inverse { grid-template-columns: 1fr 1.4fr; }
+  .rangee.inverse .visuel { order: 2; }
+  .rangee .texte { display: grid; gap: 18px; align-content: start; }
+  .rangee .texte > p { font-size: 19px; }
+  @media (max-width: 900px) { .rangee, .rangee.inverse { grid-template-columns: 1fr; } .rangee.inverse .visuel { order: 0; } }
+  .visuel { perspective: 1600px; }
+  .visuel .capture { position: relative; border-radius: 10px; overflow: hidden;
+                     box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 30px 80px -20px rgba(255, 35, 64, .28), 0 24px 60px rgba(0, 0, 0, .6);
+                     transform: rotateY(var(--pivot, -5deg)) rotateX(1.5deg); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .rangee.inverse .visuel .capture { --pivot: 5deg; }
+  .visuel .capture:hover { transform: none; }
+  .puces { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+  .puces li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; }
+  .puces li::before { content: ""; width: 14px; height: 14px; margin-top: 6px; background: var(--accent);
+                      clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 4px 100%, 0 calc(100% - 4px)); }
+
+  /* Les cartes aux coins coupés. */
+  .carte { position: relative; padding: 22px 22px 24px; background: var(--panel);
+           clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+           display: grid; gap: 10px; align-content: start; }
+  .carte::after { content: ""; position: absolute; left: 0; top: 0; width: 46px; height: 2px; background: var(--accent); }
+  .carte h4 { margin: 0; color: var(--ink); font: 700 19px/1.2 "Chakra Petch", sans-serif; }
+  .carte p { color: var(--dim); font-size: 16.5px; line-height: 1.5; }
+  .carte .icone { width: 38px; height: 38px; color: var(--accent); }
+  .carte .icone svg { width: 38px; height: 38px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  /* Six cartes : trois par rangée sur un grand écran. */
+  .grille { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+
+  /* Installer. */
+  .installer { display: grid; gap: 26px; }
+  .etapes { counter-reset: etape; list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .etapes li { counter-increment: etape; position: relative; padding: 22px 20px 20px 72px; background: var(--panel); min-height: 110px;
+               clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }
+  .etapes li::before { content: counter(etape); position: absolute; left: 20px; top: 20px; width: 38px; height: 38px; display: grid; place-items: center;
+                       font: 600 26px/1 Teko, sans-serif; color: #fff; background: var(--accent);
+                       clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px)); }
+  .etapes p { font-size: 17px; }
+  .avertissement { border-left: 3px solid var(--warm); padding: 14px 18px; background: linear-gradient(90deg, rgba(255, 176, 32, .09), transparent); display: grid; gap: 6px; }
+  .avertissement h4 { margin: 0; color: var(--warm); font: 700 18px/1.2 "Chakra Petch", sans-serif; }
+  code { font: 500 14px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--ink); background: rgba(255, 255, 255, .05); padding: 2px 7px; overflow-wrap: anywhere; }
+  .empreinte { display: grid; gap: 10px; }
+  .empreinte .ligne { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
+  .empreinte code#empreinte { flex: 1 1 520px; padding: 12px 14px; box-shadow: inset 0 0 0 1px var(--edge); word-break: break-all; }
+  .copier { cursor: pointer; border: 0; padding: 0 18px; min-height: 46px; background: rgba(255, 255, 255, .05); color: var(--ink);
+            font: 600 15px/1 Rajdhani, sans-serif; letter-spacing: .5px; box-shadow: inset 0 0 0 1px var(--edge-2); }
+  .copier:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+  .copier.fait { color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+
+  /* Les questions (comme la page des skins). */
+  .questions { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .questions div { background: linear-gradient(180deg, var(--panel-2), var(--panel)); box-shadow: inset 0 0 0 1px var(--edge); padding: 18px 20px; }
+  .questions h3 { font-size: 19px; margin-bottom: 6px; }
+  .apres-questions { margin-top: 22px; text-align: center; }
+  .lien-suite { display: inline-flex; align-items: center; gap: 6px; font: 600 16px/1.2 "Chakra Petch", sans-serif; color: var(--accent-hi); text-decoration: none; letter-spacing: .3px; }
+  .lien-suite:hover { text-decoration: underline; }
+
+  /* Propre à cette page : la petite fenêtre, l'image qu'on compare, le mot des auteurs. */
+  .visuel.petite .capture { width: min(100%, 344px); margin-inline: auto; }
+  .visuel .capture .dessous { position: absolute; inset: 0; width: 100%; opacity: 0; }
+  .visuel .capture.sans .dessous { opacity: 1; }
+  .essaie { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+  .essaie .bouton { user-select: none; -webkit-user-select: none; touch-action: none; padding: 15px 22px; font-size: 17px; }
+  .essaie .bouton.tenu { color: #fff; background: rgba(255, 35, 64, .22); box-shadow: inset 0 0 0 1px var(--accent); }
+  .essaie small { color: var(--dim); font-size: 16px; }
+  .hero h1 .rouge { display: block; }
+  @media (max-width: 480px) { .hero h1 { font-size: min(44px, 10.8vw); } }
+  .credit { color: var(--dim); font-size: 16px; line-height: 1.45; }
+  .avertissement + .avertissement { margin-top: -8px; }
+  .avertissement.savoir { border-left-color: var(--edge-2); background: linear-gradient(90deg, rgba(255, 255, 255, .04), transparent); }
+  .avertissement.savoir h4 { color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; } }
+</style>
+</head>
+<body>
+<!-- gabarit : barre du haut (fabriquée par _outils/langues.py, ne pas modifier ici) -->
+<header class="site-barre site-part">
+  <div class="site-cadre">
+    <a class="site-marque" href="/" aria-label="Aurora, l'accueil"><img src="/favicon.svg" alt="" width="32" height="32"><span>AURORA</span></a>
+    <nav class="site-famille" aria-label="Les applications">
+      <a href="/aurora/"><img src="/favicon.svg" alt="" width="22" height="22"><span class="site-nom"><b>Aurora</b><small><span class="fr">Moniteur de PC</span><span class="en">PC monitor</span></small></span></a>
+      <a href="/backup/"><img src="/img/backup/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Backup</b><small><span class="fr">Sauvegarde</span><span class="en">File backup</span></small></span></a>
+      <a href="/files/"><img src="/img/files/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Files</b><small><span class="fr">Explorateur</span><span class="en">File explorer</span></small></span></a>
+      <a href="/display/"><img src="/img/display/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Display</b><small><span class="fr">Fonds et écrans</span><span class="en">Wallpapers</span></small></span></a>
+      <a href="/equalizer/" class="site-ici" aria-current="page"><img src="/img/equalizer/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Equalizer</b><small><span class="fr">Le son</span><span class="en">Sound</span></small></span></a>
+      <span class="site-sep" aria-hidden="true"></span>
+      <a class="site-simple" href="/jeux/">Gamers</a>
+      <a class="site-simple" href="/skins/">Skins</a>
+      <a class="site-simple" href="/faq/"><span class="fr">Aide</span><span class="en">Help</span></a>
+    </nav>
+    <div class="site-vide"></div>
+    <a class="site-kofi" href="https://ko-fi.com/auroraapp" rel="noopener" aria-label="Offrir un café"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9z"/></svg><span class="site-libelle"><span class="fr">Offrir un café</span><span class="en">Buy a coffee</span></span></a>
+    <div class="site-langues" role="group" aria-label="Langue / Language">
+      <button id="btn-fr" type="button" aria-pressed="true">FR</button>
+      <button id="btn-en" type="button" aria-pressed="false">EN</button>
+    </div>
+    <button class="site-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-tiroir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="site-tiroir" id="site-tiroir" aria-label="Menu">
+    <a href="/aurora/"><img src="/favicon.svg" alt="" width="28" height="28"><span>Aurora<small><span class="fr">Moniteur de PC</span><span class="en">PC monitor</span></small></span></a>
+    <a href="/backup/"><img src="/img/backup/logo.svg" alt="" width="28" height="28"><span>Aurora Backup<small><span class="fr">Sauvegarde de tes fichiers</span><span class="en">Backs up your files</span></small></span></a>
+    <a href="/files/"><img src="/img/files/logo.svg" alt="" width="28" height="28"><span>Aurora Files<small><span class="fr">Explorateur de fichiers</span><span class="en">File explorer</span></small></span></a>
+    <a href="/display/"><img src="/img/display/logo.svg" alt="" width="28" height="28"><span>Aurora Display<small><span class="fr">Fonds d'écran et écrans de boîtier</span><span class="en">Wallpapers and case screens</span></small></span></a>
+    <a href="/equalizer/" class="site-ici" aria-current="page"><img src="/img/equalizer/logo.svg" alt="" width="28" height="28"><span>Aurora Equalizer<small><span class="fr">Le son de ton PC</span><span class="en">Your PC's sound</span></small></span></a>
+    <hr>
+    <a href="/jeux/"><span class="fr">Aurora pour les gamers</span><span class="en">Aurora for gamers</span></a>
+    <a href="/skins/">Skins</a>
+    <a href="/faq/"><span class="fr">Aide et questions</span><span class="en">Help and FAQ</span></a>
+    <a href="https://ko-fi.com/auroraapp" rel="noopener"><span class="fr">♥ Offrir un café</span><span class="en">♥ Buy a coffee</span></a>
+  </nav>
+</header>
+<div class="app-barre">
+  <div class="site-cadre">
+    <a class="app-nom" href="#haut"><img src="/img/equalizer/logo.svg" alt="" width="26" height="26">Aurora Equalizer <small>1.0.0</small></a>
+    <nav aria-label="Sur cette page">
+      <a href="#ce-que-tu-peux-faire"><span class="fr">Ce que tu peux faire</span><span class="en">What you can do</span></a>
+      <a href="#sans-crainte"><span class="fr">Sans crainte</span><span class="en">No worries</span></a>
+      <a href="#installer"><span class="fr">Installer</span><span class="en">Install</span></a>
+      <a href="#questions">Questions</a>
+      <a href="/equalizer/versions/">Versions</a>
+    </nav>
+    <div class="site-vide"></div>
+    <a class="app-telecharger" href="#installer" aria-label="Télécharger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg><span class="site-libelle"><span class="fr">Télécharger</span><span class="en">Download</span></span></a>
+  </div>
+</div>
+<!-- gabarit : fin de la barre du haut -->
+
+<main id="haut">
+  <div class="hero">
+    <div class="wrap">
+      <div class="intro centre">
+        <a class="nouveau" href="#installer"><i class="point"></i><span class="fr">NOUVEAU · DE LA FAMILLE D'AURORA · GRATUIT</span><span class="en">NEW · FROM THE AURORA FAMILY · FREE</span></a>
+        <h1><span class="fr">Un meilleur son, <span class="rouge">en&nbsp;un&nbsp;clic.</span></span><span class="en">Better sound, <span class="rouge">in&nbsp;one&nbsp;click.</span></span></h1>
+        <p class="lead">
+          <span class="fr">Des basses qui manquent, des paroles qu'on perd, des pubs qui crient&nbsp;: Aurora Equalizer règle le son de tout ton PC, avec <b>des ambiances toutes faites, un réglage pour chaque programme et la correction de ton casque</b>. Gratuit, sans compte et sans pilote.</span><span class="en">Missing bass, lost dialogue, shouting ads: Aurora Equalizer shapes the sound of your whole PC, with <b>ready-made moods, settings for each program and a correction for your headphones</b>. Free, no account, no driver.</span>
+        </p>
+        <div class="actions">
+          <a class="bouton" href="#installer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg><span class="fr">Télécharger Aurora Equalizer</span><span class="en">Download Aurora Equalizer</span></a>
+          <a class="bouton discret" href="#ce-que-tu-peux-faire"><span class="fr">Voir ce que ça fait</span><span class="en">See what it does</span></a>
+        </div>
+        <p class="meta">
+          <span class="fr">Version <b>1.0.0</b> · 6,9&nbsp;Mo · signé par Denis Desbiens · Windows&nbsp;11</span><span class="en">Version <b>1.0.0</b> · 6.9&nbsp;MB · signed by Denis Desbiens · Windows&nbsp;11</span>
+        </p>
+        <div class="faits">
+          <span class="fr">Rien à connaître au son</span><span class="en">Nothing to know about sound</span>
+          <span class="fr">Éteins, et tout redevient comme avant</span><span class="en">Turn it off, and everything is back as it was</span>
+          <span class="fr">Au casque ou sur tes haut-parleurs</span><span class="en">On headphones or on your speakers</span>
+          <span class="fr">Sans compte, sans publicité</span><span class="en">No account, no ads</span>
+        </div>
+      </div>
+      <div class="ecran">
+        <div class="cadre">
+          <img width="1200" height="760" src="/img/equalizer/tiennes-fr.webp" data-src-fr="/img/equalizer/tiennes-fr.webp" data-src-en="/img/equalizer/tiennes-en.webp" alt="Aurora Equalizer : à gauche ce qui joue, avec le volume de chacun ; à droite la courbe, tes ambiances et les treize toutes faites" data-alt-fr="Aurora Equalizer : à gauche ce qui joue, avec le volume de chacun ; à droite la courbe, tes ambiances et les treize toutes faites" data-alt-en="Aurora Equalizer: on the left what's playing, each with its volume; on the right the curve, your moods and the thirteen ready-made ones">
+        </div>
+        <p class="legende"><span class="fr">Le vrai Aurora Equalizer&nbsp;: à gauche ce qui joue, à droite la courbe et tes ambiances. Les barres rouges, c'est ce que tu entends.</span><span class="en">The real Aurora Equalizer: on the left what's playing, on the right the curve and your moods. The red bars are what you hear.</span></p>
+      </div>
+    </div>
+  </div>
+
+  <section id="ce-que-tu-peux-faire">
+    <div class="wrap">
+      <div class="entete">
+        <div class="tag"><span class="fr">CE QUE TU PEUX FAIRE</span><span class="en">WHAT YOU CAN DO</span></div>
+        <h2><span class="fr">Simple au premier clic, puissant au besoin</span><span class="en">Simple on the first click, powerful when you need it</span></h2>
+        <p><span class="fr">Clique, écoute, garde ce que tu aimes.</span><span class="en">Click, listen, keep what you like.</span></p>
+      </div>
+
+      <div class="rangee">
+        <div class="visuel"><div class="capture">
+          <img loading="lazy" width="1200" height="760" src="/img/equalizer/dix-fr.webp" data-src-fr="/img/equalizer/dix-fr.webp" data-src-en="/img/equalizer/dix-en.webp" alt="La courbe à dix points, tes cartes « Vieux vinyles », « Films du soir » et « Ma musique », et les treize ambiances toutes faites" data-alt-fr="La courbe à dix points, tes cartes « Vieux vinyles », « Films du soir » et « Ma musique », et les treize ambiances toutes faites" data-alt-en="The ten-point curve, your cards “Old records”, “Movie night” and “My music”, and the thirteen ready-made moods">
+        </div></div>
+        <div class="texte">
+          <h3><span class="fr">Une ambiance, et c'est parti</span><span class="en">Pick a mood, and go</span></h3>
+          <p><span class="fr">Treize sont déjà faites&nbsp;: Plus de basses, Rock, Jazz, Cinéma, Voix claires, Nuit… Clique, et tu l'entends tout de suite.</span><span class="en">Thirteen are ready: More bass, Rock, Jazz, Movies, Clear voices, Night… Click, and you hear it right away.</span></p>
+          <ul class="puces">
+            <li><span class="fr">À ton goût&nbsp;: tire un point de la courbe. Trois gros points suffisent, dix si tu veux plus fin.</span><span class="en">To your taste: drag a point on the curve. Three big points are enough, ten if you want to fine-tune.</span></li>
+            <li><span class="fr">Chaque point dit ce qu'il change&nbsp;: «&nbsp;La rondeur des voix. Trop, et tout se brouille.&nbsp;»</span><span class="en">Each point tells you what it changes, in plain words, and what happens if there's too much of it.</span></li>
+            <li><span class="fr">Donne un nom à ton réglage&nbsp;: il devient une carte à toi, qui sert partout.</span><span class="en">Give your setting a name: it becomes a card of your own, and works everywhere.</span></li>
+            <li><span class="fr">Changé par erreur&nbsp;? «&nbsp;Remettre comme avant&nbsp;».</span><span class="en">Changed by mistake? “Put it back”.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rangee inverse">
+        <div class="visuel"><div class="capture">
+          <img loading="lazy" width="1200" height="760" src="/img/equalizer/tiennes-fr.webp" data-src-fr="/img/equalizer/tiennes-fr.webp" data-src-en="/img/equalizer/tiennes-en.webp" alt="Tes réglages sur la courbe : les barres montrent ce que tu entends" data-alt-fr="Tes réglages sur la courbe : les barres montrent ce que tu entends" data-alt-en="Your settings on the curve: the bars show what you hear">
+          <img class="dessous" loading="lazy" width="1200" height="760" src="/img/equalizer/compare-fr.webp" data-src-fr="/img/equalizer/compare-fr.webp" data-src-en="/img/equalizer/compare-en.webp" alt="Les mêmes, sans tes réglages : la courbe redevient plate" data-alt-fr="Les mêmes, sans tes réglages : la courbe redevient plate" data-alt-en="The same, without your settings: the curve goes flat">
+        </div></div>
+        <div class="texte">
+          <h3><span class="fr">Tiens pour comparer</span><span class="en">Hold to compare</span></h3>
+          <p><span class="fr">Est-ce vraiment mieux&nbsp;? Garde le bouton enfoncé&nbsp;: le son d'origine revient, tant que tu appuies.</span><span class="en">Is it really better? Keep the button pressed: the original sound is back, for as long as you hold it.</span></p>
+          <ul class="puces">
+            <li><span class="fr">Relâche, et tes réglages reviennent.</span><span class="en">Let go, and your settings are back.</span></li>
+            <li><span class="fr">Le même bouton pour la correction de ton casque et pour «&nbsp;Comme des haut-parleurs&nbsp;».</span><span class="en">The same button for your headphones' correction and for “Like speakers”.</span></li>
+            <li><span class="fr">De n'importe où, même en plein film&nbsp;: Ctrl&nbsp;+&nbsp;Alt&nbsp;+&nbsp;S (ou une autre lettre, si la S est déjà prise).</span><span class="en">From anywhere, even during a movie: Ctrl&nbsp;+&nbsp;Alt&nbsp;+&nbsp;S (or another letter, if S is already taken).</span></li>
+          </ul>
+          <div class="essaie">
+            <button class="bouton discret" type="button" id="comparer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14m-4-4 4 4-4 4"/><path d="M20 16H6m4-4-4 4 4 4"/></svg><span class="fr">Tiens pour comparer</span><span class="en">Hold to compare</span></button>
+            <small><span class="fr">Essaie-le ici, en image.</span><span class="en">Try it here, in pictures.</span></small>
+          </div>
+        </div>
+      </div>
+
+      <div class="rangee">
+        <div class="visuel"><div class="capture">
+          <img loading="lazy" width="1200" height="760" src="/img/equalizer/programme-fr.webp" data-src-fr="/img/equalizer/programme-fr.webp" data-src-en="/img/equalizer/programme-en.webp" alt="Spotify a ses propres réglages ; Discord, YouTube et VLC suivent tout le PC, chacun avec son volume" data-alt-fr="Spotify a ses propres réglages ; Discord, YouTube et VLC suivent tout le PC, chacun avec son volume" data-alt-en="Spotify has its own settings; Discord, YouTube and VLC follow the whole PC, each with its own volume">
+        </div></div>
+        <div class="texte">
+          <h3><span class="fr">Chaque programme à sa façon</span><span class="en">Each program its own way</span></h3>
+          <p><span class="fr">Du boum dans Spotify, des voix claires dans ton navigateur&nbsp;: chacun peut avoir ses réglages.</span><span class="en">A boom in Spotify, clear voices in your browser: each one can have its own settings.</span></p>
+          <ul class="puces">
+            <li><span class="fr">Le volume de chaque programme, tous au même endroit.</span><span class="en">The volume of every program, all in one place.</span></li>
+            <li><span class="fr">YouTube, Netflix, Twitch et d'autres sont écrits à leur nom. Leurs réglages valent pour tout le navigateur.</span><span class="en">YouTube, Netflix, Twitch and others go by their own names. Their settings apply to the whole browser.</span></li>
+            <li><span class="fr">Pour un film, garde les réglages de tout le PC&nbsp;: le son reste collé à l'image.</span><span class="en">For a movie, keep the settings of the whole PC: the sound stays in sync with the picture.</span></li>
+            <li><span class="fr">Un programme à part joue un vingtième de seconde plus tard&nbsp;: parfait pour la musique.</span><span class="en">A program on its own plays a twentieth of a second later: perfect for music.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rangee inverse">
+        <div class="visuel"><div class="capture">
+          <img loading="lazy" width="1200" height="760" src="/img/equalizer/casque-fr.webp" data-src-fr="/img/equalizer/casque-fr.webp" data-src-en="/img/equalizer/casque-en.webp" alt="La correction du HyperX Cloud II en marche, son dosage à 80 %, et la liste des casques à gauche" data-alt-fr="La correction du HyperX Cloud II en marche, son dosage à 80 %, et la liste des casques à gauche" data-alt-en="The HyperX Cloud II's correction turned on, its amount at 80%, and the list of headphones on the left">
+        </div></div>
+        <div class="texte">
+          <h3><span class="fr">Ton casque, corrigé</span><span class="en">Your headphones, corrected</span></h3>
+          <p><span class="fr">Aucun casque n'est parfait. Des passionnés les mesurent, et la correction du tien est peut-être déjà là.</span><span class="en">No headphones are perfect. Enthusiasts measure them, and the correction for yours may already be here.</span></p>
+          <ul class="puces">
+            <li><span class="fr">820 casques et écouteurs sont dans l'application, prêts à servir.</span><span class="en">820 headphones and earbuds are in the app, ready to use.</span></li>
+            <li><span class="fr">3 676 autres se prennent en trois clics&nbsp;: l'application t'ouvre la bonne page, chez AutoEq.</span><span class="en">3,676 more are three clicks away: the app opens the right page for you, at AutoEq.</span></li>
+            <li><span class="fr">Trop fort à ton goût&nbsp;? Baisse le dosage.</span><span class="en">Too much for your taste? Lower the amount.</span></li>
+            <li><span class="fr">Ton casque se branche dans tes haut-parleurs&nbsp;? Il a quand même ses propres réglages.</span><span class="en">Your headphones plug into your speakers? They still get their own settings.</span></li>
+          </ul>
+          <p class="credit"><span class="fr">Les corrections sont d’<b>oratory1990</b> et de <b>Rtings</b>, réunies par <a href="https://github.com/opra-project/OPRA" rel="noopener">OPRA</a>, un projet de Roon Labs (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="noopener">CC BY-SA 4.0</a>).</span><span class="en">The corrections are by <b>oratory1990</b> and <b>Rtings</b>, gathered by <a href="https://github.com/opra-project/OPRA" rel="noopener">OPRA</a>, a Roon Labs project (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>).</span></p>
+        </div>
+      </div>
+
+      <div class="rangee">
+        <div class="visuel"><div class="capture">
+          <img loading="lazy" width="1200" height="760" src="/img/equalizer/devant-fr.webp" data-src-fr="/img/equalizer/devant-fr.webp" data-src-en="/img/equalizer/devant-en.webp" alt="« Comme des haut-parleurs » allumé, sous la correction du casque : deux haut-parleurs dessinés devant la tête" data-alt-fr="« Comme des haut-parleurs » allumé, sous la correction du casque : deux haut-parleurs dessinés devant la tête" data-alt-en="“Like speakers” turned on, under the headphones' correction: two speakers drawn in front of the head">
+        </div></div>
+        <div class="texte">
+          <h3><span class="fr">Au casque, le son devant toi</span><span class="en">With headphones, the sound in front of you</span></h3>
+          <p><span class="fr">Un casque colle le son aux oreilles. «&nbsp;Comme des haut-parleurs&nbsp;» le place devant toi, avec les échos d'une petite pièce.</span><span class="en">Headphones stick the sound to your ears. “Like speakers” moves it in front of you, with the echoes of a small room.</span></p>
+          <ul class="puces">
+            <li><span class="fr">Tu doses&nbsp;: de «&nbsp;collé aux oreilles&nbsp;» à «&nbsp;plus en avant&nbsp;».</span><span class="en">You choose how much: from “close to your ears” to “more in front”.</span></li>
+            <li><span class="fr">Même si ton casque n'est pas dans la liste.</span><span class="en">Even if your headphones aren't in the list.</span></li>
+            <li><span class="fr">Les voix changent un peu, elles aussi&nbsp;: compare, et garde ce que tu aimes.</span><span class="en">Voices change a little too: compare, and keep what you like.</span></li>
+            <li><span class="fr">Ce n'est pas du son 3D&nbsp;: juste deux haut-parleurs, placés devant.</span><span class="en">It isn't 3D sound: just two speakers, placed in front.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rangee inverse">
+        <div class="visuel"><div class="capture">
+          <img loading="lazy" width="1200" height="760" src="/img/equalizer/test-fr.webp" data-src-fr="/img/equalizer/test-fr.webp" data-src-en="/img/equalizer/test-en.webp" alt="La troisième question du test : « Encore, sur les voix ? », A ou B, avec « Je préfère A », « Pareil pour moi » et « Je préfère B »" data-alt-fr="La troisième question du test : « Encore, sur les voix ? », A ou B, avec « Je préfère A », « Pareil pour moi » et « Je préfère B »" data-alt-en="The third question of the test: “Again, on the voices?”, A or B, with “I prefer A”, “Same to me” and “I prefer B”">
+        </div></div>
+        <div class="texte">
+          <h3><span class="fr">Pas certain&nbsp;? Six questions, A ou B</span><span class="en">Not sure? Six questions, A or B</span></h3>
+          <p><span class="fr">«&nbsp;Trouve ton son&nbsp;» joue ta musique de deux façons. Dis laquelle tu préfères, et c'est tout.</span><span class="en">“Find your sound” plays your music in two ways. Say which one you prefer, and that's it.</span></p>
+          <ul class="puces">
+            <li><span class="fr">Avec tes chansons et tes oreilles&nbsp;: il n'y a pas de mauvaise réponse.</span><span class="en">With your songs and your ears: there's no wrong answer.</span></li>
+            <li><span class="fr">A et B jouent aussi fort l'un que l'autre&nbsp;: tu compares le son, pas le volume.</span><span class="en">A and B play equally loud: you compare the sound, not the volume.</span></li>
+            <li><span class="fr">À la fin, ton son est prêt, pour tout le PC ou pour un seul programme.</span><span class="en">At the end, your sound is ready, for the whole PC or for a single program.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rangee">
+        <div class="visuel"><div class="capture">
+          <img loading="lazy" width="1200" height="760" src="/img/equalizer/reglages-fr.webp" data-src-fr="/img/equalizer/reglages-fr.webp" data-src-en="/img/equalizer/reglages-en.webp" alt="Les Réglages : où tu écoutes, la protection contre les coups de son, « Jamais plus fort que », les mises à jour et la pause pendant un jeu" data-alt-fr="Les Réglages : où tu écoutes, la protection contre les coups de son, « Jamais plus fort que », les mises à jour et la pause pendant un jeu" data-alt-en="The Settings: where you listen, the protection against sudden loud sounds, “Never louder than”, the updates and the pause during a game">
+        </div></div>
+        <div class="texte">
+          <h3><span class="fr">Les pubs crient moins fort</span><span class="en">Ads that shout less</span></h3>
+          <p><span class="fr">«&nbsp;Le même volume partout&nbsp;» baisse ce qui crie. Fait pour les films et YouTube.</span><span class="en">“Same volume everywhere” turns down whatever shouts. Made for movies and YouTube.</span></p>
+          <ul class="puces">
+            <li><span class="fr">En musique, éteins-le pour garder le punch&nbsp;: un programme qui a ses réglages a aussi le sien.</span><span class="en">For music, turn it off to keep the punch: a program with its own settings has its own switch, too.</span></li>
+            <li><span class="fr">Le film du soir&nbsp;: l'ambiance «&nbsp;Nuit&nbsp;» adoucit les coups forts et garde les paroles.</span><span class="en">The late-night movie: the “Night” mood softens the loud hits and keeps the voices.</span></li>
+            <li><span class="fr">«&nbsp;Jamais plus fort que&nbsp;»&nbsp;: ta limite, pour tout le PC.</span><span class="en">“Never louder than”: your limit, for the whole PC.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rangee inverse">
+        <div class="visuel petite"><div class="capture">
+          <img loading="lazy" width="344" height="525" src="/img/equalizer/horloge-fr.webp" data-src-fr="/img/equalizer/horloge-fr.webp" data-src-en="/img/equalizer/horloge-en.webp" alt="La petite fenêtre près de l'horloge : où tu écoutes, tes ambiances et le volume de Discord, YouTube et Spotify" data-alt-fr="La petite fenêtre près de l'horloge : où tu écoutes, tes ambiances et le volume de Discord, YouTube et Spotify" data-alt-en="The small window by the clock: where you listen, your moods and the volume of Discord, YouTube and Spotify">
+        </div></div>
+        <div class="texte">
+          <h3><span class="fr">À portée de main, près de l'horloge</span><span class="en">Close at hand, by the clock</span></h3>
+          <p><span class="fr">Un clic sur l'icône&nbsp;: où tu écoutes, tes ambiances et le volume de tes programmes.</span><span class="en">One click on the icon: where you listen, your moods and the volume of your programs.</span></p>
+          <ul class="puces">
+            <li><span class="fr">Passe de ton casque à tes haut-parleurs d'un clic&nbsp;: chacun garde ses réglages.</span><span class="en">Go from your headphones to your speakers in one click: each keeps its own settings.</span></li>
+            <li><span class="fr">Ferme la grande fenêtre&nbsp;: tes réglages restent.</span><span class="en">Close the big window: your settings stay on.</span></li>
+            <li><span class="fr">Pendant un jeu, tout se met en pause, sans aucun retard ajouté. Ou garde ton son&nbsp;: c'est toi qui choisis.</span><span class="en">During a game, everything pauses, with no delay added. Or keep your sound: it's your choice.</span></li>
+            <li><span class="fr">Ouvert avec Windows, si tu veux, sans te déranger.</span><span class="en">Opened with Windows, if you like, without bothering you.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sans-crainte">
+    <div class="wrap">
+      <div class="entete">
+        <div class="tag"><span class="fr">SANS CRAINTE</span><span class="en">NO WORRIES</span></div>
+        <h2><span class="fr">Éteins, et Windows redevient comme avant</span><span class="en">Turn it off, and Windows is back as it was</span></h2>
+        <p><span class="fr">Tout le son de ton PC passe par là. Alors les précautions sont prises.</span><span class="en">All the sound of your PC goes through it. So it plays it safe.</span></p>
+      </div>
+      <div class="grille">
+        <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8.5 10.500l2.5 2.5 4.5-5"/><path d="M9 21h6"/></svg></div>
+          <h4><span class="fr">Aucun pilote dans Windows</span><span class="en">No driver in Windows</span></h4>
+          <p><span class="fr">L'application travaille avec notre propre moteur, à côté de Windows. Rien à redémarrer.</span><span class="en">The app works with our own engine, alongside Windows. Nothing to restart.</span></p></div>
+        <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></div>
+          <h4><span class="fr">Tes volumes reviennent</span><span class="en">Your volumes come back</span></h4>
+          <p><span class="fr">Ils sont notés avant d'être baissés. Si l'application s'arrête en plein milieu, un petit gardien les remet.</span><span class="en">They're written down before being lowered. If the app stops halfway, a small guardian puts them back.</span></p></div>
+        <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h4><span class="fr">Tes oreilles d'abord</span><span class="en">Your ears first</span></h4>
+          <p><span class="fr">Un son trop fort est retenu avant ton casque. Cette protection est toujours allumée.</span><span class="en">A sound that is too loud is held back before it reaches your headphones. This protection is always on.</span></p></div>
+        <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <h4><span class="fr">Ton son reste chez toi</span><span class="en">Your sound stays home</span></h4>
+          <p><span class="fr">Il n'est jamais enregistré ni envoyé. Seule question posée à Internet&nbsp;: «&nbsp;y a-t-il une nouvelle version&nbsp;?&nbsp;»</span><span class="en">It's never recorded or sent. The only question asked online: “is there a new version?”</span></p></div>
+        <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10"/><path d="m8 9 4 4 4-4"/><path d="M5 17v3h14v-3"/></svg></div>
+          <h4><span class="fr">Rien ne s'installe sans ton clic</span><span class="en">Nothing installs without your click</span></h4>
+          <p><span class="fr">Une nouvelle version t'est proposée, puis attend. Sa signature et son empreinte sont vérifiées avant.</span><span class="en">A new version is offered to you, then waits. Its signature and its fingerprint are checked first.</span></p></div>
+        <div class="carte"><div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.300a2.6 2.6 0 1 1 3.7 2.400c-.8.4-1.2.9-1.2 1.8"/><path d="M12 16.800v.1"/></svg></div>
+          <h4><span class="fr">L'aide, de partout</span><span class="en">Help, from anywhere</span></h4>
+          <p><span class="fr">Le «&nbsp;?&nbsp;» ou la touche F1&nbsp;: chaque chose est expliquée, étape par étape, et tu peux chercher un mot.</span><span class="en">The “?” or the F1 key: everything is explained, step by step, and you can search for a word.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="installer">
+    <div class="wrap installer">
+      <div class="entete">
+        <div class="tag"><span class="fr">INSTALLER</span><span class="en">INSTALL</span></div>
+        <h2><span class="fr">Deux minutes, et c'est fait</span><span class="en">Two minutes, and you're done</span></h2>
+        <p><span class="fr">Sans droits d'administrateur&nbsp;: l'installation est pour toi seulement.</span><span class="en">No administrator rights needed: it installs for you only.</span></p>
+      </div>
+      <ol class="etapes">
+        <li><p><span class="fr"><b>Télécharge</b> l'installeur (6,9&nbsp;Mo).</span><span class="en"><b>Download</b> the installer (6.9&nbsp;MB).</span></p></li>
+        <li><p><span class="fr"><b>Ouvre-le.</b> Il est signé par Denis Desbiens, et l'installation ne pose presque pas de questions.</span><span class="en"><b>Open it.</b> It's signed by Denis Desbiens, and the setup asks almost nothing.</span></p></li>
+        <li><p><span class="fr"><b>C'est prêt&nbsp;:</b> mets de la musique, allume, choisis une ambiance. Les nouvelles versions te seront proposées dans les Réglages.</span><span class="en"><b>It's ready:</b> play some music, turn it on, pick a mood. New versions will be offered to you in the Settings.</span></p></li>
+      </ol>
+      <div class="actions">
+        <a class="bouton" href="https://github.com/Neurogis44/aurora-equalizer-versions/releases/download/v1.0.0/AuroraEqualizer-Setup-1.0.0.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg><span class="fr">Télécharger Aurora Equalizer 1.0.0</span><span class="en">Download Aurora Equalizer 1.0.0</span></a>
+      </div>
+      <div class="avertissement">
+        <h4><span class="fr">Une version toute neuve</span><span class="en">A brand-new version</span></h4>
+        <p><span class="fr">Les premiers jours, Windows (SmartScreen) peut s'en méfier&nbsp;: clique <b>Informations complémentaires</b>, vérifie le nom de l'éditeur, puis <b>Exécuter quand même</b>.</span><span class="en">In the first days, Windows (SmartScreen) may be wary of it: click <b>More info</b>, check the publisher's name, then <b>Run anyway</b>.</span></p>
+      </div>
+      <div class="avertissement savoir">
+        <h4><span class="fr">Et sous Windows 10&nbsp;?</span><span class="en">What about Windows 10?</span></h4>
+        <p><span class="fr">Pas encore essayé. L'installeur l'accepte à partir de la version 2004&nbsp;; si tu l'essaies, <a href="mailto:contact@auroraapp.ca">écris-moi</a> ce que ça donne.</span><span class="en">Not tested yet. The installer accepts it from version 2004 on; if you try it, <a href="mailto:contact@auroraapp.ca">write to me</a> and tell me how it goes.</span></p>
+      </div>
+      <div class="empreinte">
+        <p><span class="fr">Pour vérifier le fichier toi-même&nbsp;: clic droit → Propriétés → «&nbsp;Signatures numériques&nbsp;». Ou compare son empreinte, dans PowerShell&nbsp;: <code>Get-FileHash .\AuroraEqualizer-Setup-1.0.0.exe -Algorithm SHA256</code></span><span class="en">To check the file yourself: right-click → Properties → “Digital Signatures”. Or compare its fingerprint, in PowerShell: <code>Get-FileHash .\AuroraEqualizer-Setup-1.0.0.exe -Algorithm SHA256</code></span></p>
+        <div class="ligne">
+          <code id="empreinte">[[EMPREINTE]]</code>
+          <button class="copier" id="copier" type="button"><span class="fr">Copier</span><span class="en">Copy</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="wrap">
+      <div class="entete">
+        <div class="tag"><span>QUESTIONS</span></div>
+        <h2><span class="fr">Les réponses courtes</span><span class="en">The short answers</span></h2>
+      </div>
+      <div class="questions">
+        <div><h3><span class="fr">C'est vraiment gratuit&nbsp;?</span><span class="en">Is it really free?</span></h3>
+          <p><span class="fr">Oui, comme Aurora&nbsp;: sans publicité, sans compte, sans rien à vendre.</span><span class="en">Yes, like Aurora: no ads, no account, nothing to sell.</span></p></div>
+        <div><h3><span class="fr">Pourquoi mes programmes sont à 1&nbsp;% dans Windows&nbsp;?</span><span class="en">Why are my programs at 1% in Windows?</span></h3>
+          <p><span class="fr">C'est normal. Leur son passe par Aurora Equalizer, et leur vrai volume se règle là. Éteins ou quitte, et tout revient.</span><span class="en">That's normal. Their sound goes through Aurora Equalizer, and their real volume is set there. Turn it off or quit, and everything comes back.</span></p></div>
+        <div><h3><span class="fr">Est-ce que ça retarde le son&nbsp;?</span><span class="en">Does it delay the sound?</span></h3>
+          <p><span class="fr">D'un centième de seconde pour tout le PC&nbsp;: ça ne se voit pas dans un film. Un programme qui a ses propres réglages, d'un vingtième.</span><span class="en">By a hundredth of a second for the whole PC: you won't notice it in a movie. A program with its own settings, by a twentieth.</span></p></div>
+        <div><h3><span class="fr">Ça marche en 5.1 ou en 7.1&nbsp;?</span><span class="en">Does it work in 5.1 or 7.1?</span></h3>
+          <p><span class="fr">Pas encore&nbsp;: seulement en stéréo. L'application te le dit et ne touche pas au son de cette sortie.</span><span class="en">Not yet: stereo only. The app tells you, and leaves the sound of that output alone.</span></p></div>
+        <div><h3><span class="fr">Mon casque n'est nulle part&nbsp;?</span><span class="en">My headphones aren't anywhere?</span></h3>
+          <p><span class="fr">Fais le test «&nbsp;Trouve ton son&nbsp;», ou ouvre une correction trouvée sur le web, au format Equalizer APO.</span><span class="en">Take the “Find your sound” test, or open a correction found on the web, in the Equalizer APO format.</span></p></div>
+        <div><h3><span class="fr">Il me faut Aurora&nbsp;?</span><span class="en">Do I need Aurora?</span></h3>
+          <p><span class="fr">Non. Elles sont de la même famille, mais chacune s'installe seule.</span><span class="en">No. They're from the same family, but each installs on its own.</span></p></div>
+      </div>
+      <p class="apres-questions"><a class="lien-suite" href="/faq/#questions-equalizer"><span class="fr">Toutes les questions →</span><span class="en">All the questions →</span></a></p>
+    </div>
+  </section>
+</main>
+
+<!-- gabarit : bas de page (fabriqué par _outils/langues.py, ne pas modifier ici) -->
+<footer class="site-pied">
+  <div class="site-cadre site-colonnes">
+    <div class="site-qui">
+      <a class="site-marque" href="/"><img src="/favicon.svg" alt="" width="32" height="32"><span>AURORA<small class="site-par"><span class="fr">par Norylis Technologies</span><span class="en">by Norylis Technologies</span></small></span></a>
+      <p><span class="fr">Des logiciels gratuits pour Windows, en mots simples, sans compte ni publicité.</span><span class="en">Free software for Windows, in plain words, with no account and no ads.</span></p>
+      <a class="site-kofi" href="https://ko-fi.com/auroraapp" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9z"/></svg><span class="fr">Offrir un café</span><span class="en">Buy a coffee</span></a>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">Les applications</span><span class="en">The apps</span></p>
+      <ul>
+        <li><a href="/aurora/">Aurora</a></li>
+        <li><a href="/backup/">Aurora Backup</a></li>
+        <li><a href="/files/">Aurora Files</a></li>
+        <li><a href="/display/">Aurora Display</a></li>
+        <li><a href="/equalizer/">Aurora Equalizer</a></li>
+        <li><a href="/jeux/"><span class="fr">Aurora pour les gamers</span><span class="en">Aurora for gamers</span></a></li>
+        <li><a href="/skins/"><span class="fr">Les skins</span><span class="en">The skins</span></a></li>
+        <li><a href="/aurora/#stream-deck"><span class="fr">Le module Stream Deck</span><span class="en">The Stream Deck plugin</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">Aide</span><span class="en">Help</span></p>
+      <ul>
+        <li><a href="/faq/"><span class="fr">Questions fréquentes</span><span class="en">FAQ</span></a></li>
+        <li><span class="fr">Notes de version&nbsp;:</span><span class="en">Release notes:</span><br><a href="/aurora/versions/">Aurora</a> · <a href="/backup/versions/">Backup</a><br><a href="/files/versions/">Files</a> · <a href="/display/versions/">Display</a><br><a href="/equalizer/versions/">Equalizer</a></li>
+        <li><a href="mailto:contact@auroraapp.ca"><span class="fr">Écrire à Denis</span><span class="en">Write to Denis</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">À propos</span><span class="en">About</span></p>
+      <ul>
+        <li><a href="/presse/"><span class="fr">Trousse de presse</span><span class="en">Press kit</span></a></li>
+        <li>Licences&nbsp;:<br><a href="/licence/">Aurora</a> · <a href="/backup/licence/">Backup</a><br><a href="/files/licence/">Files</a> · <a href="/display/licence/">Display</a><br><a href="/equalizer/licence/">Equalizer</a></li>
+        <li><a href="/conditions/"><span class="fr">Conditions de vente</span><span class="en">Terms of sale</span></a></li>
+        <li><a href="/confidentialite/"><span class="fr">Confidentialité</span><span class="en">Privacy</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="site-titre"><span class="fr">Suivre</span><span class="en">Follow</span></p>
+      <ul>
+        <li><a href="https://discord.gg/fwftAMTeFK" rel="noopener">Discord</a></li>
+        <li><a href="https://www.youtube.com/@Auroraapp-info" rel="noopener">YouTube</a></li>
+        <li><a href="https://www.facebook.com/AuroraMoniteur" rel="noopener">Facebook</a></li>
+        <li><a href="https://alternativeto.net/software/aurora-hardware-monitor/about/" rel="noopener">AlternativeTo</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-cadre site-bas">
+    <span><span class="fr"><b class="site-droits">© 2026 Denis Desbiens · Norylis Technologies.</b> Des projets personnels, gratuits, offerts tels quels et sans garantie (voir leurs licences).</span><span class="en"><b class="site-droits">© 2026 Denis Desbiens · Norylis Technologies.</b> Personal projects, free, offered as is, with no warranty (see their licences).</span></span>
+    <span><span class="fr">Ce site compte ses visiteurs avec Cloudflare, sans cookie et sans rien qui identifie personne&nbsp;; les applications, elles, n'en savent rien.</span><span class="en">This site counts its visitors with Cloudflare, with no cookies and nothing that identifies anyone; the apps themselves know nothing about it.</span></span>
+  </div>
+</footer>
+<!-- gabarit : fin du bas de page -->
+
+<script>
+(function () {
+  var racine = document.documentElement;
+  var boutons = { fr: document.getElementById('btn-fr'), en: document.getElementById('btn-en') };
+  var titres = { fr: "Aurora Equalizer — égaliseur gratuit pour Windows, en un clic", en: "Aurora Equalizer — Free Equalizer for Windows, in One Click" };
+
+  function appliquer(choix) {
+    racine.setAttribute('data-lang', choix);
+    racine.lang = choix;
+    document.title = titres[choix];
+    boutons.fr.setAttribute('aria-pressed', String(choix === 'fr'));
+    boutons.en.setAttribute('aria-pressed', String(choix === 'en'));
+    document.querySelectorAll('[data-src-' + choix + ']').forEach(function (el) {
+      el.setAttribute('src', el.getAttribute('data-src-' + choix));
+      el.setAttribute('alt', el.getAttribute('data-alt-' + choix) || '');
+    });
+  }
+
+  // Chaque langue a sa propre adresse : le français à la racine, l'anglais sous /en/ (son lien « alternate »). La page
+  // reste dans sa langue, jamais d'après celle du navigateur (comme les autres pages du site). Un lien « ?lang=en » ou
+  // un choix déjà fait (FR, EN) mènent à l'autre adresse.
+  var ici = racine.getAttribute('data-langue-page') === 'en' ? 'en' : 'fr';
+  var lienAutre = document.querySelector('link[rel="alternate"][hreflang="' + (ici === 'en' ? 'fr' : 'en') + '"]');
+  var autre = lienAutre ? new URL(lienAutre.getAttribute('href'), location.href).pathname : null;
+  function retenir(choix) {
+    try { localStorage.setItem('aurora-langue', choix); } catch (e) { /* navigation privée */ }
+  }
+  function aller(choix) {
+    retenir(choix);
+    if (choix !== ici && autre) { location.href = autre + location.hash; }
+  }
+  var demandee = new URLSearchParams(location.search).get('lang');
+  var retenue = null;
+  try { retenue = localStorage.getItem('aurora-langue'); } catch (e) { /* idem */ }
+  var voulue = demandee === 'fr' || demandee === 'en' ? demandee : retenue;
+  if (voulue && voulue !== ici && autre) { location.replace(autre + location.hash); }
+  appliquer(ici);
+  boutons.fr.addEventListener('click', function () { aller('fr'); });
+  boutons.en.addEventListener('click', function () { aller('en'); });
+  // Un navigateur dans l'autre langue, sans choix fait : une pastille propose l'autre version.
+  var langueNavigateur = (navigator.language || 'fr').toLowerCase();
+  var autreLangue = ici === 'fr' ? langueNavigateur.indexOf('fr') !== 0 : langueNavigateur.indexOf('fr') === 0;
+  if (!voulue && autre && autreLangue) {
+    var pastille = document.createElement('a');
+    pastille.href = autre + location.hash;
+    pastille.lang = ici === 'fr' ? 'en' : 'fr';
+    pastille.textContent = ici === 'fr' ? 'English version →' : 'Version française →';
+    pastille.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:1000;padding:10px 18px;border-radius:999px;' +
+      'background:var(--accent,#ff2340);color:#fff;font:600 15px/1.2 Rajdhani,system-ui,sans-serif;text-decoration:none;' +
+      'box-shadow:0 8px 24px rgba(0,0,0,.4)';
+    pastille.addEventListener('click', function () { retenir(ici === 'fr' ? 'en' : 'fr'); });
+    document.body.appendChild(pastille);
+  }
+
+  // « Tiens pour comparer », en image : à la souris, au doigt ou au clavier.
+  var comparer = document.getElementById('comparer');
+  var avantApres = comparer.closest('.rangee').querySelector('.capture');
+  function tenir(oui) { avantApres.classList.toggle('sans', oui); comparer.classList.toggle('tenu', oui); }
+  comparer.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) { return; }
+    try { comparer.setPointerCapture(e.pointerId); } catch (x) { /* un clic simulé */ }
+    tenir(true);
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture', 'blur', 'keyup'].forEach(function (quoi) {
+    comparer.addEventListener(quoi, function () { tenir(false); });
+  });
+  comparer.addEventListener('keydown', function (e) {
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); tenir(true); }
+  });
+  comparer.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  // L'empreinte de l'installeur, copiée d'un clic.
+  var copier = document.getElementById('copier');
+  copier.addEventListener('click', function () {
+    var texte = document.getElementById('empreinte').textContent.trim();
+    var fini = function () {
+      copier.classList.add('fait');
+      setTimeout(function () { copier.classList.remove('fait'); }, 1600);
+    };
+    if (navigator.clipboard) { navigator.clipboard.writeText(texte).then(fini, function () {}); }
+  });
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "2b2e9afa214040b4842912487d06564f"}'></script>
+</body>
+</html>
