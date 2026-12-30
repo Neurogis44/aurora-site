@@ -127,6 +127,7 @@ SECTIONS_DE_DISPLAY = [
     ("/display/versions/", "Versions", "Versions"),
 ]
 SECTIONS_D_EQUALIZER = [
+    ("#ecouter", "Écouter", "Listen"),
     ("#ce-que-tu-peux-faire", "Ce que tu peux faire", "What you can do"),
     ("#sans-crainte", "Sans crainte", "No worries"),
     ("#installer", "Installer", "Install"),
