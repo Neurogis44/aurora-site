@@ -211,6 +211,48 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/display/licence/"/>
   </url>
   <url>
+    <loc>https://auroraapp.ca/equalizer/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auroraapp.ca/equalizer/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/equalizer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/equalizer/"/>
+  </url>
+  <url>
+    <loc>https://auroraapp.ca/en/equalizer/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auroraapp.ca/equalizer/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/equalizer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/equalizer/"/>
+  </url>
+  <url>
+    <loc>https://auroraapp.ca/equalizer/versions/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auroraapp.ca/equalizer/versions/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/equalizer/versions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/equalizer/versions/"/>
+  </url>
+  <url>
+    <loc>https://auroraapp.ca/en/equalizer/versions/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auroraapp.ca/equalizer/versions/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/equalizer/versions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/equalizer/versions/"/>
+  </url>
+  <url>
+    <loc>https://auroraapp.ca/equalizer/licence/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auroraapp.ca/equalizer/licence/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/equalizer/licence/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/equalizer/licence/"/>
+  </url>
+  <url>
+    <loc>https://auroraapp.ca/en/equalizer/licence/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://auroraapp.ca/equalizer/licence/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auroraapp.ca/en/equalizer/licence/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auroraapp.ca/equalizer/licence/"/>
+  </url>
+  <url>
     <loc>https://auroraapp.ca/presse/</loc>
     <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://auroraapp.ca/presse/"/>

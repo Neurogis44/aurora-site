@@ -5,11 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aurora — Moniteur de PC, sauvegarde et explorateur gratuits pour Windows</title>
-<meta name="description" content="Quatre logiciels gratuits pour Windows : Aurora surveille ton PC, Backup sauvegarde tes fichiers, Files les range, Display habille tes écrans. Sans compte.">
+<meta name="description" content="Cinq logiciels gratuits pour Windows : moniteur de PC, sauvegarde, explorateur de fichiers, fonds d'écran animés et égaliseur de son. Sans compte ni publicité.">
 <meta name="theme-color" content="#09090b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Aurora — ton PC, en mots simples">
-<meta property="og:description" content="Quatre logiciels gratuits pour Windows : Aurora surveille ton PC, Aurora Backup met tes fichiers à l'abri, Aurora Files te les met sous la main, Aurora Display habille tes écrans. Sans compte ni publicité.">
+<meta property="og:description" content="Cinq logiciels gratuits pour Windows : Aurora surveille ton PC, Aurora Backup met tes fichiers à l'abri, Aurora Files te les met sous la main, Aurora Display habille tes écrans, Aurora Equalizer règle ton son. Sans compte ni publicité.">
 <meta property="og:image" content="https://auroraapp.ca/img/v1/partage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <!-- référencement : début (fabriqué par _outils/langues.py, ne pas modifier ici) -->
@@ -158,9 +158,10 @@
   .hero .intro { max-width: 860px; }
   .bouton.moyen { font-size: 16px; padding: 13px 20px; }
 
-  /* Les quatre applications : quatre de large, deux par deux, puis une sous l'autre au téléphone (22/12/2026). */
+  /* Les cinq applications (30/12/2026) : trois par rangée, et Aurora prend deux places, pour qu'il n'y ait pas de trou ; deux
+     par deux sur un écran moyen, puis une sous l'autre au téléphone. La vignette d'Aurora garde la hauteur des autres. */
   .large { width: min(1360px, 100% - 32px); margin-inline: auto; }
-  .apps { display: grid; gap: 18px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(40px, 6vw, 60px); text-align: left; }
+  .apps { display: grid; gap: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(40px, 6vw, 60px); text-align: left; }
   @media (max-width: 1160px) { .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 860px; margin-inline: auto; } }
   @media (max-width: 680px) { .apps { grid-template-columns: minmax(0, 1fr); } }
   .app { position: relative; display: grid; grid-template-rows: auto 1fr; background: linear-gradient(180deg, var(--panel-2), var(--panel));
@@ -169,6 +170,9 @@
   .app .vignette { display: block; aspect-ratio: 16 / 9.4; overflow: hidden; border-bottom: 1px solid var(--edge); background: #000; }
   .app .vignette img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
   .app:hover .vignette img { transform: scale(1.035); }
+  .app.vedette { grid-column: span 2; }
+  .app.vedette .vignette { aspect-ratio: 32.7 / 9.4; }
+  @media (max-width: 680px) { .app.vedette { grid-column: auto; } .app.vedette .vignette { aspect-ratio: 16 / 9.4; } }
   .app .corps { display: flex; flex-direction: column; gap: 14px; padding: 20px; }
   .app .tete { display: flex; align-items: center; gap: 12px; }
   .app .tete img { width: 42px; height: 42px; }
@@ -263,6 +267,7 @@
       <a href="/backup/"><img src="/img/backup/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Backup</b><small><span class="fr">Sauvegarde</span><span class="en">File backup</span></small></span></a>
       <a href="/files/"><img src="/img/files/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Files</b><small><span class="fr">Explorateur</span><span class="en">File explorer</span></small></span></a>
       <a href="/display/"><img src="/img/display/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Display</b><small><span class="fr">Fonds et écrans</span><span class="en">Wallpapers</span></small></span></a>
+      <a href="/equalizer/"><img src="/img/equalizer/logo.svg" alt="" width="22" height="22"><span class="site-nom"><b>Equalizer</b><small><span class="fr">Le son</span><span class="en">Sound</span></small></span></a>
       <span class="site-sep" aria-hidden="true"></span>
       <a class="site-simple" href="/jeux/">Gamers</a>
       <a class="site-simple" href="/skins/">Skins</a>
@@ -281,6 +286,7 @@
     <a href="/backup/"><img src="/img/backup/logo.svg" alt="" width="28" height="28"><span>Aurora Backup<small><span class="fr">Sauvegarde de tes fichiers</span><span class="en">Backs up your files</span></small></span></a>
     <a href="/files/"><img src="/img/files/logo.svg" alt="" width="28" height="28"><span>Aurora Files<small><span class="fr">Explorateur de fichiers</span><span class="en">File explorer</span></small></span></a>
     <a href="/display/"><img src="/img/display/logo.svg" alt="" width="28" height="28"><span>Aurora Display<small><span class="fr">Fonds d'écran et écrans de boîtier</span><span class="en">Wallpapers and case screens</span></small></span></a>
+    <a href="/equalizer/"><img src="/img/equalizer/logo.svg" alt="" width="28" height="28"><span>Aurora Equalizer<small><span class="fr">Le son de ton PC</span><span class="en">Your PC's sound</span></small></span></a>
     <hr>
     <a href="/jeux/"><span class="fr">Aurora pour les gamers</span><span class="en">Aurora for gamers</span></a>
     <a href="/skins/">Skins</a>
@@ -294,14 +300,14 @@
   <div class="hero">
     <div class="wrap">
       <div class="intro centre">
-        <span class="nouveau revele"><i class="point"></i><span class="fr">GRATUITS · SANS COMPTE · POUR WINDOWS 10 ET 11</span><span class="en">FREE · NO ACCOUNT · FOR WINDOWS 10 AND 11</span></span>
+        <span class="nouveau revele"><i class="point"></i><span class="fr">GRATUITS · SANS COMPTE · POUR WINDOWS</span><span class="en">FREE · NO ACCOUNT · FOR WINDOWS</span></span>
         <h1 class="revele d1"><span class="fr">Ton PC, <span class="rouge">en&nbsp;mots&nbsp;simples.</span></span><span class="en">Your PC, <span class="rouge">in&nbsp;plain&nbsp;words.</span></span></h1>
-        <p class="lead revele d2"><span class="fr">Quatre logiciels gratuits&nbsp;: <b>Aurora</b> surveille ton PC, <b>Aurora Backup</b> met tes fichiers à l'abri, <b>Aurora Files</b> te les met sous la main, <b>Aurora Display</b> habille tes écrans. Sans publicité, et rien n'est envoyé sans que tu le demandes.</span><span class="en">Four free programs: <b>Aurora</b> watches your PC, <b>Aurora Backup</b> keeps your files safe, <b>Aurora Files</b> puts them at your fingertips, <b>Aurora Display</b> dresses up your screens. No ads, and nothing is sent unless you ask.</span></p>
+        <p class="lead revele d2"><span class="fr">Cinq logiciels gratuits&nbsp;: <b>Aurora</b> surveille ton PC, <b>Aurora Backup</b> met tes fichiers à l'abri, <b>Aurora Files</b> te les met sous la main, <b>Aurora Display</b> habille tes écrans, <b>Aurora Equalizer</b> règle ton son. Sans publicité, et rien n'est envoyé sans que tu le demandes.</span><span class="en">Five free programs: <b>Aurora</b> watches your PC, <b>Aurora Backup</b> keeps your files safe, <b>Aurora Files</b> puts them at your fingertips, <b>Aurora Display</b> dresses up your screens, <b>Aurora Equalizer</b> shapes your sound. No ads, and nothing is sent unless you ask.</span></p>
       </div>
     </div>
     <div class="large">
       <div class="apps" id="applications">
-          <article class="app revele">
+          <article class="app vedette revele">
             <a class="vignette" href="/aurora/" tabindex="-1" aria-hidden="true"><img loading="lazy" width="1500" height="845" src="/img/v1/vue-fr.webp" data-src-fr="/img/v1/vue-fr.webp" data-src-en="/img/v1/vue-en.webp" alt="La vue d'ensemble d'Aurora." data-alt-fr="La vue d'ensemble d'Aurora." data-alt-en="Aurora's overview."></a>
             <div class="corps">
               <div class="tete"><img src="/favicon.svg" alt="" width="42" height="42"><div><h3><a href="/aurora/">Aurora</a></h3><span class="genre"><span class="fr">Moniteur de PC</span><span class="en">PC monitor</span></span></div></div>
@@ -362,7 +368,6 @@
           </article>
 
           <article class="app revele d3">
-            <span class="badge"><i class="point"></i><span class="fr">NOUVEAU</span><span class="en">NEW</span></span>
             <a class="vignette" href="/display/" tabindex="-1" aria-hidden="true"><img loading="lazy" width="1200" height="760" src="/img/display/fonds-fr.webp" data-src-fr="/img/display/fonds-fr.webp" data-src-en="/img/display/fonds-en.webp" alt="Aurora Display : trois moniteurs, une aurore boréale animée sur le principal, un coucher de soleil sur celui du haut" data-alt-fr="Aurora Display : trois moniteurs, une aurore boréale animée sur le principal, un coucher de soleil sur celui du haut" data-alt-en="Aurora Display: three monitors, an animated aurora borealis on the main one, a sunset on the one above"></a>
             <div class="corps">
               <div class="tete"><img src="/img/display/logo.svg" alt="" width="42" height="42"><div><h3><a href="/display/">Aurora Display</a></h3><span class="genre"><span class="fr">Fonds d'écran</span><span class="en">Wallpapers</span></span></div></div>
@@ -381,6 +386,27 @@
               <!-- gabarit : fin de la carte d'Aurora Display -->
             </div>
           </article>
+
+          <article class="app revele d3">
+            <span class="badge"><i class="point"></i><span class="fr">NOUVEAU</span><span class="en">NEW</span></span>
+            <a class="vignette" href="/equalizer/" tabindex="-1" aria-hidden="true"><img loading="lazy" width="1200" height="760" src="/img/equalizer/tiennes-fr.webp" data-src-fr="/img/equalizer/tiennes-fr.webp" data-src-en="/img/equalizer/tiennes-en.webp" alt="Aurora Equalizer : à gauche ce qui joue, avec le volume de chacun ; à droite la courbe et tes ambiances" data-alt-fr="Aurora Equalizer : à gauche ce qui joue, avec le volume de chacun ; à droite la courbe et tes ambiances" data-alt-en="Aurora Equalizer: on the left what's playing, each with its volume; on the right the curve and your moods"></a>
+            <div class="corps">
+              <div class="tete"><img src="/img/equalizer/logo.svg" alt="" width="42" height="42"><div><h3><a href="/equalizer/">Aurora Equalizer</a></h3><span class="genre"><span class="fr">Le son de ton PC</span><span class="en">Your PC's sound</span></span></div></div>
+              <p><span class="fr">Le son de ton PC à ton goût, <b>en un clic</b>&nbsp;: des ambiances, un réglage par programme et la correction de ton casque.</span><span class="en">Your PC's sound the way you like it, <b>in one click</b>: moods, settings for each program and a correction for your headphones.</span></p>
+              <ul class="puces">
+                <li><span><span class="fr">Tiens un bouton pour comparer</span><span class="en">Hold a button to compare</span></span></li>
+                <li><span><span class="fr">Le même volume partout</span><span class="en">The same volume everywhere</span></span></li>
+                <li><span><span class="fr">Aucun pilote&nbsp;: éteins, et rien n'a changé</span><span class="en">No driver: turn it off, and nothing has changed</span></span></li>
+              </ul>
+              <!-- gabarit : la carte d'Aurora Equalizer (fabriqué par _outils/langues.py, ne pas modifier ici) -->
+              <div class="pied-app">
+                <a class="bouton moyen" href="/equalizer/"><span class="fr">Découvrir</span><span class="en">Discover</span><span class="site-cache"> Aurora Equalizer</span></a>
+                <a class="telecharger" href="https://github.com/Neurogis44/aurora-equalizer-versions/releases/download/v1.0.0/AuroraEqualizer-Setup-1.0.0.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg><span class="fr">Télécharger</span><span class="en">Download</span></a>
+              </div>
+              <p class="ligne-meta"><span class="fr">Version <b>1.0.0</b> · 6,9&nbsp;Mo · signé</span><span class="en">Version <b>1.0.0</b> · 6.9&nbsp;MB · signed</span></p>
+              <!-- gabarit : fin de la carte d'Aurora Equalizer -->
+            </div>
+          </article>
       </div>
     </div>
   </div>
@@ -391,7 +417,7 @@
       <div class="entete revele">
         <div class="tag"><span><span class="fr">LA MÊME PROMESSE</span><span class="en">THE SAME PROMISE</span></span></div>
         <h2><span class="fr">Ce qu'elles ont en commun</span><span class="en">What they have in common</span></h2>
-        <p><span class="fr">Quatre logiciels, une seule façon de faire.</span><span class="en">Four programs, one way of doing things.</span></p>
+        <p><span class="fr">Cinq logiciels, une seule façon de faire.</span><span class="en">Five programs, one way of doing things.</span></p>
       </div>
       <div class="promesses revele">
           <div><span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.6-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9z"/></svg></span><h4><span class="fr">Gratuites, pour de vrai</span><span class="en">Free, for real</span></h4><p><span class="fr">Pas d'essai, pas de publicité, rien à débloquer pour t'en servir.</span><span class="en">No trial, no ads, nothing to unlock to use them.</span></p></div>
@@ -454,12 +480,13 @@
       <div class="revele">
         <!-- gabarit : quoi de neuf (fabriqué par _outils/langues.py, ne pas modifier ici) -->
         <div class="journal">
+          <a class="entree" href="/equalizer/versions/#v-1-0-0"><time datetime="2026-12-30"><span class="fr">30 décembre 2026</span><span class="en">December 30, 2026</span></time><img src="/img/equalizer/logo.svg" alt="" width="40" height="40"><span class="quoi"><small>Aurora Equalizer 1.0.0</small><b><span class="fr">Un meilleur son, en un clic</span><span class="en">Better sound, in one click</span></b><span><span class="fr">La première version pour tout le monde&nbsp;: des ambiances, un réglage par programme et la correction de ton casque.</span><span class="en">The first version for everyone: moods, settings for each program and a correction for your headphones.</span></span></span><span class="fleche" aria-hidden="true">›</span></a>
           <a class="entree" href="/aurora/versions/#v-2-9-0"><time datetime="2026-12-30"><span class="fr">30 décembre 2026</span><span class="en">December 30, 2026</span></time><img src="/favicon.svg" alt="" width="40" height="40"><span class="quoi"><small>Aurora 2.9.0</small><b><span class="fr">Le son de ton PC, sans quitter Aurora</span><span class="en">Your PC's sound, without leaving Aurora</span></b><span><span class="fr">Aurora Equalizer s'allume, s'éteint et change d'ambiance depuis le panneau Multimédia. Avec la 2.8.0, un clic suffit pour l'avoir.</span><span class="en">Aurora Equalizer turns on, turns off and changes mood from the Media panel. With 2.8.0, one click is all it takes to get it.</span></span></span><span class="fleche" aria-hidden="true">›</span></a>
           <a class="entree" href="/display/versions/#v-1-10-0"><time datetime="2026-12-29"><span class="fr">29 décembre 2026</span><span class="en">December 29, 2026</span></time><img src="/img/display/logo.svg" alt="" width="40" height="40"><span class="quoi"><small>Aurora Display 1.10.0</small><b><span class="fr">Le nom de ton matériel sur tes écrans</span><span class="en">Your hardware's name on your screens</span></b><span><span class="fr">Tes écrans de boîtier disent quel processeur et quelle carte graphique tu as, à côté de leur température.</span><span class="en">Your case screens say which processor and graphics card you have, next to their temperature.</span></span></span><span class="fleche" aria-hidden="true">›</span></a>
           <a class="entree" href="/backup/versions/#v-1-9-3"><time datetime="2026-12-28"><span class="fr">28 décembre 2026</span><span class="en">December 28, 2026</span></time><img src="/img/backup/logo.svg" alt="" width="40" height="40"><span class="quoi"><small>Aurora Backup 1.9.3</small><b><span class="fr">Les droits d'administrateur, mieux gardés</span><span class="en">Administrator rights, better guarded</span></b><span><span class="fr">Le programme qui les reçoit et chaque mise à jour sont vérifiés plus sévèrement. Rien ne change à l'écran.</span><span class="en">The program that gets them and every update are checked more strictly. Nothing changes on screen.</span></span></span><span class="fleche" aria-hidden="true">›</span></a>
           <a class="entree" href="/files/versions/#v-1-12-0"><time datetime="2026-12-27"><span class="fr">27 décembre 2026</span><span class="en">December 27, 2026</span></time><img src="/img/files/logo.svg" alt="" width="40" height="40"><span class="quoi"><small>Aurora Files 1.12.0</small><b><span class="fr">Quel programme tient ton fichier</span><span class="en">Which program is using your file</span></b><span><span class="fr">Un fichier refuse de bouger&nbsp;? Aurora Files te dit où il est ouvert.</span><span class="en">A file won't move? Aurora Files tells you where it's open.</span></span></span><span class="fleche" aria-hidden="true">›</span></a>
         </div>
-        <p class="apres-journal"><span class="fr">Toutes les versions&nbsp;:</span><span class="en">Every version:</span> <a href="/aurora/versions/">Aurora</a> · <a href="/backup/versions/">Aurora Backup</a> · <a href="/files/versions/">Aurora Files</a> · <a href="/display/versions/">Aurora Display</a></p>
+        <p class="apres-journal"><span class="fr">Toutes les versions&nbsp;:</span><span class="en">Every version:</span> <a href="/aurora/versions/">Aurora</a> · <a href="/backup/versions/">Aurora Backup</a> · <a href="/files/versions/">Aurora Files</a> · <a href="/display/versions/">Aurora Display</a> · <a href="/equalizer/versions/">Aurora Equalizer</a></p>
         <!-- gabarit : fin de quoi de neuf -->
       </div>
     </div>
@@ -474,11 +501,11 @@
           <source media="(max-width: 640px)" srcset="/img/norylis/bande-telephone.webp" width="1210" height="440">
           <img src="/img/norylis/bande.webp" width="1672" height="530" loading="lazy" decoding="async" alt="Norylis Technologies — Innover, créer, bâtir demain." data-alt-fr="Norylis Technologies — Innover, créer, bâtir demain." data-alt-en="Norylis Technologies — Innovate, create, build tomorrow.">
         </picture>
-        <figcaption><span class="fr">Aurora, Aurora Backup, Aurora Files et Aurora Display sont faites par <b>Norylis Technologies</b>.</span><span class="en">Aurora, Aurora Backup, Aurora Files and Aurora Display are made by <b>Norylis Technologies</b>.</span></figcaption>
+        <figcaption><span class="fr">Aurora, Aurora Backup, Files, Display et Equalizer sont faites par <b>Norylis Technologies</b>.</span><span class="en">Aurora, Aurora Backup, Files, Display and Equalizer are made by <b>Norylis Technologies</b>.</span></figcaption>
       </figure>
       <div class="mot revele">
         <blockquote>
-          <p><span class="fr">J'ai longtemps monté mes propres PC, et j'ai toujours voulu savoir ce qui se passe dedans — pas avec des colonnes de chiffres, mais en mots simples. Aurora, c'est l'outil que je voulais pour moi. Backup, Files et Display sont venus de la même envie.</span><span class="en">I built my own PCs for years, and I always wanted to know what goes on inside — not with columns of numbers, but in plain words. Aurora is the tool I wanted for myself. Backup, Files and Display came from the same wish.</span></p>
+          <p><span class="fr">J'ai longtemps monté mes propres PC, et j'ai toujours voulu savoir ce qui se passe dedans — pas avec des colonnes de chiffres, mais en mots simples. Aurora, c'est l'outil que je voulais pour moi. Backup, Files, Display et Equalizer sont venus de la même envie.</span><span class="en">I built my own PCs for years, and I always wanted to know what goes on inside — not with columns of numbers, but in plain words. Aurora is the tool I wanted for myself. Backup, Files, Display and Equalizer came from the same wish.</span></p>
           <p><span class="fr">Elles sont gratuites, et elles le resteront. Je les veux pour tout le monde, pas seulement pour ceux qui connaissent leur PC par cœur.</span><span class="en">They are free, and they will stay that way. I want them to be for everyone, not just people who know their PC inside out.</span></p>
           <div class="signe"><span class="rond" aria-hidden="true">D</span><span><b>Denis</b><small><span class="fr">Créateur d'Aurora</span><span class="en">Aurora's creator</span> · <span class="site-cie">Norylis Technologies</span></small></span></div>
         </blockquote>
@@ -512,6 +539,7 @@
         <li><a href="/backup/">Aurora Backup</a></li>
         <li><a href="/files/">Aurora Files</a></li>
         <li><a href="/display/">Aurora Display</a></li>
+        <li><a href="/equalizer/">Aurora Equalizer</a></li>
         <li><a href="/jeux/"><span class="fr">Aurora pour les gamers</span><span class="en">Aurora for gamers</span></a></li>
         <li><a href="/skins/"><span class="fr">Les skins</span><span class="en">The skins</span></a></li>
         <li><a href="/aurora/#stream-deck"><span class="fr">Le module Stream Deck</span><span class="en">The Stream Deck plugin</span></a></li>
@@ -521,7 +549,7 @@
       <p class="site-titre"><span class="fr">Aide</span><span class="en">Help</span></p>
       <ul>
         <li><a href="/faq/"><span class="fr">Questions fréquentes</span><span class="en">FAQ</span></a></li>
-        <li><span class="fr">Notes de version&nbsp;:</span><span class="en">Release notes:</span><br><a href="/aurora/versions/">Aurora</a> · <a href="/backup/versions/">Backup</a><br><a href="/files/versions/">Files</a> · <a href="/display/versions/">Display</a></li>
+        <li><span class="fr">Notes de version&nbsp;:</span><span class="en">Release notes:</span><br><a href="/aurora/versions/">Aurora</a> · <a href="/backup/versions/">Backup</a><br><a href="/files/versions/">Files</a> · <a href="/display/versions/">Display</a><br><a href="/equalizer/versions/">Equalizer</a></li>
         <li><a href="mailto:contact@auroraapp.ca"><span class="fr">Écrire à Denis</span><span class="en">Write to Denis</span></a></li>
       </ul>
     </div>
@@ -529,7 +557,7 @@
       <p class="site-titre"><span class="fr">À propos</span><span class="en">About</span></p>
       <ul>
         <li><a href="/presse/"><span class="fr">Trousse de presse</span><span class="en">Press kit</span></a></li>
-        <li>Licences&nbsp;:<br><a href="/licence/">Aurora</a> · <a href="/backup/licence/">Backup</a><br><a href="/files/licence/">Files</a> · <a href="/display/licence/">Display</a></li>
+        <li>Licences&nbsp;:<br><a href="/licence/">Aurora</a> · <a href="/backup/licence/">Backup</a><br><a href="/files/licence/">Files</a> · <a href="/display/licence/">Display</a><br><a href="/equalizer/licence/">Equalizer</a></li>
         <li><a href="/conditions/"><span class="fr">Conditions de vente</span><span class="en">Terms of sale</span></a></li>
         <li><a href="/confidentialite/"><span class="fr">Confidentialité</span><span class="en">Privacy</span></a></li>
       </ul>
