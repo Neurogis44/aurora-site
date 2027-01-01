@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="Aurora">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:locale:alternate" content="en_US">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aurora Display","description":"Une photo, une vidéo, un GIF ou un diaporama derrière tes icônes, et le petit écran de ton boîtier. Gratuit pour Windows, sans compte.","url":"https://auroraapp.ca/display/","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.11.0","fileSize":"10.0 MB","downloadUrl":"https://github.com/Neurogis44/aurora-display-versions/releases/download/v1.11.0/AuroraDisplay-Setup-1.11.0.exe","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@type":"Person","name":"Denis"},"image":"https://auroraapp.ca/img/display/partage.jpg","screenshot":"https://auroraapp.ca/img/display/fonds-fr.webp"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aurora Display","description":"Une photo, une vidéo, un GIF ou un diaporama derrière tes icônes, et le petit écran de ton boîtier. Gratuit pour Windows, sans compte.","url":"https://auroraapp.ca/display/","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.12.0","fileSize":"10.2 MB","downloadUrl":"https://github.com/Neurogis44/aurora-display-versions/releases/download/v1.12.0/AuroraDisplay-Setup-1.12.0.exe","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"author":{"@type":"Person","name":"Denis"},"image":"https://auroraapp.ca/img/display/partage.jpg","screenshot":"https://auroraapp.ca/img/display/fonds-fr.webp"}</script>
 <!-- référencement : fin -->
 <link rel="icon" href="/img/display/logo.svg" type="image/svg+xml">
 <link rel="alternate icon" href="/favicon.ico" sizes="any">
@@ -122,6 +122,14 @@
   .carte .icone svg { width: 38px; height: 38px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .grille { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
 
+  /* Les vagues d'Aurora : leur film, en grand, puis ce qu'elles disent. */
+  .vedette { position: relative; border-radius: 12px; overflow: hidden; background: #02050b;
+             box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 40px 120px -30px rgba(42, 168, 138, .45), 0 30px 80px rgba(0, 0, 0, .6); }
+  .vedette video { width: 100%; }
+  .grille.trois { margin-top: 26px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 860px) { .grille.trois { grid-template-columns: minmax(0, 1fr); } }
+  .grille + .rangee, .rangee + .les-styles { margin-top: clamp(64px, 9vw, 110px); }
+
   /* Les sortes de fonds d'écran : une image qui montre la chose, puis ce qu'elle fait. */
   .sortes { display: grid; gap: 16px; grid-template-columns: repeat(6, 1fr); }
   .sorte { grid-column: span 2; display: grid; grid-template-rows: auto 1fr; background: linear-gradient(180deg, var(--panel-2), var(--panel)); box-shadow: inset 0 0 0 1px var(--edge); }
@@ -221,6 +229,15 @@
   .copier:hover { box-shadow: inset 0 0 0 1px var(--accent); }
   .copier.fait { color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
 
+  .depliant { background: var(--panel); box-shadow: inset 0 0 0 1px var(--edge); }
+  .depliant summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 12px; padding: 16px 20px; color: var(--ink); font: 600 17px/1.3 "Chakra Petch", sans-serif; }
+  .depliant summary::-webkit-details-marker { display: none; }
+  .depliant summary::after { content: "+"; margin-left: auto; color: var(--accent); font-size: 24px; line-height: 1; }
+  .depliant[open] summary::after { content: "–"; }
+  .depliant summary:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .depliant > .dedans { padding: 6px clamp(16px, 3vw, 28px) clamp(20px, 3vw, 28px); }
+  .empreinte .ligne code#commande-winget { flex: 1 1 320px; }
+
   .questions { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
   .questions div { background: linear-gradient(180deg, var(--panel-2), var(--panel)); box-shadow: inset 0 0 0 1px var(--edge); padding: 18px 20px; }
   .questions h3 { font-size: 19px; margin-bottom: 6px; }
@@ -270,7 +287,7 @@
 </header>
 <div class="app-barre">
   <div class="site-cadre">
-    <a class="app-nom" href="#haut"><img src="/img/display/logo.svg" alt="" width="26" height="26">Aurora Display <small>1.11.0</small></a>
+    <a class="app-nom" href="#haut"><img src="/img/display/logo.svg" alt="" width="26" height="26">Aurora Display <small>1.12.0</small></a>
     <nav aria-label="Sur cette page">
       <a href="#fonds"><span class="fr">Tes fonds d'écran</span><span class="en">Your wallpapers</span></a>
       <a href="#boitier"><span class="fr">Ton boîtier</span><span class="en">Your case</span></a>
@@ -289,22 +306,22 @@
   <div class="hero">
     <div class="wrap">
       <div class="intro centre">
-        <a class="nouveau" href="#installer"><i class="point"></i><span class="fr">NOUVEAU · DE LA FAMILLE D'AURORA · GRATUIT</span><span class="en">NEW · FROM THE AURORA FAMILY · FREE</span></a>
+        <a class="nouveau" href="#vagues"><i class="point"></i><span class="fr">NOUVEAU · LES VAGUES D'AURORA</span><span class="en">NEW · AURORA'S WAVES</span></a>
         <h1><span class="fr">Tous tes écrans, <span class="rouge">à&nbsp;ton&nbsp;goût.</span></span><span class="en">All your screens, <span class="rouge">your&nbsp;way.</span></span></h1>
         <p class="lead">
-          <span class="fr">Aurora Display met <b>une photo, une vidéo, un GIF ou un diaporama derrière tes icônes</b>, sur un moniteur ou étendu sur plusieurs. Et si ton boîtier a son petit écran ou un refroidisseur à chiffres, il s'en occupe aussi. Gratuit, sans compte.</span>
-          <span class="en">Aurora Display puts <b>a photo, a video, a GIF or a slideshow behind your icons</b>, on one monitor or spanned over several. And if your case has its own little screen or a cooler with digits, it looks after that too. Free, no account.</span>
+          <span class="fr">Aurora Display met <b>une photo, une vidéo, un GIF, un diaporama ou des vagues de lumière derrière tes icônes</b>, sur un moniteur ou sur plusieurs. Et si ton boîtier a son petit écran ou un refroidisseur à chiffres, il s'en occupe aussi. Gratuit, sans compte.</span>
+          <span class="en">Aurora Display puts <b>a photo, a video, a GIF, a slideshow or waves of light behind your icons</b>, on one monitor or over several. And if your case has its own little screen or a cooler with digits, it looks after that too. Free, no account.</span>
         </p>
         <div class="actions">
-          <a class="bouton" href="https://github.com/Neurogis44/aurora-display-versions/releases/download/v1.11.0/AuroraDisplay-Setup-1.11.0.exe">
+          <a class="bouton" href="https://github.com/Neurogis44/aurora-display-versions/releases/download/v1.12.0/AuroraDisplay-Setup-1.12.0.exe">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
             <span class="fr">Télécharger Aurora Display</span><span class="en">Download Aurora Display</span>
           </a>
           <a class="bouton discret" href="#fonds"><span class="fr">Voir ce qu'il fait</span><span class="en">See what it does</span></a>
         </div>
         <p class="meta">
-          <span class="fr">Version <b>1.11.0</b> · 10,0&nbsp;Mo · signé par Denis Desbiens · Windows 10&nbsp;et 11</span>
-          <span class="en">Version <b>1.11.0</b> · 10.0&nbsp;MB · signed by Denis Desbiens · Windows 10&nbsp;and 11</span>
+          <span class="fr">Version <b>1.12.0</b> · 10,2&nbsp;Mo · signé par Denis Desbiens · Windows 10&nbsp;et 11</span>
+          <span class="en">Version <b>1.12.0</b> · 10.2&nbsp;MB · signed by Denis Desbiens · Windows 10&nbsp;and 11</span>
         </p>
         <div class="faits">
           <span class="fr">Un fond par moniteur, ou un seul sur plusieurs</span><span class="en">One wallpaper per monitor, or one over several</span>
@@ -319,6 +336,55 @@
       </div>
     </div>
   </div>
+
+  <section id="vagues">
+    <div class="wrap">
+      <div class="entete">
+        <div class="tag"><span class="fr">NOUVEAU</span><span class="en">NEW</span></div>
+        <h2><span class="fr">Les vagues d'Aurora</span><span class="en">Aurora's waves</span></h2>
+        <p><span class="fr">Des vagues de lumière qui suivent ton PC, en direct&nbsp;: derrière tes icônes, et derrière les chiffres de ton boîtier.</span><span class="en">Waves of light that follow your PC, live: behind your icons, and behind the numbers in your case.</span></p>
+      </div>
+      <div class="vedette"><video class="film" muted loop playsinline preload="none" width="1280" height="536" role="img" tabindex="-1" aria-label="Trois vagues de lumière sur un ciel de nuit : elles montent et brillent quand le PC travaille, puis se calment" data-alt-fr="Trois vagues de lumière sur un ciel de nuit : elles montent et brillent quand le PC travaille, puis se calment" data-alt-en="Three waves of light on a night sky: they rise and glow when the PC works, then calm down" poster="/img/display/vagues-bureau-attente.webp" src="/img/display/vagues-bureau.mp4"></video></div>
+      <p class="legende"><span class="fr">Le fond d'écran, tel que l'application le dessine. Ici, un PC inventé se met à travailler fort, puis se repose.</span><span class="en">The wallpaper, as the app draws it. Here, a made-up PC starts working hard, then rests.</span></p>
+      <div class="grille trois">
+        <div class="carte"><h4><span class="fr">Plus ça travaille, plus ça monte</span><span class="en">The harder it works, the higher they rise</span></h4><p><span class="fr">Une vague pour ton processeur, une pour ta carte graphique, une pour ta mémoire. Au repos, elles ondulent doucement.</span><span class="en">One wave for your processor, one for your graphics card, one for your memory. At rest, they sway gently.</span></p></div>
+        <div class="carte"><h4><span class="fr">La couleur dit la chaleur</span><span class="en">The color tells the heat</span></h4><p><span class="fr">Une vague tire sur le jaune quand ça chauffe, et sur le rouge quand c'est critique. D'un coup d'œil, tu le sais.</span><span class="en">A wave turns toward yellow when it's heating up, and toward red when it's critical. One glance, and you know.</span></p></div>
+        <div class="carte"><h4><span class="fr">Légères, et jamais dans tes jeux</span><span class="en">Light, and never in your games</span></h4><p><span class="fr">Elles s'arrêtent toutes seules pendant un jeu. Sur mon PC, quatre moniteurs et le petit écran ensemble prennent environ 1&nbsp;% du processeur et 3&nbsp;% de la carte graphique.</span><span class="en">They stop by themselves during a game. On my PC, four monitors and the little screen together take about 1% of the processor and 3% of the graphics card.</span></p></div>
+      </div>
+
+      <div class="rangee">
+        <div class="visuel"><div class="capture"><img loading="lazy" width="1200" height="760" src="/img/display/vagues-fr.webp" data-src-fr="/img/display/vagues-fr.webp" data-src-en="/img/display/vagues-en.webp" alt="L'onglet Fonds d'écran : les vagues d'Aurora sur le moniteur principal, et leurs couleurs à droite" data-alt-fr="L'onglet Fonds d'écran : les vagues d'Aurora sur le moniteur principal, et leurs couleurs à droite" data-alt-en="The Wallpapers tab: Aurora's waves on the main monitor, and their colors on the right"></div></div>
+        <div class="texte">
+          <h3><span class="fr">En fond d'écran</span><span class="en">As your wallpaper</span></h3>
+          <p><span class="fr">C'est la première carte de l'onglet Fonds d'écran. Un clic, et elles sont derrière tes icônes.</span><span class="en">It's the first card in the Wallpapers tab. One click, and they're behind your icons.</span></p>
+          <ul class="puces">
+            <li><span class="fr">Sur un moniteur, ou étendues sur plusieurs&nbsp;: elles passent de l'un à l'autre.</span><span class="en">On one monitor, or spanned over several: they flow from one to the next.</span></li>
+            <li><span class="fr">En aurore boréale, ou aux couleurs d'un des cinq thèmes d'Aurora.</span><span class="en">As northern lights, or in the colors of one of Aurora's five themes.</span></li>
+            <li><span class="fr">Avec <a href="/aurora/">Aurora</a> ouverte, elles suivent ton PC. Sans elle, elles ondulent doucement, et c'est beau quand même.</span><span class="en">With <a href="/aurora/">Aurora</a> open, they follow your PC. Without it, they sway gently, and it's still pretty.</span></li>
+            <li><span class="fr">En pause sous une fenêtre agrandie et sur batterie, comme tes autres fonds animés.</span><span class="en">Paused under a maximized window and on battery, like your other animated wallpapers.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="les-styles" id="vagues-boitier">
+        <div class="annonce">
+          <h3><span class="fr">Derrière les chiffres de ton boîtier</span><span class="en">Behind the numbers in your case</span></h3>
+          <p><span class="fr">Le même tableau de bord, posé sur les vagues. Tes chiffres restent devant, et restent lisibles.</span><span class="en">The same dashboard, laid over the waves. Your numbers stay in front, and stay readable.</span></p>
+        </div>
+        <div class="quatre">
+          <article class="style">
+            <video class="film bande" muted loop playsinline preload="none" width="1120" height="270" role="img" tabindex="-1" aria-label="Les vagues en aurore boréale derrière deux cadrans et l'heure, sur une longue bande" data-alt-fr="Les vagues en aurore boréale derrière deux cadrans et l'heure, sur une longue bande" data-alt-en="The waves as northern lights behind two dials and the time, on a long strip" poster="/img/display/vagues-boreale-bande-fr-attente.webp" data-poster-fr="/img/display/vagues-boreale-bande-fr-attente.webp" data-poster-en="/img/display/vagues-boreale-bande-en-attente.webp" src="/img/display/vagues-boreale-bande-fr.mp4" data-src-fr="/img/display/vagues-boreale-bande-fr.mp4" data-src-en="/img/display/vagues-boreale-bande-en.mp4"></video>
+            <div class="bas"><video class="film carre" muted loop playsinline preload="none" width="480" height="480" role="img" tabindex="-1" aria-label="Les vagues en aurore boréale derrière les chiffres d'un écran carré" data-alt-fr="Les vagues en aurore boréale derrière les chiffres d'un écran carré" data-alt-en="The waves as northern lights behind the numbers of a square screen" poster="/img/display/vagues-boreale-carre-fr-attente.webp" data-poster-fr="/img/display/vagues-boreale-carre-fr-attente.webp" data-poster-en="/img/display/vagues-boreale-carre-en-attente.webp" src="/img/display/vagues-boreale-carre-fr.mp4" data-src-fr="/img/display/vagues-boreale-carre-fr.mp4" data-src-en="/img/display/vagues-boreale-carre-en.mp4"></video><div><h4><span class="fr">En aurore boréale</span><span class="en">As northern lights</span></h4><p><span class="fr">Vert, turquoise et violet, peu importe ton thème. Ici, avec le style Cadrans.</span><span class="en">Green, turquoise and purple, whatever your theme. Here, with the Dials style.</span></p></div></div>
+          </article>
+          <article class="style">
+            <video class="film bande" muted loop playsinline preload="none" width="1120" height="270" role="img" tabindex="-1" aria-label="Les vagues bleues du thème Glace derrière l'heure et les températures en gros chiffres, sur une longue bande" data-alt-fr="Les vagues bleues du thème Glace derrière l'heure et les températures en gros chiffres, sur une longue bande" data-alt-en="The blue waves of the Ice theme behind the time and the temperatures in big numbers, on a long strip" poster="/img/display/vagues-glace-bande-fr-attente.webp" data-poster-fr="/img/display/vagues-glace-bande-fr-attente.webp" data-poster-en="/img/display/vagues-glace-bande-en-attente.webp" src="/img/display/vagues-glace-bande-fr.mp4" data-src-fr="/img/display/vagues-glace-bande-fr.mp4" data-src-en="/img/display/vagues-glace-bande-en.mp4"></video>
+            <div class="bas"><video class="film carre" muted loop playsinline preload="none" width="480" height="480" role="img" tabindex="-1" aria-label="Les vagues bleues du thème Glace derrière les chiffres d'un écran carré" data-alt-fr="Les vagues bleues du thème Glace derrière les chiffres d'un écran carré" data-alt-en="The blue waves of the Ice theme behind the numbers of a square screen" poster="/img/display/vagues-glace-carre-fr-attente.webp" data-poster-fr="/img/display/vagues-glace-carre-fr-attente.webp" data-poster-en="/img/display/vagues-glace-carre-en-attente.webp" src="/img/display/vagues-glace-carre-fr.mp4" data-src-fr="/img/display/vagues-glace-carre-fr.mp4" data-src-en="/img/display/vagues-glace-carre-en.mp4"></video><div><h4><span class="fr">Aux couleurs de ton thème</span><span class="en">In your theme's colors</span></h4><p><span class="fr">Chaque thème a les siennes. Ici, Glace, avec le style Épuré.</span><span class="en">Each theme has its own. Here, Ice, with the Minimal style.</span></p></div></div>
+          </article>
+        </div>
+        <p class="legende"><span class="fr">Pour les mettre&nbsp;: onglet Aurora, «&nbsp;Thème&nbsp;». Elles sont éteintes au départ. Pendant un jeu, elles s'arrêtent et tes chiffres continuent. Ces films viennent de l'application, avec un exemple. Essayé pour vrai sur la longue bande et le carré&nbsp;; dessiné aussi pour les autres formes, à essayer.</span><span class="en">To turn them on: Aurora tab, “Theme”. They are off at first. During a game, they stop and your numbers keep going. These films come from the app, with an example. Tested for real on the long strip and the square; drawn for the other shapes too, still to be tried.</span></p>
+      </div>
+    </div>
+  </section>
 
   <section id="fonds">
     <div class="wrap">
@@ -365,7 +431,7 @@
 
       <div class="avertissement">
         <h4><span class="fr">Les fonds animés demandent Windows&nbsp;11 24H2 ou plus récent</span><span class="en">Animated wallpapers need Windows&nbsp;11 24H2 or newer</span></h4>
-        <p><span class="fr">Avec un Windows plus ancien, une vidéo ou un GIF reste une image fixe. Les photos, les diaporamas et tout le reste ne changent pas. La ligne «&nbsp;Ton Windows&nbsp;», dans les Réglages, te dit où tu en es.</span><span class="en">With an older Windows, a video or a GIF stays a still picture. Photos, slideshows and everything else are the same. The “Your Windows” line, in Settings, tells you where you stand.</span></p>
+        <p><span class="fr">Avec un Windows plus ancien, les vagues, une vidéo ou un GIF restent une image fixe. Les photos, les diaporamas et tout le reste ne changent pas. La ligne «&nbsp;Ton Windows&nbsp;», dans les Réglages, te dit où tu en es.</span><span class="en">With an older Windows, the waves, a video or a GIF stay a still picture. Photos, slideshows and everything else are the same. The “Your Windows” line, in Settings, tells you where you stand.</span></p>
       </div>
 
       <div class="rangee">
@@ -449,7 +515,7 @@
             <li><span class="fr">Ton processeur et ta carte graphique par leur nom, comme «&nbsp;Ryzen 9 9900X&nbsp;», la mémoire, et leurs deux dernières minutes.</span><span class="en">Your processor and graphics card by name, like “Ryzen 9 9900X”, the memory, and their last two minutes.</span></li>
             <li><span class="fr">Une température est blanche quand tout va bien, jaune quand ça chauffe, rouge quand c'est critique.</span><span class="en">A temperature is white when all is well, yellow when it's heating up, red when it's critical.</span></li>
             <li><span class="fr">Avec un HydroShift&nbsp;LCD, la vitesse de sa pompe&nbsp;: en rouge si elle s'arrête.</span><span class="en">With a HydroShift&nbsp;LCD, its pump's speed: in red if it stops.</span></li>
-            <li><span class="fr">La musique qui joue avec sa pochette, ou les FPS de ton jeu.</span><span class="en">The music that's playing with its cover, or your game's FPS.</span></li>
+            <li><span class="fr">La musique qui joue avec sa pochette, ou les FPS de ton jeu. Le reste du temps, <a href="#reseau">ton réseau ou tes ventilos</a>, si tu veux.</span><span class="en">The music that's playing with its cover, or your game's FPS. The rest of the time, <a href="#reseau">your network or your fans</a>, if you like.</span></li>
             <li><span class="fr">Aurora fermée&nbsp;? L'heure prend la place. Jamais de vieux chiffres.</span><span class="en">Aurora closed? The time takes over. Never old numbers.</span></li>
             <li><span class="fr">En français ou en anglais, l'heure en 24&nbsp;h ou en 12&nbsp;h, et tu choisis ce qu'il montre, le nom de ton matériel compris.</span><span class="en">In English or in French, the time in 24&nbsp;h or 12&nbsp;h, and you choose what it shows, your hardware's names included.</span></li>
           </ul>
@@ -506,6 +572,24 @@
           </article>
         </div>
         <p class="legende"><span class="fr">Chaque thème va avec les quatre styles, et avec la fin de partie. Ces images viennent de l'application, avec un exemple. Essayé pour vrai sur la longue bande et le carré&nbsp;; dessiné aussi pour les autres formes, à essayer.</span><span class="en">Every theme goes with all four styles, and with the end of a game. These pictures come from the app, with an example. Tested for real on the long strip and the square; drawn for the other shapes too, still to be tried.</span></p>
+      </div>
+
+      <div class="les-styles" id="reseau">
+        <div class="annonce">
+          <h3><span class="fr">Ton réseau et tes ventilos</span><span class="en">Your network and your fans</span></h3>
+          <p><span class="fr">Quand ni musique ni jeu ne prend la place, tes écrans peuvent montrer l'un, l'autre, ou les deux.</span><span class="en">When neither music nor a game takes the spot, your screens can show one, the other, or both.</span></p>
+        </div>
+        <div class="quatre">
+          <article class="style">
+            <img class="bande" loading="lazy" width="1120" height="270" src="/img/display/reseau-bande-fr.webp" data-src-fr="/img/display/reseau-bande-fr.webp" data-src-en="/img/display/reseau-bande-en.webp" alt="Le réseau sur une longue bande, à droite du processeur, de la carte graphique et de la mémoire : 48,2 Mo par seconde reçus" data-alt-fr="Le réseau sur une longue bande, à droite du processeur, de la carte graphique et de la mémoire : 48,2 Mo par seconde reçus" data-alt-en="The network on a long strip, next to the processor, the graphics card and the memory: 48.2 MB per second received">
+            <div class="bas"><img class="carre" loading="lazy" width="320" height="320" src="/img/display/reseau-carre-fr.webp" data-src-fr="/img/display/reseau-carre-fr.webp" data-src-en="/img/display/reseau-carre-en.webp" alt="Le réseau sur un écran carré" data-alt-fr="Le réseau sur un écran carré" data-alt-en="The network on a square screen"><div><h4><span class="fr">Ton réseau</span><span class="en">Your network</span></h4><p><span class="fr">Combien ton PC reçoit et envoie, et la courbe des deux dernières minutes. Jamais quoi, ni avec qui.</span><span class="en">How much your PC receives and sends, and the curve of the last two minutes. Never what, nor with whom.</span></p></div></div>
+          </article>
+          <article class="style">
+            <img class="bande" loading="lazy" width="1120" height="270" src="/img/display/ventilos-bande-fr.webp" data-src-fr="/img/display/ventilos-bande-fr.webp" data-src-en="/img/display/ventilos-bande-en.webp" alt="Les ventilateurs entre deux cadrans, sur une longue bande : le processeur, le boîtier et la carte graphique, en tours par minute" data-alt-fr="Les ventilateurs entre deux cadrans, sur une longue bande : le processeur, le boîtier et la carte graphique, en tours par minute" data-alt-en="The fans between two dials, on a long strip: processor, case and graphics card, in revolutions per minute">
+            <div class="bas"><img class="carre" loading="lazy" width="320" height="320" src="/img/display/ventilos-carre-fr.webp" data-src-fr="/img/display/ventilos-carre-fr.webp" data-src-en="/img/display/ventilos-carre-en.webp" alt="Les ventilateurs sur un écran carré" data-alt-fr="Les ventilateurs sur un écran carré" data-alt-en="The fans on a square screen"><div><h4><span class="fr">Tes ventilos</span><span class="en">Your fans</span></h4><p><span class="fr">Ceux du processeur, du boîtier et de la carte graphique, en tours par minute. C'est <a href="/aurora/">Aurora</a> 2.9.2 ou plus récente qui les lit.</span><span class="en">The processor's, the case's and the graphics card's, in revolutions per minute. <a href="/aurora/">Aurora</a> 2.9.2 or later reads them.</span></p></div></div>
+          </article>
+        </div>
+        <p class="legende"><span class="fr">Pour les montrer&nbsp;: onglet Aurora, «&nbsp;Le reste du temps&nbsp;», un choix pour chaque écran. Leur vitesse se lit, elle n'est jamais réglée. Ces images viennent de l'application, avec un exemple. Essayé pour vrai sur la longue bande et le carré&nbsp;; dessiné aussi pour les autres formes, à essayer.</span><span class="en">To show them: Aurora tab, “The rest of the time”, one choice for each screen. Their speed is read, never controlled. These pictures come from the app, with an example. Tested for real on the long strip and the square; drawn for the other shapes too, still to be tried.</span></p>
       </div>
 
       <div class="les-styles" id="fin-de-partie">
@@ -623,24 +707,37 @@
         <p><span class="fr">Sans droits d'administrateur&nbsp;: il s'installe pour toi seulement.</span><span class="en">No administrator rights needed: it installs for you only.</span></p>
       </div>
       <ol class="etapes">
-        <li><p><span class="fr"><b>Télécharge</b> l'installeur (10,0&nbsp;Mo).</span><span class="en"><b>Download</b> the installer (10.0&nbsp;MB).</span></p></li>
+        <li><p><span class="fr"><b>Télécharge</b> l'installeur (10,2&nbsp;Mo).</span><span class="en"><b>Download</b> the installer (10.2&nbsp;MB).</span></p></li>
         <li><p><span class="fr"><b>Ouvre-le.</b> L'éditeur est «&nbsp;Denis Desbiens&nbsp;»&nbsp;: c'est moi.</span><span class="en"><b>Open it.</b> The publisher is “Denis Desbiens”: that's me.</span></p></li>
         <li><p><span class="fr"><b>Ajoute une image ou une vidéo</b>, clique dessus&nbsp;: c'est ton fond. Le «&nbsp;?&nbsp;» en haut explique tout le reste.</span><span class="en"><b>Add a picture or a video</b>, click it: it's your wallpaper. The “?” at the top explains everything else.</span></p></li>
       </ol>
       <div class="actions">
-        <a class="bouton" href="https://github.com/Neurogis44/aurora-display-versions/releases/download/v1.11.0/AuroraDisplay-Setup-1.11.0.exe">
+        <a class="bouton" href="https://github.com/Neurogis44/aurora-display-versions/releases/download/v1.12.0/AuroraDisplay-Setup-1.12.0.exe">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
-          <span class="fr">Télécharger Aurora Display 1.11.0</span><span class="en">Download Aurora Display 1.11.0</span>
+          <span class="fr">Télécharger Aurora Display 1.12.0</span><span class="en">Download Aurora Display 1.12.0</span>
         </a>
       </div>
+      <details class="depliant" id="winget">
+        <summary><span class="fr">Par winget, en une ligne</span><span class="en">With winget, in one line</span></summary>
+        <div class="dedans">
+          <div class="empreinte">
+            <p><span class="fr">Aussi dans <b>winget</b>, le catalogue officiel de Windows&nbsp;: dans le Terminal, tape</span><span class="en">Also in <b>winget</b>, Windows' official catalog: in the Terminal, type</span></p>
+            <div class="ligne">
+              <code id="commande-winget">winget install Neurogis44.AuroraDisplay</code>
+              <button class="copier" type="button" id="copier-winget"><span class="fr">Copier</span><span class="en">Copy</span></button>
+            </div>
+            <p><span class="fr">Microsoft vérifie chaque version avant de l'y mettre, et ça prend quelques jours. Si tu en reçois une plus ancienne, son bandeau te propose la plus récente.</span><span class="en">Microsoft checks each version before adding it, and that takes a few days. If you get an older one, its banner offers you the latest.</span></p>
+          </div>
+        </div>
+      </details>
       <div class="avertissement">
         <h4><span class="fr">Une version toute neuve</span><span class="en">A brand-new version</span></h4>
         <p><span class="fr">Les premiers jours, Windows (SmartScreen) peut s'en méfier&nbsp;: clique <b>Informations complémentaires</b>, vérifie le nom de l'éditeur, puis <b>Exécuter quand même</b>.</span><span class="en">In the first days, Windows (SmartScreen) may be wary of it: click <b>More info</b>, check the publisher's name, then <b>Run anyway</b>.</span></p>
       </div>
       <div class="empreinte">
-        <p><span class="fr">Pour vérifier le fichier toi-même&nbsp;: clic droit → Propriétés → «&nbsp;Signatures numériques&nbsp;». Ou compare son empreinte, dans PowerShell&nbsp;: <code>Get-FileHash .\AuroraDisplay-Setup-1.11.0.exe -Algorithm SHA256</code></span><span class="en">To check the file yourself: right-click → Properties → “Digital Signatures”. Or compare its fingerprint, in PowerShell: <code>Get-FileHash .\AuroraDisplay-Setup-1.11.0.exe -Algorithm SHA256</code></span></p>
+        <p><span class="fr">Pour vérifier le fichier toi-même&nbsp;: clic droit → Propriétés → «&nbsp;Signatures numériques&nbsp;». Ou compare son empreinte, dans PowerShell&nbsp;: <code>Get-FileHash .\AuroraDisplay-Setup-1.12.0.exe -Algorithm SHA256</code></span><span class="en">To check the file yourself: right-click → Properties → “Digital Signatures”. Or compare its fingerprint, in PowerShell: <code>Get-FileHash .\AuroraDisplay-Setup-1.12.0.exe -Algorithm SHA256</code></span></p>
         <div class="ligne">
-          <code id="empreinte">3D7EAB418CA6C55E9D2953CDE18AA001A50AE1E4BAD6A1925B10563E1DE346EE</code>
+          <code id="empreinte">DEFA02551A4F47AE0ABF1D785243643BE5C9F39892CE3EE56B423B2383DD5B3A</code>
           <button class="copier" type="button" id="copier"><span class="fr">Copier</span><span class="en">Copy</span></button>
         </div>
       </div>
@@ -659,7 +756,7 @@
         <div><h3><span class="fr">Il me faut un écran dans mon boîtier&nbsp;?</span><span class="en">Do I need a screen in my case?</span></h3>
           <p><span class="fr">Non. Sans lui, Aurora Display est une application de fonds d'écran, et la fenêtre ne te parle de rien d'autre.</span><span class="en">No. Without one, Aurora Display is a wallpaper app, and the window doesn't mention anything else.</span></p></div>
         <div><h3><span class="fr">Il me faut Aurora&nbsp;?</span><span class="en">Do I need Aurora?</span></h3>
-          <p><span class="fr">Pas pour tes fonds d'écran. Elle sert à montrer des températures et le bilan de tes parties, et aux règles d'un jeu ou d'une alerte.</span><span class="en">Not for your wallpapers. It's used to show temperatures and your games' summary, and for the game and alert rules.</span></p></div>
+          <p><span class="fr">Pas pour tes fonds d'écran. Elle sert à montrer des températures et le bilan de tes parties, aux vagues pour suivre ton PC, et aux règles d'un jeu ou d'une alerte.</span><span class="en">Not for your wallpapers. It's used to show temperatures and your games' summary, for the waves to follow your PC, and for the game and alert rules.</span></p></div>
         <div><h3><span class="fr">Ça ralentit mes jeux&nbsp;?</span><span class="en">Does it slow down my games?</span></h3>
           <p><span class="fr">Une fenêtre agrandie ou un jeu en plein écran couvre le fond, qui s'arrête. Avec Aurora ouverte, tous les fonds s'arrêtent, même sur tes autres moniteurs.</span><span class="en">A maximized window or a full-screen game covers the wallpaper, which stops. With Aurora open, all the wallpapers stop, even on your other monitors.</span></p></div>
         <div><h3><span class="fr">Est-ce que quelque chose est envoyé&nbsp;?</span><span class="en">Is anything sent?</span></h3>
@@ -795,15 +892,17 @@
     films.forEach(function (f) { vus.observe(f); });
   }
 
-  // L'empreinte de l'installeur, copiée d'un clic.
-  var copier = document.getElementById('copier');
-  copier.addEventListener('click', function () {
-    var texte = document.getElementById('empreinte').textContent.trim();
-    var fini = function () {
-      copier.classList.add('fait');
-      setTimeout(function () { copier.classList.remove('fait'); }, 1600);
-    };
-    if (navigator.clipboard) { navigator.clipboard.writeText(texte).then(fini, function () {}); }
+  // L'empreinte de l'installeur et la commande de winget, copiées d'un clic.
+  [['copier', 'empreinte'], ['copier-winget', 'commande-winget']].forEach(function (paire) {
+    var copier = document.getElementById(paire[0]);
+    copier.addEventListener('click', function () {
+      var texte = document.getElementById(paire[1]).textContent.trim();
+      var fini = function () {
+        copier.classList.add('fait');
+        setTimeout(function () { copier.classList.remove('fait'); }, 1600);
+      };
+      if (navigator.clipboard) { navigator.clipboard.writeText(texte).then(fini, function () {}); }
+    });
   });
 })();
 </script>
